@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第四章 · 灰烬余温｜GALGAME</title>
+<style>
+:root{
+  --ink:#ece4d7;
+  --muted:#9d958f;
+  --dim:#6f6a72;
+  --line:rgba(225,211,185,.19);
+  --line-strong:rgba(225,211,185,.36);
+  --crimson:#c84752;
+  --crimson-bright:#ff7b86;
+  --violet:#7e65d7;
+  --cyan:#7fe5ed;
+  --panel:rgba(6,8,14,.94);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03040a;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid rgba(255,183,194,.92);outline-offset:3px}
+[hidden]{display:none !important}
+::selection{background:rgba(190,53,76,.5);color:#fff}
+
+#loadingScreen{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,#17131e 0%,#06070d 52%,#020307 100%);padding:32px}
+.loading-kicker{font-size:12px;letter-spacing:.32em;color:#876f78}
+.loading-title{font-family:"STKaiti","KaiTi","Songti SC","SimSun",serif;font-size:72px;letter-spacing:.18em;margin:16px 0 4px;color:#f1e2d1;text-shadow:0 0 40px rgba(187,66,84,.35)}
+.loading-en{font-family:Georgia,serif;font-size:16px;letter-spacing:.42em;color:#9c8d87}
+.loading-bar{width:280px;height:3px;background:rgba(255,255,255,.1);margin-top:34px;overflow:hidden}
+#loadingBar{display:block;width:0;height:100%;background:linear-gradient(90deg,#8d3a4b,#e5b39f);transition:width .18s ease}
+#loadingInfo{margin-top:14px;font-size:13px;color:#887c7d;letter-spacing:.06em;text-align:center;min-height:22px}
+#loadingInfo.error{color:#ff9b93}
+.loading-foot{margin-top:52px;font-size:12px;color:#544b53;letter-spacing:.16em}
+
+.vn-shell{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#0e1018 0%,#05060a 62%,#020308 100%)}
+.vn-stage{position:absolute;left:50%;top:50%;margin-left:-600px;margin-top:-350px;width:1200px;height:700px;background:#05060b;overflow:hidden;border:1px solid rgba(214,201,178,.15);box-shadow:0 28px 90px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.65);transform-origin:center center;isolation:isolate;user-select:none;outline:none;cursor:pointer}
+.vn-stage.shake{animation:stageShake .46s linear}
+@keyframes stageShake{0%,100%{translate:0 0}15%{translate:-7px 3px}30%{translate:6px -4px}45%{translate:-5px -2px}60%{translate:4px 4px}75%{translate:-3px 1px}90%{translate:2px -1px}}
+.vn-stage.hide-ui{cursor:pointer}
+.bg-stack,.title-bg-layer{position:absolute;inset:0;z-index:0}
+.bg-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .42s ease;pointer-events:none;user-select:none}
+.bg-layer.is-active{opacity:1}
+.stage-vignette{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 42%,rgba(0,0,0,.48) 100%),linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 60%,rgba(0,0,0,.28) 100%);box-shadow:inset 0 0 80px rgba(0,0,0,.35)}
+.sprite-layer{position:absolute;right:96px;top:auto;bottom:-59%;height:152%;width:auto;max-width:none;z-index:3;opacity:0;transition:opacity .22s ease;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.62));transform:translateZ(0)}
+.sprite-layer.is-active{opacity:1}
+.cg-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;opacity:0;transition:opacity .38s ease;pointer-events:none}
+.cg-layer.is-active{opacity:1}
+.vn-stage.cg-mode .sprite-layer{opacity:0 !important}
+.fx-flash{position:absolute;inset:0;z-index:14;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 44%,rgba(255,255,255,.98) 0%,rgba(183,224,255,.68) 22%,rgba(138,80,239,.32) 48%,rgba(0,0,0,0) 74%);mix-blend-mode:screen}
+.vn-stage.flash .fx-flash{animation:flashOut .58s ease-out}
+@keyframes flashOut{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+
+/* title */
+.title-screen{position:absolute;inset:0;z-index:70;overflow:hidden;background:#05060b}
+.title-bg{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;filter:brightness(.47) saturate(.72) contrast(1.06);transform:scale(1.02)}
+.title-heroine{position:absolute;right:82px;bottom:-56%;height:154%;width:auto;max-width:none;filter:brightness(.78) contrast(1.03) drop-shadow(0 16px 26px rgba(0,0,0,.7));opacity:.92}
+.title-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,9,.985) 0%,rgba(4,5,9,.95) 34%,rgba(4,5,9,.62) 58%,rgba(4,5,9,.18) 80%,rgba(4,5,9,.42) 100%),linear-gradient(0deg,rgba(3,4,8,.7) 0%,rgba(3,4,8,0) 36%)}
+.title-copy{position:absolute;left:76px;top:60px;width:610px;z-index:2;display:flex;flex-direction:column}
+.title-kicker{font-size:12px;letter-spacing:.28em;color:#bb9da0}
+.title-kicker b{color:#e4b7ab;font-weight:500}
+.title-main{margin:13px 0 0;font-family:"STKaiti","KaiTi","Songti SC","SimSun",serif;font-weight:400;font-size:118px;line-height:1;letter-spacing:.07em;color:#f2e9dc;text-shadow:0 2px 0 rgba(0,0,0,.7),0 0 34px rgba(184,65,83,.36);white-space:nowrap}
+.title-main .accent{color:#e5a6a1}
+.title-en{margin-top:7px;font-family:Georgia,"Times New Roman",serif;font-size:17px;letter-spacing:.52em;color:#a99490}
+.title-tag{margin:28px 0 0;font-size:22px;letter-spacing:.08em;color:#f0dfd1}
+.title-tag::before{content:"";display:inline-block;width:24px;height:1px;margin:0 13px 6px -37px;background:#9d4653;vertical-align:middle}
+.title-desc{margin:13px 0 0;font-size:14px;line-height:1.85;color:#a79ca0;letter-spacing:.04em;max-width:500px}
+.title-menu{margin-top:25px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.title-menu button{position:relative;min-width:230px;padding:10px 20px;text-align:left;border:1px solid rgba(219,192,168,.2);border-left:2px solid rgba(197,73,93,.55);border-radius:0 3px 3px 0;background:linear-gradient(90deg,rgba(16,11,16,.78),rgba(10,8,13,.22));font-size:15px;letter-spacing:.12em;color:#d9cace;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;appearance:none;-webkit-appearance:none}
+.title-menu button:hover,.title-menu button:focus-visible{background:linear-gradient(90deg,rgba(80,22,34,.83),rgba(31,17,24,.28));border-color:rgba(255,131,149,.75);border-left-color:#ff8997;color:#fff;transform:translateX(3px)}
+.title-menu button.primary{border-left-color:#e9a3a0;background:linear-gradient(90deg,rgba(72,28,35,.8),rgba(20,14,20,.3));color:#ffe6e1}
+.title-menu button[disabled]{cursor:wait;opacity:.55}
+.title-menu button small{margin-left:12px;font-size:11px;letter-spacing:.06em;color:#8c7e82}
+.title-bottom{display:flex;gap:22px;align-items:center;margin-top:26px;font-size:12px;letter-spacing:.08em;color:#8e7c7f}
+.title-bottom .l-hint{padding:4px 10px;border:1px solid rgba(232,187,176,.22);color:#c6a09f;border-radius:2px;background:rgba(13,9,14,.54)}
+.title-seal{position:absolute;right:34px;top:30px;z-index:3;width:45px;padding:10px 0;border:1px solid rgba(203,173,151,.35);background:rgba(7,7,12,.38);font-family:"STKaiti","KaiTi",serif;font-size:16px;line-height:1.35;text-align:center;color:#cdb9ab;writing-mode:vertical-rl;letter-spacing:.12em}
+.title-progress{position:absolute;right:34px;bottom:30px;z-index:3;font-family:Georgia,serif;font-size:11px;letter-spacing:.16em;color:#7a6c6f}
+
+/* story */
+.story-hud{position:absolute;left:36px;right:36px;top:25px;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;transition:opacity .18s ease}
+.chapter-mark{display:flex;flex-direction:column;gap:5px;border-left:1px solid rgba(215,187,158,.35);padding-left:13px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.chapter-mark-kicker{font-size:10px;letter-spacing:.3em;color:#a98c8c}
+.chapter-mark-title{font-family:"STKaiti","KaiTi","Songti SC",serif;font-size:22px;line-height:1.1;color:#e5d7c8;letter-spacing:.08em}
+.scene-label{font-size:11px;letter-spacing:.14em;color:#b7a7a2;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.story-hud-right{display:flex;align-items:flex-start;gap:14px;pointer-events:auto}
+.prelude-skip{height:36px;padding:0 14px;border:1px solid rgba(226,211,186,.26);background:rgba(7,8,13,.66);color:#d8c7bd;font-size:12px;letter-spacing:.08em;cursor:pointer;border-radius:2px;font-family:inherit;pointer-events:auto;appearance:none;-webkit-appearance:none}
+.prelude-skip:hover,.prelude-skip:focus-visible{color:#fff;border-color:rgba(255,144,155,.65);background:rgba(68,21,31,.72);outline:none}
+.vn-stage.prelude-mode .bond-hud{display:none}
+.vn-stage.prelude-mode .chapter-mark-kicker{color:#dfa3a6}
+.bond-hud{display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding:8px 12px 9px;background:rgba(5,7,12,.58);border:1px solid rgba(210,188,168,.16);border-radius:2px;backdrop-filter:blur(4px)}
+.bond-hud-label{font-size:10px;letter-spacing:.22em;color:#a99b98}
+.bond-pips{display:flex;gap:7px}
+.bond-pip{display:block;width:9px;height:9px;border:1px solid rgba(219,199,177,.45);background:rgba(240,218,196,.06);transform:rotate(45deg);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.bond-pip.on{background:#c9545f;border-color:#ffacaf;box-shadow:0 0 9px rgba(224,72,94,.62)}
+.bond-pip.pulse{animation:pipPulse .45s ease}
+@keyframes pipPulse{0%{box-shadow:0 0 0 rgba(255,125,143,0)}50%{box-shadow:0 0 16px rgba(255,125,143,.95)}100%{box-shadow:0 0 9px rgba(224,72,94,.62)}}
+.hud-menu-button{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(218,197,176,.2);background:rgba(5,7,12,.58);color:#beb0ab;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;pointer-events:auto;appearance:none;-webkit-appearance:none}
+.hud-menu-button:hover,.hud-menu-button:focus-visible{color:#fff;border-color:rgba(255,153,165,.7);background:rgba(67,22,32,.7)}
+.dialog-box{position:absolute;left:64px;right:64px;bottom:62px;height:176px;z-index:30;padding:24px 30px 24px;background:linear-gradient(180deg,rgba(7,9,15,.89),rgba(3,5,9,.965));border:1px solid rgba(226,211,186,.28);border-top-color:rgba(226,211,186,.4);border-radius:2px;box-shadow:0 16px 50px rgba(0,0,0,.56),inset 0 0 44px rgba(0,0,0,.48);transition:opacity .18s ease}
+.dialog-box::before{content:"";position:absolute;left:-1px;top:-1px;width:120px;height:2px;background:linear-gradient(90deg,#ae3f4f,rgba(174,63,79,0));opacity:.85}
+.name-plate{position:absolute;left:22px;top:-19px;padding:4px 16px 5px;border:1px solid rgba(209,185,157,.34);background:#07090e;border-radius:1px;font-family:"STKaiti","KaiTi","Songti SC",serif;font-size:21px;letter-spacing:.12em;color:#f1e5d9;box-shadow:0 5px 16px rgba(0,0,0,.4)}
+.name-plate[data-speaker="哲野"]{color:#ffb3ac;border-color:rgba(197,73,85,.48)}
+.name-plate[data-speaker="少女"]{color:#f1e6d8;border-color:rgba(213,192,164,.48)}
+.name-plate[data-speaker="慕枫"]{color:#c7d5ff;border-color:rgba(132,155,213,.48)}
+.name-plate[data-speaker="清理局广播"]{font-family:"Consolas","Courier New",monospace;font-size:16px;letter-spacing:.06em;color:#85e1e8;border-color:rgba(76,172,180,.45)}
+.dialog-text{height:100%;overflow:hidden;white-space:pre-wrap;font-size:20px;line-height:1.78;letter-spacing:.035em;color:#e8e0d7;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+.dialog-text.narration{color:#d3cbc4}
+.next-cue{position:absolute;right:28px;bottom:15px;font-size:11px;letter-spacing:.1em;color:#b4a7a0;opacity:0;transition:opacity .15s ease;pointer-events:none}
+.next-cue.show{opacity:.9;animation:cuePulse 1.6s ease-in-out infinite}
+.next-cue::after{content:" ▾";font-size:14px}
+@keyframes cuePulse{0%,100%{opacity:.52}50%{opacity:1}}
+.dialog-tools{position:absolute;left:64px;right:64px;bottom:18px;z-index:31;display:flex;justify-content:flex-end;align-items:center;gap:7px;transition:opacity .18s ease}
+.tool-button{height:27px;padding:0 11px;border:1px solid rgba(218,202,181,.18);background:rgba(6,8,13,.72);color:#b8aaa4;font-size:11px;letter-spacing:.06em;cursor:pointer;border-radius:2px;appearance:none;-webkit-appearance:none}
+.tool-button:hover,.tool-button:focus-visible{color:#fff;border-color:rgba(255,144,158,.6);background:rgba(68,21,31,.75)}
+.tool-button.active{color:#ffe2d5;border-color:rgba(255,145,155,.62);background:rgba(91,29,41,.8)}
+.tool-hint{margin-right:auto;font-size:11px;color:#71686e;letter-spacing:.05em}
+.choice-layer{position:absolute;left:50%;bottom:260px;transform:translateX(-50%);z-index:35;display:flex;flex-direction:column;gap:10px;width:650px;max-width:78%;transition:opacity .18s ease}
+.choice-button{position:relative;display:block;width:100%;padding:13px 22px 14px 44px;text-align:left;border:1px solid rgba(223,204,181,.3);background:linear-gradient(90deg,rgba(10,12,18,.92),rgba(11,10,16,.73));color:#eee3d8;font-size:16px;line-height:1.5;letter-spacing:.03em;cursor:pointer;border-radius:2px;box-shadow:0 7px 28px rgba(0,0,0,.35);transition:border-color .16s ease,background .16s ease,transform .16s ease;appearance:none;-webkit-appearance:none}
+.choice-button::before{content:attr(data-index);position:absolute;left:17px;top:50%;transform:translateY(-50%);font-family:Georgia,serif;font-size:13px;color:#c9797e}
+.choice-button:hover,.choice-button:focus-visible{background:linear-gradient(90deg,rgba(89,25,36,.95),rgba(39,21,29,.77));border-color:rgba(255,149,159,.76);transform:translateX(3px);color:#fff}
+.hide-hint{position:absolute;left:50%;top:28px;transform:translateX(-50%);z-index:39;padding:7px 16px;border:1px solid rgba(219,195,170,.22);background:rgba(4,6,10,.7);font-size:12px;letter-spacing:.1em;color:#c9b9b0;pointer-events:none;border-radius:2px}
+.ui-hidden .story-hud,.ui-hidden .dialog-box,.ui-hidden .dialog-tools,.ui-hidden .choice-layer{opacity:0;pointer-events:none}
+.ui-hidden .dialog-box{opacity:0}
+.story-ui{position:absolute;inset:0}
+
+/* overlays */
+.overlay{position:absolute;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:42px;background:rgba(3,4,8,.79);backdrop-filter:blur(7px)}
+.overlay-panel{position:relative;display:flex;flex-direction:column;width:900px;max-height:610px;padding:28px 32px 26px;border:1px solid rgba(224,205,181,.27);background:linear-gradient(160deg,rgba(16,14,22,.98),rgba(5,6,11,.985));box-shadow:0 24px 90px rgba(0,0,0,.65),inset 0 0 60px rgba(0,0,0,.34);border-radius:3px;outline:none}
+.overlay-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex:0 0 auto;padding-bottom:14px;border-bottom:1px solid rgba(213,191,163,.15)}
+.overlay-title{font-family:"STKaiti","KaiTi","Songti SC",serif;font-size:30px;line-height:1.1;letter-spacing:.12em;color:#f0e3d5}
+.overlay-sub{margin-top:5px;font-size:11px;letter-spacing:.18em;color:#89797d}
+.overlay-close{border:1px solid rgba(215,195,172,.22);background:transparent;color:#c5b5af;padding:7px 12px;font-size:12px;letter-spacing:.08em;cursor:pointer;border-radius:2px}
+.overlay-close:hover,.overlay-close:focus-visible{color:#fff;border-color:rgba(255,143,155,.72);background:rgba(72,22,32,.7)}
+.overlay-body{flex:1 1 auto;min-height:0;overflow:auto;padding-top:18px;scrollbar-width:thin;scrollbar-color:#5d4a51 transparent}
+.overlay-body::-webkit-scrollbar{width:7px}
+.overlay-body::-webkit-scrollbar-thumb{background:#5b444c;border-radius:4px}
+.overlay-foot{display:flex;justify-content:flex-end;gap:10px;flex:0 0 auto;padding-top:15px;border-top:1px solid rgba(255,255,255,.06)}
+.btn{border:1px solid rgba(216,197,175,.26);background:rgba(10,12,18,.7);color:#e4d8ce;padding:10px 18px;border-radius:2px;font-size:13px;letter-spacing:.08em;cursor:pointer;appearance:none;-webkit-appearance:none}
+.btn:hover,.btn:focus-visible{border-color:rgba(255,147,159,.75);background:rgba(82,24,35,.8);color:#fff}
+.btn.primary{border-color:rgba(219,139,138,.55);background:rgba(79,23,35,.8);color:#ffe3dc}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.small{padding:7px 12px;font-size:12px}
+.btn.ghost{background:transparent}
+
+/* ending */
+.ending-overlay{z-index:120;background:rgba(2,3,7,.65);backdrop-filter:blur(2px);align-items:center}
+.ending-panel{width:790px;max-width:none;max-height:none;padding:34px 46px 30px;text-align:center;background:linear-gradient(180deg,rgba(7,9,14,.91),rgba(4,5,10,.97));border-color:rgba(226,207,183,.33);box-shadow:0 30px 100px rgba(0,0,0,.8),inset 0 0 80px rgba(0,0,0,.45)}
+.ending-kicker{font-family:Georgia,serif;font-size:13px;letter-spacing:.34em;color:#a9878b}
+.ending-title{margin:11px 0 0;font-family:"STKaiti","KaiTi","Songti SC",serif;font-size:58px;line-height:1.1;letter-spacing:.12em;color:#f4e7d8;text-shadow:0 0 30px rgba(190,73,86,.32)}
+.ending-rule{width:70px;height:1px;margin:20px auto 18px;background:linear-gradient(90deg,transparent,#bd5361,transparent)}
+.ending-text{font-size:16px;line-height:1.95;letter-spacing:.04em;color:#c8bec0;min-height:70px;max-width:600px;margin:0 auto}
+.ending-note{margin-top:12px;font-size:11px;letter-spacing:.1em;color:#b58f8e}
+.ending-actions{display:flex;justify-content:center;gap:12px;margin-top:25px;flex-wrap:wrap}
+.ending-progress{margin-top:15px;font-size:11px;color:#766b70;letter-spacing:.1em}
+
+/* log */
+.log-list{display:flex;flex-direction:column;gap:12px}
+.log-item{padding:10px 16px 12px;border-left:2px solid rgba(202,79,92,.55);background:rgba(255,255,255,.028);line-height:1.73}
+.log-name{display:block;margin-bottom:4px;font-family:"STKaiti","KaiTi",serif;font-size:16px;color:#e7d5c2}
+.log-text{display:block;font-size:15px;color:#c7bcba}
+.log-empty{padding:30px 0;color:#8e8184;text-align:center}
+
+/* save/load/settings/pause/gallery */
+.save-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.save-slot{display:flex;flex-direction:column;align-items:stretch;gap:11px;min-height:188px;padding:16px 15px 14px;text-align:left;border:1px solid rgba(219,199,176,.22);background:linear-gradient(155deg,rgba(18,16,24,.92),rgba(8,9,14,.94));color:#dcd1c7;cursor:pointer;border-radius:3px;appearance:none;-webkit-appearance:none;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.save-slot:hover,.save-slot:focus-visible{border-color:rgba(255,149,160,.72);background:linear-gradient(155deg,rgba(46,22,31,.94),rgba(11,11,18,.95));transform:translateY(-2px)}
+.save-slot.empty{opacity:.65;cursor:default;transform:none}
+.save-slot-head{display:flex;justify-content:space-between;align-items:baseline;font-family:Georgia,serif;font-size:14px;letter-spacing:.12em;color:#dfc4bf}
+.save-slot-date{font-family:"Microsoft YaHei",sans-serif;font-size:10px;color:#7f747a;letter-spacing:.02em}
+.save-slot-scene{font-size:12px;color:#baa99e;letter-spacing:.04em}
+.save-slot-text{flex:1;font-size:13px;line-height:1.65;color:#a79ca0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.save-slot-meta{font-size:11px;color:#7c7177}
+.save-slot-actions{display:flex;gap:8px;margin-top:2px}
+.settings-rows{display:flex;flex-direction:column;gap:22px;padding:6px 4px 4px}
+.setting-row{display:grid;grid-template-columns:170px 1fr 62px;align-items:center;gap:18px}
+.setting-row.sfx-row{grid-template-columns:1fr auto;}
+.setting-label{font-size:14px;color:#d4c8c1;letter-spacing:.05em}
+.setting-label small{display:block;margin-top:3px;font-size:11px;color:#81767c}
+.setting-value{text-align:right;font-family:Georgia,serif;font-size:14px;color:#d6b2ab}
+.setting-row input[type="range"]{width:100%;accent-color:#c64b58;cursor:pointer}
+.setting-note{font-size:12px;line-height:1.8;color:#897d82;border-left:1px solid rgba(201,76,91,.5);padding-left:12px;margin-top:6px}
+
+.pause-menu{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:8px auto 4px}
+.pause-menu .btn{width:100%;padding:13px 18px}
+.pause-note{text-align:center;font-size:12px;line-height:1.8;color:#84787e;margin-top:12px}
+
+.gallery-tabs{display:flex;gap:8px;margin-bottom:16px}
+.gallery-tab{padding:7px 16px;border:1px solid rgba(216,195,171,.2);background:transparent;color:#a89a9c;font-size:12px;letter-spacing:.08em;cursor:pointer;border-radius:2px}
+.gallery-tab.active{background:rgba(86,28,39,.8);border-color:rgba(252,136,151,.58);color:#ffe0d9}
+.gallery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.gallery-grid.prelude-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.gallery-card{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid rgba(218,198,174,.18);background:#090b11;overflow:hidden;text-align:left;color:#c6b9b3;cursor:pointer;appearance:none;-webkit-appearance:none;border-radius:2px}
+.gallery-card:hover,.gallery-card:focus-visible{border-color:rgba(255,144,155,.7);transform:translateY(-2px)}
+.gallery-card.locked{cursor:default;opacity:.66}
+.gallery-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#101018}
+.gallery-card.locked{cursor:default}
+.gallery-card.locked .gallery-thumb{filter:grayscale(1) brightness(.4)}
+.locked-thumb{display:grid;place-items:center;font-family:Georgia,serif;font-size:36px;color:#3d3542;background:repeating-linear-gradient(135deg,#0b0d13 0,#0b0d13 10px,#0e1017 10px,#0e1017 20px)}
+.gallery-name{display:block;padding:8px 9px 4px;font-size:11px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gallery-kind{display:block;padding:0 9px 8px;font-size:9px;letter-spacing:.12em;color:#766a70}
+.gallery-empty{grid-column:1/-1;padding:28px;color:#8b7e82;text-align:center}
+.endings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ending-card{display:flex;flex-direction:column;min-height:200px;padding:18px;border:1px solid rgba(218,198,174,.2);background:linear-gradient(160deg,rgba(25,18,26,.85),rgba(8,9,14,.93));color:#d9cbc1;border-radius:3px}
+.ending-card .end-mark{font-family:Georgia,serif;font-size:11px;letter-spacing:.22em;color:#aa878b}
+.ending-card h4{margin:12px 0 8px;font-family:"STKaiti","KaiTi",serif;font-size:26px;font-weight:400;letter-spacing:.08em;color:#f0e2d5}
+.ending-card p{flex:1;margin:0;font-size:12px;line-height:1.8;color:#a19599}
+.ending-card.locked{opacity:.58}
+.ending-card.locked h4{color:#756a6e}
+.ending-card .unlocked-note{font-size:11px;color:#b38786;margin-top:10px}
+
+.cg-viewer{z-index:150;padding:20px;background:rgba(1,2,5,.92);backdrop-filter:blur(8px);flex-direction:column;gap:14px}
+.cg-viewer img{display:block;max-width:95%;max-height:76%;object-fit:contain;border:1px solid rgba(220,200,174,.2);box-shadow:0 20px 80px rgba(0,0,0,.75)}
+.cg-viewer-title{font-family:"STKaiti","KaiTi",serif;font-size:24px;letter-spacing:.12em;color:#e7d8c6;text-align:center}
+.cg-viewer-text{font-size:12px;color:#93878b;text-align:center}
+
+.toast{position:absolute;left:50%;top:24px;transform:translateX(-50%) translateY(-10px);z-index:190;padding:8px 18px;border:1px solid rgba(239,178,162,.36);background:rgba(18,10,14,.94);color:#f1dbd1;font-size:13px;letter-spacing:.05em;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;border-radius:2px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.noscript{padding:30px;color:#f5e5dc}
+
+</style>
+<script data-lugset-sfx>
+/* Lugset local SFX v1 — pure Web Audio synthesis, no external files. */
+(function () {
+  'use strict';
+  if (window.SFX && window.SFX.__lugsetSfx) return;
+  var KEY = 'lugset_sfx_enabled_v1';
+  var MSG = 'lugset-sfx-v1';
+  var MASTER = 1.35;
+  var enabled = true;
+  try { if (localStorage.getItem(KEY) === '0') enabled = false; } catch (e) {}
+  var ctx = null;
+  var master = null;
+  var noiseBuffer = null;
+  var userActivated = false;
+  var audioToast = null;
+  var audioToastTimer = 0;
+  var lastAt = Object.create(null);
+  var lastPlayed = { name: '', at: 0 };
+  var throttle = {
+    ui_click: 42, ui_confirm: 60, ui_back: 50, ui_open: 60, ui_close: 50,
+    start: 500, win: 500, lose: 500, save: 60, unlock: 90,
+    step: 85, runStep: 70, jump: 80, land: 90, dash: 160, attack: 120,
+    hit: 45, block: 50, guardBreak: 90, shoot: 70, blade: 140, cast: 120,
+    tankDie: 150, heliDie: 150, enemyDie: 60, explosion: 120,
+    missileWarn: 400, missileLaunch: 250, reflect: 110, alert: 600, execute: 500,
+    devour: 240, heal: 180, knowledge: 80, levelup: 180, recombine: 500, rebuild: 250,
+    hurt: 140, place: 140, upgrade: 110, sell: 110, gold: 60, wave: 350, boss: 700,
+    clear: 600, leak: 160, arrow: 55, enemyShot: 70, tankShot: 160, heliShot: 110,
+    text: 42, choice: 90, page: 90, flash: 160, shake: 140, deliver: 200,
+    suspicion: 260, heartbeat: 500, zskill: 100, zskillBig: 200, bossHit: 50,
+    bossPhase: 700, toast: 200, error: 200, confirm: 70
+  };
+
+  function ensureCtx() {
+    if (ctx) return ctx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = enabled ? MASTER : 0;
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 18;
+      comp.ratio.value = 6;
+      comp.attack.value = 0.003;
+      comp.release.value = 0.22;
+      master.connect(comp);
+      comp.connect(ctx.destination);
+    } catch (e) { ctx = null; master = null; return null; }
+    return ctx;
+  }
+
+  function makeNoise() {
+    if (!ctx || noiseBuffer) return;
+    try {
+      noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 1.2), ctx.sampleRate);
+      var data = noiseBuffer.getChannelData(0);
+      for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    } catch (e) { noiseBuffer = null; }
+  }
+
+  function unlock() {
+    userActivated = true;
+    var c = ensureCtx();
+    if (!c) return;
+    if (c.state === 'suspended' || c.state === 'interrupted') {
+      try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }
+  }
+
+  function T(f0, f1, dur, type, vol, delay) {
+    if (!ctx || !master) return;
+    try {
+      var t0 = ctx.currentTime + (delay || 0);
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(Math.max(1, f0), t0);
+      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), t0 + dur);
+      var peak = Math.max(0.0002, vol || 0.0002);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + Math.min(0.012, dur * 0.35));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g);
+      g.connect(master);
+      o.start(t0);
+      o.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+
+  function N(dur, vol, type, f0, f1, q, delay) {
+    if (!ctx || !master) return;
+    try {
+      makeNoise();
+      if (!noiseBuffer) return;
+      var t0 = ctx.currentTime + (delay || 0);
+      var src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      src.loop = true;
+      var f = ctx.createBiquadFilter();
+      f.type = type || 'lowpass';
+      f.Q.value = q || 0.7;
+      f.frequency.setValueAtTime(Math.max(20, f0 || 800), t0);
+      if (f1 && f1 !== f0) f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol || 0.0002), t0 + Math.min(0.008, dur * 0.35));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f);
+      f.connect(g);
+      g.connect(master);
+      src.start(t0, Math.random() * 0.35);
+      src.stop(t0 + dur + 0.04);
+    } catch (e) {}
+  }
+
+  var recipes = Object.create(null);
+  function V(o) { return (o && o.volume != null) ? o.volume : 1; }
+  function P(o) { return (o && o.pitch != null) ? o.pitch : 1; }
+
+  recipes.ui_click = function (o) { var v = V(o), p = P(o); T(720 * p, 480 * p, 0.055, 'triangle', 0.11 * v); N(0.02, 0.03 * v, 'highpass', 1800, 1800, 0.5); };
+  recipes.ui_confirm = function (o) { var v = V(o), p = P(o); T(640 * p, 920 * p, 0.09, 'triangle', 0.10 * v); T(880 * p, 1200 * p, 0.12, 'sine', 0.06 * v, 0.05); };
+  recipes.ui_back = function (o) { var v = V(o), p = P(o); T(340 * p, 180 * p, 0.09, 'sine', 0.11 * v); N(0.025, 0.025 * v, 'highpass', 1300, 900, 0.5); };
+  recipes.ui_open = function (o) { var v = V(o); N(0.18, 0.035 * v, 'bandpass', 500, 1800, 0.8); T(240, 420, 0.18, 'sine', 0.035 * v); };
+  recipes.ui_close = function (o) { var v = V(o); N(0.14, 0.03 * v, 'bandpass', 1200, 420, 0.8); T(380, 220, 0.14, 'sine', 0.03 * v); };
+  recipes.ui_error = function (o) { var v = V(o); T(150, 130, 0.22, 'square', 0.04 * v); T(110, 90, 0.28, 'square', 0.03 * v, 0.12); };
+  recipes.toast = function (o) { var v = V(o); T(720, 900, 0.12, 'sine', 0.05 * v); T(900, 1100, 0.16, 'sine', 0.035 * v, 0.08); };
+  recipes.start = function (o) { var v = V(o); N(0.45, 0.12 * v, 'lowpass', 450, 120, 0.7); T(80, 50, 0.5, 'sine', 0.18 * v); T(300, 520, 0.35, 'triangle', 0.04 * v, 0.08); T(600, 880, 0.4, 'sine', 0.03 * v, 0.18); };
+  recipes.win = function (o) { var v = V(o); T(523, 523, 0.2, 'triangle', 0.07 * v); T(659, 659, 0.22, 'triangle', 0.06 * v, 0.1); T(784, 784, 0.25, 'triangle', 0.055 * v, 0.2); T(1046, 1046, 0.4, 'sine', 0.035 * v, 0.3); N(0.3, 0.02 * v, 'highpass', 2200, 1800, 0.7); };
+  recipes.lose = function (o) { var v = V(o); T(180, 120, 0.4, 'sawtooth', 0.05 * v); T(120, 70, 0.6, 'sine', 0.12 * v, 0.1); N(0.5, 0.06 * v, 'lowpass', 200, 80, 0.8); };
+  recipes.save = function (o) { var v = V(o); T(900, 1200, 0.07, 'sine', 0.05 * v); T(1200, 900, 0.09, 'sine', 0.05 * v, 0.08); };
+  recipes.unlock = function (o) { var v = V(o); T(880, 1320, 0.25, 'sine', 0.05 * v); T(1320, 1760, 0.35, 'triangle', 0.035 * v, 0.08); N(0.3, 0.015 * v, 'highpass', 3000, 2400, 0.7); };
+  recipes.step = function (o) { var v = V(o), p = P(o); N(0.06, 0.055 * v, 'lowpass', 260 * p, 110 * p, 0.7); T(70 * p, 48 * p, 0.07, 'sine', 0.05 * v); };
+  recipes.runStep = function (o) { var v = V(o), p = P(o); N(0.05, 0.06 * v, 'lowpass', 320 * p, 140 * p, 0.7); T(85 * p, 55 * p, 0.06, 'triangle', 0.04 * v); };
+  recipes.jump = function (o) { var v = V(o); N(0.12, 0.04 * v, 'highpass', 500, 1400, 0.7); T(180, 420, 0.16, 'sine', 0.06 * v); };
+  recipes.land = function (o) { var v = V(o); N(0.1, 0.11 * v, 'lowpass', 220, 70, 0.8); T(95, 48, 0.1, 'sine', 0.14 * v); };
+  recipes.dash = function (o) { var v = V(o); N(0.2, 0.09 * v, 'bandpass', 320, 1600, 0.8); T(220, 560, 0.2, 'sawtooth', 0.03 * v); };
+  recipes.attack = function (o) { var v = V(o); N(0.16, 0.16 * v, 'bandpass', 1200, 320, 0.8); T(520, 220, 0.15, 'sawtooth', 0.065 * v); T(180, 90, 0.1, 'sine', 0.045 * v, 0.03); };
+  recipes.hit = function (o) { var v = V(o); N(0.08, 0.15 * v, 'lowpass', 500, 120, 0.7); T(150, 60, 0.12, 'sine', 0.14 * v); };
+  recipes.block = function (o) { var v = V(o); T(1700, 1200, 0.06, 'square', 0.04 * v); T(2300, 1600, 0.08, 'triangle', 0.025 * v, 0.015); N(0.025, 0.04 * v, 'highpass', 1600, 1600, 0.7); };
+  recipes.guardBreak = function (o) { var v = V(o); N(0.2, 0.12 * v, 'bandpass', 2400, 600, 0.8); T(520, 140, 0.25, 'sawtooth', 0.05 * v); T(1800, 900, 0.1, 'square', 0.03 * v); };
+  recipes.shoot = function (o) { var v = V(o); T(900, 200, 0.12, 'sawtooth', 0.05 * v); N(0.06, 0.05 * v, 'highpass', 1200, 3000, 0.7); };
+  recipes.blade = function (o) { var v = V(o); N(0.25, 0.09 * v, 'bandpass', 500, 2600, 0.8); T(400, 1200, 0.2, 'triangle', 0.03 * v); };
+  recipes.cast = function (o) { var v = V(o); N(0.3, 0.05 * v, 'bandpass', 500, 2500, 0.8); T(320, 720, 0.25, 'sine', 0.04 * v); };
+  recipes.tankDie = function (o) { var v = V(o); N(0.55, 0.22 * v, 'lowpass', 420, 60, 0.8); T(80, 38, 0.65, 'sine', 0.18 * v); N(0.25, 0.12 * v, 'bandpass', 1200, 250, 0.7, 0.04); };
+  recipes.heliDie = function (o) { var v = V(o); N(0.45, 0.18 * v, 'lowpass', 500, 80, 0.8); T(110, 55, 0.5, 'sine', 0.13 * v); T(2000, 700, 0.12, 'square', 0.025 * v); };
+  recipes.enemyDie = function (o) { var v = V(o); N(0.12, 0.07 * v, 'lowpass', 300, 90, 0.7); T(130, 70, 0.12, 'sine', 0.05 * v); };
+  recipes.explosion = function (o) { var v = V(o); N(0.6, 0.2 * v, 'lowpass', 700, 60, 0.7); T(90, 35, 0.55, 'sine', 0.16 * v); };
+  recipes.missileWarn = function (o) { var v = V(o); T(1040, 1040, 0.08, 'square', 0.035 * v); T(1040, 1040, 0.08, 'square', 0.035 * v, 0.24); N(0.35, 0.015 * v, 'bandpass', 2000, 1000, 0.8); };
+  recipes.missileLaunch = function (o) { var v = V(o); N(0.5, 0.08 * v, 'bandpass', 300, 1600, 0.8); T(180, 60, 0.45, 'sawtooth', 0.03 * v); };
+  recipes.reflect = function (o) { var v = V(o); N(0.22, 0.09 * v, 'bandpass', 1200, 4000, 0.7); T(1320, 720, 0.18, 'triangle', 0.05 * v); };
+  recipes.alert = function (o) { var v = V(o); for (var i = 0; i < 2; i++) { var d = i * 0.24; T(550, 440, 0.18, 'sawtooth', 0.045 * v, d); T(440, 550, 0.18, 'sawtooth', 0.045 * v, d + 0.18); } };
+  recipes.execute = function (o) { var v = V(o); N(0.7, 0.16 * v, 'lowpass', 600, 80, 0.7); T(70, 32, 0.8, 'sine', 0.2 * v); T(260, 80, 0.4, 'sawtooth', 0.04 * v); };
+  recipes.devour = function (o) { var v = V(o); N(0.3, 0.09 * v, 'bandpass', 220, 620, 0.8); T(120, 270, 0.35, 'sine', 0.10 * v); T(300, 180, 0.18, 'triangle', 0.04 * v, 0.1); };
+  recipes.heal = function (o) { var v = V(o); T(520, 760, 0.35, 'sine', 0.04 * v); T(760, 980, 0.4, 'sine', 0.03 * v, 0.08); };
+  recipes.knowledge = function (o) { var v = V(o); T(660, 660, 0.14, 'triangle', 0.05 * v); T(880, 880, 0.16, 'triangle', 0.045 * v, 0.09); T(1320, 1320, 0.24, 'sine', 0.03 * v, 0.18); };
+  recipes.levelup = function (o) { var v = V(o); T(523, 523, 0.18, 'triangle', 0.05 * v); T(659, 659, 0.18, 'triangle', 0.05 * v, 0.08); T(784, 784, 0.22, 'triangle', 0.05 * v, 0.16); T(1046, 1046, 0.4, 'sine', 0.03 * v, 0.24); N(0.3, 0.02 * v, 'highpass', 2500, 2000, 0.7); };
+  recipes.recombine = function (o) { var v = V(o); T(80, 50, 0.7, 'sine', 0.12 * v); T(160, 90, 0.8, 'sawtooth', 0.02 * v); N(0.7, 0.05 * v, 'lowpass', 220, 80, 0.7); };
+  recipes.rebuild = function (o) { var v = V(o); T(220, 520, 0.35, 'sine', 0.06 * v); T(520, 880, 0.4, 'triangle', 0.04 * v, 0.08); N(0.3, 0.02 * v, 'highpass', 1500, 1200, 0.7); };
+  recipes.hurt = function (o) { var v = V(o); N(0.1, 0.13 * v, 'lowpass', 350, 80, 0.7); T(180, 70, 0.16, 'sawtooth', 0.07 * v); };
+  recipes.place = function (o) { var v = V(o); N(0.12, 0.1 * v, 'lowpass', 300, 90, 0.7); T(110, 65, 0.16, 'sine', 0.12 * v); T(220, 280, 0.18, 'sine', 0.02 * v, 0.04); };
+  recipes.upgrade = function (o) { var v = V(o); T(600, 800, 0.12, 'triangle', 0.05 * v); T(800, 1100, 0.14, 'triangle', 0.045 * v, 0.08); T(1100, 1400, 0.22, 'sine', 0.03 * v, 0.16); };
+  recipes.sell = function (o) { var v = V(o); T(1000, 720, 0.12, 'triangle', 0.04 * v); T(720, 520, 0.14, 'sine', 0.035 * v, 0.08); };
+  recipes.gold = function (o) { var v = V(o); T(1200, 1600, 0.06, 'triangle', 0.035 * v); T(1500, 1800, 0.08, 'triangle', 0.02 * v, 0.05); };
+  recipes.wave = function (o) { var v = V(o); T(190, 140, 0.4, 'sawtooth', 0.04 * v); T(150, 110, 0.6, 'sine', 0.08 * v, 0.06); N(0.6, 0.05 * v, 'lowpass', 300, 100, 0.7); };
+  recipes.boss = function (o) { var v = V(o); T(80, 60, 1.0, 'sawtooth', 0.06 * v); T(120, 90, 1.0, 'sawtooth', 0.04 * v, 0.1); N(0.9, 0.08 * v, 'lowpass', 280, 70, 0.7); };
+  recipes.clear = function (o) { var v = V(o); N(0.55, 0.12 * v, 'bandpass', 200, 3000, 0.8); T(150, 900, 0.45, 'triangle', 0.04 * v); T(900, 150, 0.4, 'sine', 0.03 * v, 0.15); };
+  recipes.leak = function (o) { var v = V(o); T(180, 90, 0.25, 'square', 0.05 * v); T(90, 60, 0.35, 'sine', 0.08 * v); };
+  recipes.arrow = function (o) { var v = V(o); N(0.12, 0.05 * v, 'bandpass', 2000, 800, 0.8); T(600, 300, 0.08, 'triangle', 0.03 * v); };
+  recipes.enemyShot = function (o) { var v = V(o); N(0.06, 0.045 * v, 'highpass', 1000, 3000, 0.7); T(420, 250, 0.06, 'square', 0.02 * v); };
+  recipes.tankShot = function (o) { var v = V(o); N(0.22, 0.12 * v, 'lowpass', 500, 100, 0.8); T(100, 40, 0.24, 'sine', 0.10 * v); };
+  recipes.heliShot = function (o) { var v = V(o); N(0.08, 0.05 * v, 'bandpass', 700, 2000, 0.8); };
+  recipes.text = function (o) { var v = V(o), p = P(o) * (0.92 + Math.random() * 0.16); T(640 * p, 720 * p, 0.035, 'triangle', 0.025 * v); };
+  recipes.choice = function (o) { var v = V(o); T(760, 980, 0.09, 'triangle', 0.05 * v); T(980, 1220, 0.12, 'sine', 0.03 * v, 0.06); };
+  recipes.page = function (o) { var v = V(o); N(0.18, 0.04 * v, 'bandpass', 900, 1600, 0.7); T(260, 380, 0.12, 'sine', 0.025 * v); };
+  recipes.flash = function (o) { var v = V(o); T(900, 1400, 0.2, 'sine', 0.035 * v); N(0.3, 0.04 * v, 'highpass', 3000, 1800, 0.7); };
+  recipes.shake = function (o) { var v = V(o); N(0.4, 0.12 * v, 'lowpass', 500, 100, 0.7); T(70, 45, 0.45, 'sine', 0.12 * v); };
+  recipes.deliver = function (o) { var v = V(o); T(600, 820, 0.18, 'sine', 0.05 * v); T(820, 1040, 0.22, 'sine', 0.04 * v, 0.1); };
+  recipes.suspicion = function (o) { var v = V(o); T(280, 420, 0.35, 'triangle', 0.035 * v); T(420, 560, 0.3, 'sine', 0.025 * v, 0.12); };
+  recipes.heartbeat = function (o) { var v = V(o); T(70, 45, 0.16, 'sine', 0.11 * v); T(60, 38, 0.2, 'sine', 0.08 * v, 0.22); };
+  recipes.zskill = function (o) { var v = V(o); N(0.25, 0.06 * v, 'bandpass', 500, 2200, 0.8); T(260, 620, 0.22, 'sawtooth', 0.03 * v); };
+  recipes.zskillBig = function (o) { var v = V(o); N(0.5, 0.15 * v, 'lowpass', 800, 80, 0.8); T(90, 40, 0.5, 'sine', 0.16 * v); };
+  recipes.bossHit = function (o) { var v = V(o); N(0.18, 0.1 * v, 'lowpass', 600, 100, 0.8); T(140, 60, 0.18, 'sine', 0.1 * v); T(800, 400, 0.1, 'triangle', 0.03 * v); };
+  recipes.bossPhase = function (o) { var v = V(o); T(70, 50, 1.2, 'sawtooth', 0.05 * v); N(1, 0.1 * v, 'lowpass', 400, 60, 0.8); T(200, 100, 0.8, 'sine', 0.05 * v, 0.1); };
+
+  function showAudioToast(text) {
+    if (!document.body) return;
+    if (!audioToast) {
+      try {
+        var style = document.createElement('style');
+        style.id = 'lugsetSfxToastStyle';
+        style.textContent = '#lugsetSfxToast{position:fixed;left:50%;top:16px;transform:translate(-50%,-8px);z-index:2147483647;padding:7px 15px;border:1px solid rgba(226,199,165,.32);border-radius:2px;background:rgba(7,5,10,.86);color:#eadac7;font:12px "Microsoft YaHei",sans-serif;letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease}#lugsetSfxToast.show{opacity:1;transform:translate(-50%,0)}';
+        (document.head || document.documentElement).appendChild(style);
+        audioToast = document.createElement('div');
+        audioToast.id = 'lugsetSfxToast';
+        audioToast.setAttribute('role', 'status');
+        audioToast.setAttribute('aria-live', 'polite');
+        document.body.appendChild(audioToast);
+      } catch (e) { return; }
+    }
+    if (!audioToast) return;
+    audioToast.textContent = text;
+    audioToast.classList.add('show');
+    clearTimeout(audioToastTimer);
+    audioToastTimer = setTimeout(function () { if (audioToast) audioToast.classList.remove('show'); }, 1200);
+  }
+
+  function refreshButtons() {
+    var list = document.querySelectorAll('[data-sfx-toggle]');
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (b.hasAttribute('data-sfx-label')) {
+        b.textContent = b.getAttribute('data-sfx-label') + '：' + (enabled ? '开' : '关');
+      }
+      b.classList.toggle('sfx-off', !enabled);
+      b.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      b.setAttribute('aria-label', enabled ? '音效开' : '音效关');
+      b.title = enabled ? '音效开（点击或按 M 关闭）' : '音效关（点击或按 M 开启）';
+    }
+  }
+
+  function broadcastChildren() {
+    if (window.parent !== window) return;
+    for (var i = 0; i < window.frames.length; i++) {
+      try { window.frames[i].postMessage({ type: MSG, action: 'state', enabled: enabled }, '*'); } catch (e) {}
+    }
+  }
+
+  function applyEnabled(value, opts) {
+    opts = opts || {};
+    var next = !!value;
+    if (next === enabled) { refreshButtons(); return; }
+    enabled = next;
+    if (master && ctx) {
+      try { master.gain.setTargetAtTime(enabled ? MASTER : 0, ctx.currentTime, 0.015); } catch (e) { try { master.gain.value = enabled ? MASTER : 0; } catch (e2) {} }
+    }
+    if (opts.persist !== false) {
+      try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
+    }
+    if (opts.broadcast !== false) {
+      if (window.parent !== window) {
+        try { window.parent.postMessage({ type: MSG, action: 'change', enabled: enabled }, '*'); } catch (e) {}
+      } else {
+        broadcastChildren();
+      }
+    }
+    refreshButtons();
+    if (!opts.silent) {
+      showAudioToast(enabled ? '音效：开' : '音效：关');
+      try { window.dispatchEvent(new CustomEvent('sfxchange', { detail: { enabled: enabled } })); } catch (e) {}
+    }
+  }
+
+  function handleEditable(target) {
+    if (!target) return false;
+    var tag = (target.tagName || '').toLowerCase();
+    if (tag === 'textarea' || tag === 'select' || target.isContentEditable) return true;
+    if (tag === 'input') {
+      var type = (target.type || '').toLowerCase();
+      return ['text', 'search', 'email', 'url', 'tel', 'password', 'number'].indexOf(type) >= 0;
+    }
+    return false;
+  }
+
+  function handleClickCapture(ev) {
+    var target = ev.target;
+    if (!target || !target.closest) return;
+    var toggle = target.closest('[data-sfx-toggle]');
+    if (toggle) {
+      if (toggle.disabled) return;
+      var next = !enabled;
+      applyEnabled(next, { persist: true });
+      if (next) { unlock(); playRecipe('ui_confirm'); }
+      return;
+    }
+    var btn = target.closest('button');
+    if (!btn || btn.disabled || btn.getAttribute('data-no-sfx') === '1') return;
+    playRecipe('ui_click');
+  }
+
+  function handleKeyCapture(ev) {
+    if (ev.code !== 'KeyM' || ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (handleEditable(ev.target)) return;
+    ev.preventDefault();
+    var next = !enabled;
+    applyEnabled(next, { persist: true });
+    if (next) { unlock(); playRecipe('ui_confirm'); }
+  }
+
+  function handleMessage(ev) {
+    var d = ev.data;
+    if (!d || d.type !== MSG) return;
+    if (d.action === 'hello') {
+      try { ev.source.postMessage({ type: MSG, action: 'state', enabled: enabled }, '*'); } catch (e) {}
+      return;
+    }
+    if (d.action === 'state') {
+      applyEnabled(!!d.enabled, { persist: true, broadcast: false, silent: true });
+      return;
+    }
+    if (d.action === 'change') {
+      var next = !!d.enabled;
+      applyEnabled(next, { persist: true, broadcast: false, silent: true });
+      if (window.parent === window) broadcastChildren();
+    }
+  }
+
+  function playRecipe(name, opts) {
+    if (!enabled || !userActivated) return false;
+    var fn = recipes[name];
+    if (!fn) return false;
+    var c = ensureCtx();
+    if (!c) return false;
+    if (c.state !== 'running') {
+      if (c.state === 'suspended' || c.state === 'interrupted') {
+        try { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      }
+      return false;
+    }
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    var gap = throttle[name] == null ? 20 : throttle[name];
+    if (lastAt[name] && now - lastAt[name] < gap) return false;
+    lastAt[name] = now;
+    lastPlayed.name = name;
+    lastPlayed.at = now;
+    try { fn(opts || {}); } catch (e) { return false; }
+    return true;
+  }
+
+  function play(name, opts) { return playRecipe(name, opts); }
+
+  function renderOffline(name, opts) {
+    return new Promise(function (resolve) {
+      var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      var fn = recipes[name];
+      if (!OC || !fn) { resolve(null); return; }
+      var savedCtx = ctx, savedMaster = master, savedNoise = noiseBuffer;
+      try {
+        var off = new OC(1, 44100 * 2, 44100);
+        ctx = off;
+        master = off.createGain();
+        master.gain.value = MASTER;
+        master.connect(off.destination);
+        noiseBuffer = null;
+        fn(opts || {});
+        var rendering = off.startRendering();
+        rendering.then(function (buf) {
+          ctx = savedCtx; master = savedMaster; noiseBuffer = savedNoise;
+          var data = buf.getChannelData(0);
+          var peak = 0, sum = 0;
+          for (var i = 0; i < data.length; i++) { var a = Math.abs(data[i]); if (a > peak) peak = a; sum += data[i] * data[i]; }
+          resolve({ name: name, peak: peak, rms: Math.sqrt(sum / data.length), duration: buf.duration });
+        }, function () {
+          ctx = savedCtx; master = savedMaster; noiseBuffer = savedNoise;
+          resolve(null);
+        });
+      } catch (e) {
+        ctx = savedCtx; master = savedMaster; noiseBuffer = savedNoise;
+        resolve(null);
+      }
+    });
+  }
+  function initEvents() {
+    window.addEventListener('pointerdown', unlock, { capture: true, passive: true });
+    window.addEventListener('keydown', unlock, { capture: true, passive: true });
+    window.addEventListener('touchstart', unlock, { capture: true, passive: true });
+    document.addEventListener('click', handleClickCapture, true);
+    window.addEventListener('keydown', handleKeyCapture, true);
+    window.addEventListener('message', handleMessage);
+    if (window.parent !== window) {
+      try { window.parent.postMessage({ type: MSG, action: 'hello' }, '*'); } catch (e) {}
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', refreshButtons);
+    } else {
+      refreshButtons();
+    }
+    window.addEventListener('load', refreshButtons);
+    if (window.parent !== window) {
+      setTimeout(function () { try { window.parent.postMessage({ type: MSG, action: 'hello' }, '*'); } catch (e) {} }, 150);
+    }
+  }
+
+  window.SFX = {
+    __lugsetSfx: true,
+    version: 1,
+    play: play,
+    unlock: unlock,
+    setEnabled: function (v) { applyEnabled(!!v, { persist: true }); },
+    toggle: function () { var next = !enabled; applyEnabled(next, { persist: true }); return next; },
+    isEnabled: function () { return enabled; },
+    getState: function () {
+      return {
+        enabled: enabled,
+        activated: userActivated,
+        context: ctx ? ctx.state : 'none',
+        last: lastPlayed.name,
+        lastAt: lastPlayed.at,
+        sounds: Object.keys(recipes)
+      };
+    },
+    has: function (name) { return !!recipes[name]; },
+    list: function () { return Object.keys(recipes); },
+    renderOffline: renderOffline
+  };
+  initEvents();
+})();
+
+</script>
+</head>
+<body>
+<div id="loadingScreen" role="status" aria-live="polite">
+  <div class="loading-kicker">CHAPTER IV · WASTELAND GALGAME</div>
+  <div class="loading-title">灰烬余温</div>
+  <div class="loading-en">AFTERGLOW</div>
+  <div class="loading-bar"><span id="loadingBar"></span></div>
+  <div id="loadingInfo">正在加载第七区的夜色……</div>
+  <div class="loading-foot">点击 / 空格继续 · L 直达真结局</div>
+</div>
+
+<div class="vn-shell">
+  <main id="vnStage" class="vn-stage" tabindex="-1" aria-label="第四章 灰烬余温 视觉小说">
+    <div class="bg-stack">
+      <img id="bgLayerA" class="bg-layer" alt="" draggable="false">
+      <img id="bgLayerB" class="bg-layer" alt="" draggable="false">
+    </div>
+    <img id="spriteLayer" class="sprite-layer" alt="" draggable="false">
+    <img id="cgLayer" class="cg-layer" alt="" draggable="false">
+    <div class="stage-vignette"></div>
+    <div id="fxFlash" class="fx-flash"></div>
+
+    <section id="titleScreen" class="title-screen" hidden aria-label="灰烬余温 标题画面">
+      <img class="title-bg" src="chapter3_assets/bg/bg_ruined_city.jpg" alt="" draggable="false">
+      <img class="title-heroine" src="chapter3_assets/sprites/heroine_calm.png" alt="" draggable="false">
+      <div class="title-shade"></div>
+      <div class="title-seal">第四章</div>
+      <div class="title-copy">
+        <div class="title-kicker"><b>第四章</b> · 废土 GALGAME · 前置剧情</div>
+        <h1 class="title-main">灰烬<span class="accent">余温</span></h1>
+        <div class="title-en">AFTERGLOW</div>
+        <p class="title-tag">这一次，换我来给你送饭。</p>
+        <p class="title-desc">被规则删掉的世界线里，她活到了长大。<br>在一座正在吃人的废墟里，他必须重新学会做一个“人”。</p>
+        <nav class="title-menu" aria-label="标题菜单">
+          <button type="button" id="startBtn" class="primary">开始故事</button>
+          <button type="button" id="continueBtn" hidden>继续阅读</button>
+          <button type="button" id="loadFromTitleBtn">读取存档</button>
+          <button type="button" id="galleryBtn">CG · 结局 · 前置回想</button>
+          <button type="button" id="settingsBtn">设置</button>
+        </nav>
+        <div class="title-bottom">
+          <span id="titleMeta">CG 0 / 10 · ENDING 0 / 3</span>
+          <span class="l-hint">L 直达真结局</span>
+          <span class="l-hint">M 音效开关</span>
+        </div>
+      </div>
+      <div class="title-progress">CHAPTER IV / WASTELAND</div>
+    </section>
+
+    <section id="storyUi" class="story-ui" hidden>
+      <div class="story-hud">
+        <div class="chapter-mark">
+          <span class="chapter-mark-kicker" id="chapterMarkKicker">CHAPTER IV · AFTERGLOW</span>
+          <span class="chapter-mark-title" id="chapterMarkTitle">第四章 · 灰烬余温</span>
+          <span id="sceneLabel" class="scene-label"></span>
+        </div>
+        <div class="story-hud-right">
+          <button type="button" class="prelude-skip" id="preludeSkipBtn" hidden title="跳过前置剧情，直接进入正文">跳过前置剧情 →</button>
+          <div class="bond-hud" aria-label="羁绊值">
+            <span class="bond-hud-label">羁 绊</span>
+            <div class="bond-pips" id="bondPips">
+              <span class="bond-pip"></span><span class="bond-pip"></span><span class="bond-pip"></span><span class="bond-pip"></span><span class="bond-pip"></span>
+            </div>
+          </div>
+          <button type="button" class="hud-menu-button" id="topMenuBtn" aria-label="打开菜单" title="菜单（Esc）">≡</button>
+        </div>
+      </div>
+      <div id="choiceLayer" class="choice-layer" hidden></div>
+      <div id="dialogBox" class="dialog-box">
+        <div id="namePlate" class="name-plate" hidden></div>
+        <div id="dialogText" class="dialog-text" aria-live="polite"></div>
+        <div id="nextCue" class="next-cue">点击 / 空格继续</div>
+      </div>
+      <div class="dialog-tools">
+        <span class="tool-hint">点击 / 空格 / 回车继续</span>
+        <button type="button" class="tool-button" id="autoBtn">自动 A</button>
+        <button type="button" class="tool-button" id="skipBtn">快进 Ctrl</button>
+        <button type="button" class="tool-button" id="logBtn">记录</button>
+        <button type="button" class="tool-button" id="hideBtn">隐藏 H</button>
+        <button type="button" class="tool-button" id="saveBtn">存档</button>
+        <button type="button" class="tool-button" id="loadBtn">读档</button>
+      </div>
+      <div id="hideHint" class="hide-hint" hidden>界面已隐藏 · 点击画面或按 H 恢复</div>
+    </section>
+
+    <section id="endingOverlay" class="overlay ending-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="endingTitle">
+      <div class="overlay-panel ending-panel">
+        <div id="endingKicker" class="ending-kicker">TRUE END</div>
+        <h2 id="endingTitle" class="ending-title">灰烬余温</h2>
+        <div class="ending-rule"></div>
+        <p id="endingText" class="ending-text"></p>
+        <div id="endingCheatNote" class="ending-note" hidden>已跳过故事（L）</div>
+        <div class="ending-actions">
+          <button type="button" class="btn" id="endingRestartBtn">再读一次</button>
+          <button type="button" class="btn primary" id="endingExitBtn">回到标题</button>
+        </div>
+        <div id="endingProgress" class="ending-progress"></div>
+      </div>
+    </section>
+
+    <section id="logOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="logTitle">
+      <div class="overlay-panel">
+        <div class="overlay-head">
+          <div><h2 id="logTitle" class="overlay-title">记录</h2><div class="overlay-sub">BACKLOG</div></div>
+          <button type="button" class="overlay-close" data-close="logOverlay">关闭</button>
+        </div>
+        <div class="overlay-body"><div id="logList" class="log-list"></div></div>
+      </div>
+    </section>
+
+    <section id="saveOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+      <div class="overlay-panel" style="width:980px">
+        <div class="overlay-head">
+          <div><h2 id="saveTitle" class="overlay-title">存档</h2><div id="saveSub" class="overlay-sub">SAVE / LOAD</div></div>
+          <button type="button" class="overlay-close" data-close="saveOverlay">关闭</button>
+        </div>
+        <div class="overlay-body"><div id="saveSlots" class="save-slots"></div></div>
+        <div id="saveFoot" class="overlay-foot"></div>
+      </div>
+    </section>
+
+    <section id="settingsOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="overlay-panel" style="width:760px">
+        <div class="overlay-head">
+          <div><h2 id="settingsTitle" class="overlay-title">设置</h2><div class="overlay-sub">READING SETTINGS</div></div>
+          <button type="button" class="overlay-close" data-close="settingsOverlay">关闭</button>
+        </div>
+        <div class="overlay-body">
+          <div class="settings-rows">
+            <label class="setting-row">
+              <span class="setting-label">文字显示速度<small>自动打字速度</small></span>
+              <input type="range" id="textSpeedRange" min="12" max="90" step="1">
+              <span class="setting-value" id="textSpeedValue">42 字/秒</span>
+            </label>
+            <label class="setting-row">
+              <span class="setting-label">自动播放停顿<small>自动模式下每句的停顿</small></span>
+              <input type="range" id="autoDelayRange" min="5" max="40" step="1">
+              <span class="setting-value" id="autoDelayValue">1.4 秒</span>
+            </label>
+            <div class="setting-row sfx-row">
+              <span class="setting-label">音效<small>按钮、文字与剧情提示音；也可按 M 键切换</small></span>
+              <button type="button" class="btn small" data-sfx-toggle data-sfx-label="音效">音效：开</button>
+            </div>
+            <div class="setting-note">本作含废土、饥饿与战斗描写，是纯阅读视觉小说，没有背景音乐与语音；按钮、打字机与剧情音效可在上方开关。按 H 可以隐藏界面欣赏画面；按 Esc 打开暂停菜单。</div>
+          </div>
+        </div>
+        <div class="overlay-foot">
+          <button type="button" class="btn ghost" id="settingsResetBtn">恢复默认</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pauseOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="overlay-panel" style="width:520px;padding-bottom:24px">
+        <div class="overlay-head">
+          <div><h2 id="pauseTitle" class="overlay-title">暂停</h2><div class="overlay-sub">PAUSE</div></div>
+          <button type="button" class="overlay-close" data-close="pauseOverlay">关闭</button>
+        </div>
+        <div class="overlay-body">
+          <div class="pause-menu">
+            <button type="button" class="btn primary" id="pauseResumeBtn">继续阅读</button>
+            <button type="button" class="btn" id="pauseSaveBtn">存档</button>
+            <button type="button" class="btn" id="pauseLoadBtn">读档</button>
+            <button type="button" class="btn" id="pauseGalleryBtn">CG · 结局 · 前置回想</button>
+            <button type="button" class="btn" id="pauseSettingsBtn">设置</button>
+            <button type="button" class="btn" id="pauseTitleBtn">回到标题</button>
+          </div>
+          <div class="pause-note">返回标题会保留自动存档；手动存档不会自动覆盖。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galleryOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+      <div class="overlay-panel" style="width:1020px">
+        <div class="overlay-head">
+          <div><h2 id="galleryTitle" class="overlay-title">回想</h2><div class="overlay-sub">CG / ENDINGS / PRELUDE</div></div>
+          <button type="button" class="overlay-close" data-close="galleryOverlay">关闭</button>
+        </div>
+        <div class="overlay-body">
+          <div class="gallery-tabs">
+            <button type="button" class="gallery-tab active" id="galleryCgTab">CG 回想</button>
+            <button type="button" class="gallery-tab" id="galleryEndingTab">结局回想</button>
+            <button type="button" class="gallery-tab" id="galleryPreludeTab">前置剧情</button>
+          </div>
+          <div id="galleryBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cgViewer" class="overlay cg-viewer" hidden role="dialog" aria-modal="true" aria-label="CG 查看">
+      <img id="cgViewerImg" alt="">
+      <div id="cgViewerTitle" class="cg-viewer-title"></div>
+      <div id="cgViewerText" class="cg-viewer-text"></div>
+      <button type="button" class="btn" id="cgViewerCloseBtn">返回回想</button>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript><div class="noscript">需要启用 JavaScript 才能阅读本章。</div></noscript>
+  </main>
+</div>
+<script>
+/* 第四章 · 灰烬余温 — 废土 GALGAME / 视觉小说
+ * 纯本地 HTML + Canvas-free DOM layers。含本地合成音效，无背景音乐/语音、无狗。
+ * 引擎：分支脚本、打字机、自动/快进、羁绊、三结局、存读档、CG/结局回想、L 直达真结局。
+ */
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (n, lo, hi) { return Math.max(lo, Math.min(hi, n)); };
+  var sfx = function (name, opts) { try { if (window.SFX) window.SFX.play(name, opts); } catch (err) {} };
+  var EMBEDDED = new URLSearchParams(location.search).get('embedded') === '1';
+  var IMG_COUNT = 0;
+  var BG_SRC = {
+    city: 'chapter3_assets/bg/bg_ruined_city.jpg',
+    room: 'chapter3_assets/bg/bg_abandoned_room.jpg',
+    pit: 'chapter3_assets/bg/bg_pit.jpg',
+    rift: 'chapter3_assets/bg/bg_rift_gate.jpg'
+  };
+  var CG_SRC = {
+    wall: 'chapter3_assets/cg/cg_wall.jpg',
+    meal: 'chapter3_assets/cg/cg_meal.jpg',
+    reach: 'chapter3_assets/cg/cg_reach.jpg',
+    starving: 'chapter3_assets/cg/cg_starving.jpg',
+    closeup: 'chapter3_assets/cg/cg_closeup.jpg',
+    shelter: 'chapter3_assets/cg/cg_shelter.jpg',
+    bandage: 'chapter3_assets/cg/cg_bandage.jpg',
+    soldiers: 'chapter3_assets/cg/cg_soldiers.jpg',
+    curse: 'chapter3_assets/cg/cg_curse.jpg',
+    closeup2: 'chapter3_assets/cg/cg_closeup2.jpg'
+  };
+  var SPRITE_SRC = {
+    worry: 'chapter3_assets/sprites/heroine_worry.png',
+    calm: 'chapter3_assets/sprites/heroine_calm.png',
+    talk: 'chapter3_assets/sprites/heroine_talk.png',
+    power: 'chapter3_assets/sprites/heroine_power.png',
+    resolve: 'chapter3_assets/sprites/heroine_resolve.png'
+  };
+  var PRELUDE_INFO = [
+    { key: 'pre_01', title: '政厅封锁', note: '三年前，清理局的警灯把政厅门前染成红蓝两色；巨幕上只剩一片雪花。', src: 'chapter3_assets/prelude/pre_01.webp' },
+    { key: 'pre_02', title: '政厅清算', note: '哲野闯入政厅。执行官、警灯与秩序，一起倒在他脚下。', src: 'chapter3_assets/prelude/pre_02.webp' },
+    { key: 'pre_03', title: '军队入城', note: '坦克、装甲车、火箭车沿着高架桥下推进。', src: 'chapter3_assets/prelude/pre_03.webp' },
+    { key: 'pre_04', title: '钢铁封锁', note: '直升机盘旋，盾阵与装甲车把街道封成铁墙。', src: 'chapter3_assets/prelude/pre_04.webp' },
+    { key: 'pre_05', title: '红环与导弹', note: '规则之环在废墟中央亮起，导弹拖着尾焰落下。', src: 'chapter3_assets/prelude/pre_05.webp' },
+    { key: 'pre_06', title: '触手吞天', note: '黑潮从地底刺向天空，把导弹与钢铁一起吞没。', src: 'chapter3_assets/prelude/pre_06.webp' },
+    { key: 'pre_07', title: '暴君觉醒', note: '哲野站在黑潮中央，无数触手在他身后呼吸。', src: 'chapter3_assets/prelude/pre_07.webp' },
+    { key: 'pre_08', title: '巨镰', note: '巨镰挥下，整条街的防线被斩断。', src: 'chapter3_assets/prelude/pre_08.webp' },
+    { key: 'pre_09', title: '举车', note: '装甲车被触手托上半空，像一只玩具。', src: 'chapter3_assets/prelude/pre_09.webp' },
+    { key: 'pre_10', title: '拆毁', note: '坦克、直升机、路障，凡是指向他的东西都被拆碎。', src: 'chapter3_assets/prelude/pre_10.webp' },
+    { key: 'pre_11', title: '最后防线', note: '清理局最后的处刑队冲进废墟，等待他们的是蔓延过整条街的黑暗。', src: 'chapter3_assets/prelude/pre_11.webp' },
+    { key: 'pre_12', title: '政厅陷落', note: '政厅的玻璃碎了，巨幕只剩噪点，台阶上留下紫色的血。', src: 'chapter3_assets/prelude/pre_12.webp' },
+    { key: 'pre_13', title: '城市陷落', note: '军队覆没，第七区陷落。', src: 'chapter3_assets/prelude/pre_13.webp' },
+    { key: 'pre_14', title: '雨夜余烬', note: '那一夜之后，雨再没有停。', src: 'chapter3_assets/prelude/pre_14.webp' }
+  ];
+  var PRELUDE_SRC = {};
+  PRELUDE_INFO.forEach(function (p) { PRELUDE_SRC[p.key] = p.src; });
+  var PRELUDE_KEYS = PRELUDE_INFO.map(function (p) { return p.key; });
+  var ASSET_PATHS = [].concat(
+    Object.keys(BG_SRC).map(function (k) { return BG_SRC[k]; }),
+    Object.keys(CG_SRC).map(function (k) { return CG_SRC[k]; }),
+    Object.keys(SPRITE_SRC).map(function (k) { return SPRITE_SRC[k]; }),
+    PRELUDE_INFO.map(function (p) { return p.src; })
+  );
+
+  var CG_INFO = [
+    { key: 'wall', title: '雨壁', note: '断墙、雨夜，以及一把抵在后颈的匕首。' },
+    { key: 'meal', title: '一盘饭', note: '她坐在对面，把最后的米都拨进他的盘子。' },
+    { key: 'reach', title: '别过去', note: '她朝饿汉伸出手，却被人攥住了手腕。' },
+    { key: 'starving', title: '刀与饥饿', note: '刀尖在晨光里发抖，她还是偏开了。' },
+    { key: 'closeup', title: '近在咫尺', note: '一个问句，一句承诺，一段没头没尾的从前。' },
+    { key: 'shelter', title: '月下避难所', note: '月夜、破窗与一条旧毯子；房间里多了一个不速之客。' },
+    { key: 'bandage', title: '包扎', note: '他给她的手包扎，像在给什么易碎的东西打结。' },
+    { key: 'soldiers', title: '裂隙之前', note: '军队、电弧，以及她掌心里最后一点温度。' },
+    { key: 'curse', title: '暴君', note: '当紫黑色的火吞没一切，她成了唯一没有还手的人。' },
+    { key: 'closeup2', title: '灰烬余温', note: '这一次，没有人再被留在火里。' }
+  ];
+
+  var ENDINGS = {
+    true: {
+      mark: 'TRUE END',
+      title: '灰烬余温',
+      text: '她活下来了。这一次，没有人再被留在火里。',
+      cg: 'closeup2'
+    },
+    normal: {
+      mark: 'NORMAL END',
+      title: '各自天明',
+      text: '世界被修好了。可有些温度，只留在胃里。',
+      cg: 'closeup'
+    },
+    bad: {
+      mark: 'BAD END',
+      title: '暴君仍在',
+      text: '他选择了力量。她成了最后一段没有被烧掉的记忆。',
+      cg: 'curse'
+    }
+  };
+
+  // ---- story helpers ----
+  var S = function (who, text, extra) { return Object.assign({ who: who, text: text }, extra || {}); };
+  var N = function (text, extra) { return Object.assign({ text: text }, extra || {}); };
+
+  // Labels are blocks of dialogue nodes. Nodes with no text and a goto/if jump immediately.
+  // A node may have choices; they can only be answered after its text finishes.
+  var STORY = {
+    prelude: [
+      N('三年前。清理局的警灯把政厅门前染成红蓝两色，巨幕上只剩一片雪花。', { bg: 'city', prelude: 'pre_01', scene: '前置剧情 · 三年前' }),
+      N('他们宣布“暴君”必须被清除。哲野却先一步走进政厅，把执行官一个个打倒。', { prelude: 'pre_02', scene: '前置剧情 · 政厅' }),
+      N('军队进城了。坦克、装甲车、火箭车沿着高架桥下排开，炮口全部指向废墟中央。', { prelude: 'pre_03', scene: '前置剧情 · 高架桥' }),
+      N('直升机在头顶盘旋，盾阵与装甲车把街道封成铁墙。他们以为，这足够围杀一个人。', { prelude: 'pre_04', scene: '前置剧情 · 钢铁封锁' }),
+      N('红色的规则之环，在废墟中央亮起。导弹拖着尾焰落下，所有人都以为，一切会在这里结束。', { prelude: 'pre_05', scene: '前置剧情 · 红环' }),
+      N('爆炸没有响起。黑潮从地底刺向天空，把导弹和钢铁一起吞没。', { prelude: 'pre_06', scene: '前置剧情 · 黑潮' }),
+      N('哲野站在黑潮中央。他的身后，无数触手正在呼吸。', { prelude: 'pre_07', scene: '前置剧情 · 暴君' }),
+      N('他抬起巨镰。那一刀，斩断了整条街的防线。', { prelude: 'pre_08', scene: '前置剧情 · 巨镰' }),
+      N('装甲车被触手托上半空。钢铁在它们手里，像一只玩具。', { prelude: 'pre_09', scene: '前置剧情 · 举车' }),
+      N('坦克、直升机、掩体——凡是还在抵抗的，都被一件件拆碎。', { prelude: 'pre_10', scene: '前置剧情 · 拆毁' }),
+      N('清理局最后的处刑队冲进废墟。等待他们的，是蔓延过整条街的黑暗。', { prelude: 'pre_11', scene: '前置剧情 · 最后防线' }),
+      N('政厅的玻璃碎了，巨幕只剩噪点。台阶上，紫色的血一直流到雨里。', { prelude: 'pre_12', scene: '前置剧情 · 政厅陷落' }),
+      N('军队覆没。第七区陷落。', { prelude: 'pre_13', scene: '前置剧情 · 陷落' }),
+      N('那一夜之后，雨再没有停。', { prelude: 'pre_14', scene: '前置剧情 · 余烬', goto: 'start' })
+    ],
+    start: [
+      N('第七区陷落的第三年，雨一直没有停。', { bg: 'city', scene: '第七区 · 雨夜', cg: null, sprite: null }),
+      N('清理局的广播在废墟上空一遍遍回荡——“发现规则残留，立即清除。”'),
+      N('哲野靠在断裂的高架桥下，低头看着掌心里那簇紫黑色的火苗。'),
+      N('他不记得自己是谁。只记得饥饿，和一个反复出现的梦——梦里有人把温热的饭递到他手上。'),
+      N('远处，装甲车碾过碎玻璃的声音越来越近。'),
+      N('他刚要起身，一把匕首抵住了他的后颈。'),
+      N('下一瞬，他已经把身后的人按在了断墙上。', { cg: 'wall' }),
+      S('少女', '……别动。'),
+      S('少女', '你身上的味道，已经引来它们了。'),
+      S('哲野', '你是谁？'),
+      S('少女', '名字不重要。你饿了吧？'),
+      N('她从旧斗篷里摸出一个用油纸包着的饭团。雨水顺着她的发梢往下滴。'),
+      S('哲野', '为什么给我？'),
+      S('少女', '因为有人告诉过我，饿着肚子的人，连愤怒都撑不到明天。'),
+      S('哲野', '我们见过？'),
+      S('少女', '你猜。'),
+      N('远处传来轮胎碾过碎石的声音。少女忽然抓住他的手腕。'),
+      S('少女', '先走。'),
+      N('她没有回头，拉着他钻进了高架桥下的检修井。', { cg: null, sprite: 'worry' }),
+      { goto: 'room' }
+    ],
+
+    room: [
+      N('检修井的尽头，是一家早已停业的照相馆。', { bg: 'room', scene: '废弃照相馆 · 灶台边', cg: null, sprite: 'calm' }),
+      N('窗玻璃碎了一半，雨气从破口涌进来。少女熟门熟路地点燃了灶火。'),
+      S('少女', '这里以前是家照相馆。没有电，但灶台还能用。'),
+      N('她拆开一袋受潮的米，把最后的半碗倒进锅里。'),
+      N('米香升起来的时候，哲野听见自己的胃不争气地响了一声。'),
+      S('少女', '别笑。我听见了。'),
+      N('她把满满一盘饭放在他面前，自己坐在对面，碗里只有几粒泡开的米。', { cg: 'meal' }),
+      S('哲野', '你就吃这些？'),
+      S('少女', '我吃过了。'),
+      N('她肚子轻轻叫了一声。两个人都沉默了一下。'),
+      S('少女', '……你快吃。凉了就不好吃了。'),
+      N('哲野看着那盘饭。那画面忽然和梦里的某个瞬间重叠。', {
+        choices: [
+          { text: '把饭分成两半，推到她面前。', bond: 2, goto: 'meal_share' },
+          { text: '把盘子推回去：“你先吃。”', bond: 1, goto: 'meal_give' },
+          { text: '低下头，把饭全部吃完。', bond: 0, goto: 'meal_eat' }
+        ]
+      })
+    ],
+    meal_share: [
+      S('哲野', '一人一半。'),
+      N('他用筷子在盘子中间划了一道歪歪扭扭的线。少女低头看了很久。'),
+      S('少女', '……你这个人，真奇怪。'),
+      N('她吃得很快，最后连盘子边缘的米粒都拨进了嘴里。'),
+      { goto: 'meal_done' }
+    ],
+    meal_give: [
+      S('哲野', '你先吃。我不至于和一个饿肚子的人抢饭。'),
+      S('少女', '你总是这样吗？'),
+      S('哲野', '怎样？'),
+      S('少女', '把最后一口留给别人。'),
+      N('她没再推辞。小口小口地吃完之后，把空盘子往他面前推了推。'),
+      { goto: 'meal_done' }
+    ],
+    meal_eat: [
+      N('他低下头，一口接一口把饭吃完。'),
+      N('少女托着腮看他，像是在确认什么。等哲野抬起头，她面前仍然只有那只空碗。'),
+      S('少女', '好吃吗？'),
+      S('哲野', '……嗯。'),
+      N('他放下筷子，忽然觉得喉咙里堵着什么。'),
+      { goto: 'meal_done' }
+    ],
+    meal_done: [
+      N('饭后，少女蹲在窗边补斗篷的裂口。袖口沾着几块早已干透的血迹。', { bg: 'room', cg: null, sprite: 'talk', scene: '废弃照相馆 · 窗边' }),
+      S('哲野', '你受伤了？'),
+      S('少女', '不是我的。'),
+      S('哲野', '那是谁的？'),
+      S('少女', '一个已经跑掉的人。'),
+      N('她咬断线头，抬起头来。'),
+      S('少女', '清理局在追你，不是因为你杀过人。是因为你身上有他们造不出来的东西。'),
+      S('哲野', '你知道他们为什么追你吗？'),
+      S('少女', '因为我记得一个不该记得的人。'),
+      S('哲野', '谁？'),
+      S('少女', '一个笨蛋。'),
+      N('她笑了一下，把斗篷披回肩上。'),
+      S('少女', '你吃完这顿饭，就走吧。往北，穿过废弃地铁，能出第七区。'),
+      S('哲野', '那你呢？'),
+      S('少女', '我留在这里。他们看见我，就不会去追你。'),
+      S('哲野', '为什么？'),
+      S('少女', '因为……'),
+      N('她想了想。'),
+      S('少女', '因为你以前也这样。'),
+      S('哲野', '以前？'),
+      S('少女', '你又问了。'),
+      N('她忽然凑近了些。两个人之间只剩下一道从破窗照进来的灰光。', { cg: 'closeup', sprite: null }),
+      S('少女', '如果明天我们还能活着见面，你还会来吃我做的饭吗？'),
+      S('哲野', '……会。'),
+      N('她伸出手，用指节轻轻碰了一下他的掌心。', { cg: null, sprite: 'talk' }),
+      N('哲野低下头，看见自己的掌心里，紫黑色的火苗不知什么时候已经熄下去了。'),
+      { goto: 'streets' }
+    ],
+
+    streets: [
+      N('第二天清晨，雨停了一会儿。他们沿着倒塌的商业街往北走。', { bg: 'city', cg: null, sprite: 'calm', scene: '第七区 · 北街' }),
+      N('街道两旁的楼像被剖开的胸腔，钢筋从里面支出来。'),
+      N('转角处，一个饿得脱了形的人正翻着垃圾袋。他听见脚步声，抬起头。'),
+      N('少女停下脚步，从口袋里摸出半块压缩饼干。'),
+      S('哲野', '别过去。'),
+      N('他一把抓住了她的手腕。', { cg: 'reach', sprite: null }),
+      S('少女', '他只是饿了。'),
+      S('哲野', '他已经不是人了。'),
+      S('少女', '那我也一样。'),
+      N('男人猛地扑了过来。', { cg: 'starving' }),
+      S('少女', '退后！'),
+      N('刀尖在晨光里抖了一下。她最终还是偏开了刀刃。'),
+      N('男人一把抢走饼干，跌跌撞撞地逃进了巷子。'),
+      N('少女喘着气，把刀收回鞘里。', { cg: null, sprite: 'talk' }),
+      S('哲野', '你刚才为什么不刺下去？'),
+      S('少女', '因为他只是想活下去。'),
+      S('哲野', '你也是。'),
+      S('少女', '可是我已经抢到了饭。'),
+      N('她顿了顿，看向他。'),
+      S('少女', '而且，你还在。'),
+      N('哲野没有回答。他忽然不确定，自己到底算是她的什么人。', {
+        choices: [
+          { text: '“下次，别一个人冲上去。”', bond: 1, goto: 'streets_soft' },
+          { text: '“你太心软了。”', bond: 0, goto: 'streets_plain' },
+          { text: '“你会因为这种心软死掉的。”', bond: -1, goto: 'streets_cold' }
+        ]
+      })
+    ],
+    streets_soft: [
+      S('哲野', '下次，别一个人冲上去。'),
+      S('少女', '那你和我一起？'),
+      S('哲野', '……嗯。'),
+      S('少女', '好。我数三下，你就跟我一起跑。'),
+      S('哲野', '数三下干什么？'),
+      S('少女', '数一数，万一你反悔了呢。'),
+      N('她把饼干碎屑拍掉，往前走了半步，又回头等他。'),
+      { goto: 'pit' }
+    ],
+    streets_plain: [
+      S('哲野', '你太心软了。'),
+      S('少女', '是吗。'),
+      S('少女', '可你刚刚也没有用那团火。'),
+      S('哲野', '……'),
+      S('少女', '所以我们彼此彼此。'),
+      N('她没有再说什么，独自往巷子深处走去。哲野跟上去时，发现自己的脚步比想象中更急。'),
+      { goto: 'pit' }
+    ],
+    streets_cold: [
+      S('哲野', '你会因为这种心软死掉的。'),
+      S('少女', '也许吧。'),
+      N('她垂下手，刀在身侧晃了一下。'),
+      S('少女', '可至少死之前，我还能给一个人饭吃。'),
+      N('她继续往前走。哲野落后她半步，忽然觉得那半步像隔着很多年。'),
+      { goto: 'pit' }
+    ],
+
+    pit: [
+      N('清理局的巡逻队很快封住了街道。少女带着哲野从一扇破损的检修门，钻进了第七区的地下。', { bg: 'pit', cg: null, sprite: 'talk', scene: '第七区地下 · 弃置斗场' }),
+      N('台阶尽头是一座被遗忘的圆形斗场。地砖缝里爬满紫黑色的根须，像一颗巨大心脏的血管。'),
+      S('哲野', '这里是什么地方？'),
+      S('少女', '清理局丢弃失败实验体的地方。'),
+      N('她话音刚落，地面忽然震动了一下。'),
+      N('一根根须破土而出，缠住了哲野的脚踝。'),
+      N('哲野闷哼着跪下去，掌心的紫火不受控制地窜了起来。'),
+      N('少女扑过来，用匕首割断了那根触须。', { cg: 'bandage', sprite: null, fx: 'flash' }),
+      N('锋利的根刺划破了她的手臂。血很快浸透了灰色斗篷。'),
+      S('哲野', '别过来——！'),
+      S('少女', '小伤。'),
+      N('哲野从怀里摸出一只旧药瓶，把药粉洒在她伤口上，又撕下衣摆替她包扎。他的手指在发抖，却把结打得很慢。'),
+      S('少女', '你以前也给谁包扎过吗？'),
+      S('哲野', '不记得了。'),
+      S('少女', '那挺好的。'),
+      S('少女', '说明这一次，是你想记住的。'),
+      N('她低下头，看着他打好的结，忽然笑了一下。'),
+      S('少女', '你的系法，跟包扎断头台似的。'),
+      S('哲野', '……闭嘴。'),
+      N('就在这时，斗场中央的根须骤然缩紧，裂开一道发光的缝隙。', { cg: null, sprite: 'talk' }),
+      N('机械声在头顶响起——'),
+      S('清理局广播', '“第七区修正程序启动。目标：清除违规记忆体。”'),
+      S('少女', '……他们在找我了。'),
+      { goto: 'night' }
+    ],
+
+    night: [
+      N('夜里，他们躲回照相馆。', { bg: 'room', cg: null, sprite: 'resolve', scene: '废弃照相馆 · 入夜' }),
+      N('少女裹着一条旧毯子蜷在沙发上，脸色比墙还白。'),
+      N('哲野坐在另一头，听着窗外的雨声。'),
+      N('门忽然被推开了。一个穿黑色风衣的男人走了进来，像走进一间早就属于他的房间。'),
+      S('慕枫', '好久不见，哥哥。', { cg: 'shelter', sprite: null }),
+      S('哲野', '……你叫我什么？'),
+      S('慕枫', '果然不记得了。'),
+      N('慕枫扫了一眼沙发上的少女，眼神很冷。'),
+      S('慕枫', '你身边这个女人，是规则漏掉的一段错误。她不该记得你。'),
+      S('少女', '我只是没忘记。'),
+      S('慕枫', '没忘记，就是错误。'),
+      S('慕枫', '清理局已经在第七区外面布好了封锁。天亮之前，裂隙会打开一次。把她送进去，世界会自己补上这个洞。你也能活下去。'),
+      S('哲野', '如果我不交呢？'),
+      S('慕枫', '那你就会变回那个东西。'),
+      S('慕枫', '你很清楚，哥哥。你每一次想保护谁，最后都会把对方烧成灰。'),
+      N('屋子里安静下来。雨点敲着破窗，像无数只手指。'),
+      S('少女', '哲野。'),
+      N('她裹着毯子坐在那里，看着他。'),
+      S('少女', '你决定吧。'),
+      S('少女', '不管你怎么选，我都不怪你。'),
+      N('哲野看着她，忽然发现自己想不起她的名字。可他知道，自己不想再失去她一次。', {
+        choices: [
+          { text: '“她不是错误。我护她。”', bond: 2, goto: 'night_refuse' },
+          { text: '“让她自己选。”', bond: 1, goto: 'night_ask' },
+          { text: '“……慕枫，带她走。”', bond: 0, goto: 'normal_exit' }
+        ]
+      })
+    ],
+    night_refuse: [
+      S('哲野', '她不是错误。', { bg: 'room', cg: null, sprite: 'calm' }),
+      S('慕枫', '你连她是谁都不知道。'),
+      S('哲野', '我知道她让我吃了一顿热饭。'),
+      N('慕枫看了他很久，忽然笑了。'),
+      S('慕枫', '那就选吧。天亮之前，裂隙前面见。'),
+      N('他转身走进雨里。门没有关。'),
+      S('少女', '刚才那两句话，你说得太大声了。', { cg: 'shelter', sprite: null }),
+      S('哲野', '怕他没听见？'),
+      S('少女', '怕我没听见。'),
+      N('她低下头，耳尖有点红。'),
+      N('哲野伸出手。她看了他一眼，把冰凉的手指放进他的掌心。', { goto: 'rift' })
+    ],
+    night_ask: [
+      S('哲野', '让她自己选。', { bg: 'room', cg: null, sprite: 'calm' }),
+      S('慕枫', '有趣。'),
+      N('慕枫靠在门边，等着。'),
+      S('少女', '我想留下。'),
+      S('少女', '不是因为你是好人。是因为你说了要保护我。'),
+      N('她说完自己也愣了一下，像是才想起这句话是谁先说过的。'),
+      S('慕枫', '……随你们。天亮之前，裂隙前面见。'),
+      N('慕枫离开后，她把手覆在哲野的手背上。'),
+      S('少女', '这次不算你选。下一次，你要自己说。'),
+      N('哲野看着她，点了点头。', { goto: 'rift' })
+    ],
+    normal_exit: [
+      S('哲野', '……带她走吧。', { bg: 'room', cg: null, sprite: 'calm', scene: '废弃照相馆 · 夜' }),
+      N('他没有看她。少女沉默了一会儿，站起身，把毯子叠好放在沙发上。'),
+      S('少女', '饭钱还没收呢。', { cg: 'closeup', sprite: null }),
+      S('少女', '下次记得还。'),
+      S('哲野', '……嗯。'),
+      N('她从哲野身边走过。门口的雨声一下子大了，又忽然小了。'),
+      N('门关上以后，屋子里只剩下一桌冷掉的饭。'),
+      N('哲野拿起她用过的碗，把碗边剩下的米粒一颗一颗吃掉。', { cg: null, sprite: null, bg: 'room' }),
+      N('天亮时，清理局撤走了。世界被修好了。'),
+      N('只是他偶尔会在吃饭时抬头，觉得对面应该坐着一个人。'),
+      N('可他连她的样子都想不起来了。'),
+      { ending: 'normal' }
+    ],
+
+    rift: [
+      N('天快亮时，他们来到第七区的尽头。', { bg: 'rift', cg: null, sprite: 'power', scene: '第七区尽头 · 裂隙' }),
+      N('一扇嵌在混凝土里的裂隙敞开着，青绿色的电光从裂缝深处溢出来。'),
+      N('裂隙两旁，穿黑色作战服的士兵已经等在那里。'),
+      S('少女', '你怕吗？', { cg: 'soldiers', sprite: null, fx: 'flash' }),
+      S('哲野', '怕。'),
+      S('少女', '我也怕。'),
+      N('她把手里的匕首握紧了一点。'),
+      S('慕枫', '最后问一次，哥哥。'),
+      S('慕枫', '把她交给我们，你还是普通人。把她留下，你就不再是。'),
+      N('裂隙里的光越来越亮。哲野低头，看见自己掌心那簇紫火正映在少女的眼睛里。'),
+      N('她的眼睛是红色的。'),
+      N('他忽然想起那个反复出现的梦：火里伸出来的一只手，和一碗吃不完的饭。', {
+        choices: [
+          { text: '握住她的手。', bond: 0, goto: 'final_hold' },
+          { text: '松开手，让她走。', bond: 0, goto: 'normal_end' },
+          { text: '释放诅咒，把所有人一起拖进深渊。', bond: 0, goto: 'bad_end' }
+        ]
+      })
+    ],
+    final_hold: [
+      { if: function (st) { return st.bond >= 4; }, then: 'true_end', else: 'normal_hold' }
+    ],
+    true_end: [
+      N('哲野握住她的手，往前迈了一步。', { bg: 'rift', cg: null, sprite: 'power', scene: '裂隙 · 光中' }),
+      S('少女', '哲野？', { cg: 'soldiers', sprite: null }),
+      S('哲野', '我记不起来从前。但这一次，我记得你。'),
+      N('紫黑色的火焰从他脚边暴起，却没有烧向任何人。'),
+      N('枪声被火光吞没。慕枫抬手挡住眼睛。'),
+      S('慕枫', '……你疯了。'),
+      S('哲野', '也许。'),
+      N('他拉着她，一头撞进裂隙的光里。'),
+      N('裂隙的另一边，是另一座正在下雨的废墟。', { cg: 'bandage', sprite: null, fx: 'flash' }),
+      N('少女靠在断墙上，斗篷下面渗出血。哲野跪下来，替她把伤口重新包扎好。'),
+      S('少女', '我们逃出来了？'),
+      S('哲野', '嗯。'),
+      S('少女', '你的眼睛……变回来了。'),
+      S('哲野', '有吗。'),
+      S('少女', '嗯。更好看了。'),
+      N('她笑着，眼泪却掉了下来。'),
+      S('少女', '下一次，换我给你送饭。', { cg: 'closeup2', sprite: null }),
+      S('哲野', '不。'),
+      S('哲野', '这一次，换我送。'),
+      N('少女愣住了，然后笑出声来。她伸手擦掉眼泪，把脸埋进他的掌心。'),
+      N('裂隙在他们身后缓缓合上。雨还在下。'),
+      N('这一次，没有人再被留在火里。'),
+      { ending: 'true' }
+    ],
+    normal_end: [
+      S('哲野', '……去吧。', { bg: 'rift', cg: null, sprite: 'resolve', scene: '第七区尽头 · 裂隙' }),
+      S('少女', '嗯。'),
+      N('她松开手，朝裂隙走去。走到一半，她停下脚步，回头看了他一眼。'),
+      S('少女', '哲野。'),
+      S('少女', '如果下一次我们还能见面——'),
+      N('她的话被裂隙的电光吞没了。'),
+      N('等到光散去，那里已经没有人了。', { cg: 'soldiers', sprite: null }),
+      S('慕枫', '世界会忘记她。你也会。'),
+      S('哲野', '……至少让我记得这顿饭。'),
+      N('他蹲下身，把少女留下的半块压缩饼干放进嘴里。'),
+      N('很硬，很干。可他嚼得很慢。'),
+      { ending: 'normal' }
+    ],
+    normal_hold: [
+      N('哲野握住了她的手。', { bg: 'rift', cg: null, sprite: 'worry', scene: '裂隙 · 光中' }),
+      N('可裂隙里的光只照亮了她一个人。'),
+      S('少女', '……你还没想起怎么好好吃饭呢。'),
+      N('她轻轻抽回手，把他往后退了一步。'),
+      S('少女', '别死在这里。'),
+      N('她转身走进光里，像一粒灰被风吹散。'),
+      N('裂隙合上了。', { cg: 'soldiers', sprite: null }),
+      S('慕枫', '她本来就不该存在。'),
+      S('哲野', '……'),
+      N('他站在雨里，掌心还残留着一点温度。'),
+      N('世界忘了她。可他的胃还记得那盘饭。'),
+      { ending: 'normal' }
+    ],
+    bad_end: [
+      N('哲野松开了她的手。', { bg: 'rift', cg: null, sprite: 'power', scene: '裂隙 · 失控' }),
+      N('紫黑色的火焰从裂隙两侧的墙里溢出来，像千万条苏醒的蛇。'),
+      N('枪声、雨声、慕枫的喊声，在一瞬间都变得很远。', { cg: 'curse', sprite: null, fx: 'flash' }),
+      N('等哲野重新看见眼前的颜色时，少女正倒在碎石里。'),
+      S('少女', '……哲野……'),
+      N('她朝他伸出手。她的眼睛，正在变成和他一样的红色。'),
+      N('哲野想握住那只手，指尖却先长出了新的黑色鳞片。'),
+      S('慕枫', '我说过的，哥哥。'),
+      N('第七区的封锁线在黎明前被冲破。'),
+      N('废墟里多了一个暴君。'),
+      N('和一个再也没有人会去送饭的女孩。'),
+      { ending: 'bad' }
+    ]
+  };
+
+  var GALLERY_CG_KEYS = CG_INFO.map(function (x) { return x.key; });
+  var ENDING_KEYS = ['true', 'normal', 'bad'];
+
+  var LS = {
+    settings: 'lugset_ch3_settings_v1',
+    autosave: 'lugset_ch3_autosave_v1',
+    saves: 'lugset_ch3_saves_v1',
+    gallery: 'lugset_ch3_gallery_v1'
+  };
+  var DEFAULT_SETTINGS = { textSpeed: 42, autoDelayMs: 1400 };
+  var settings = Object.assign({}, DEFAULT_SETTINGS);
+  var manualSaves = [null, null, null];
+  var gallery = { cgs: {}, endings: {}, preludes: {} };
+  var runtime = {
+    mode: 'loading',
+    label: 'start',
+    index: 0,
+    bond: 0,
+    bg: 'city',
+    cg: null,
+    prelude: null,
+    sprite: null,
+    scene: '',
+    text: '',
+    textComplete: false,
+    revealStart: 0,
+    currentText: '',
+    currentNode: null,
+    choices: [],
+    choicesVisible: false,
+    auto: false,
+    skipMode: false,
+    skipHeld: false,
+    uiHidden: false,
+    autoAt: 0,
+    blipChars: 0,
+    cheated: false,
+    endingId: null,
+    backlog: [],
+    backlogKey: '',
+    imagesLoaded: 0,
+    imagesTotal: ASSET_PATHS.length,
+    imageErrors: [],
+    saveOpenedFromTitle: false,
+    galleryTab: 'cg',
+    booted: false,
+    fxTimer: 0
+  };
+  var toastTimer = 0;
+
+  var el = {
+    loading: $('loadingScreen'), loadingBar: $('loadingBar'), loadingInfo: $('loadingInfo'),
+    stage: $('vnStage'), title: $('titleScreen'), storyUi: $('storyUi'), storyHud: document.querySelector('.story-hud'),
+    bgLayers: [$('bgLayerA'), $('bgLayerB')], sprite: $('spriteLayer'), cg: $('cgLayer'), fxFlash: $('fxFlash'),
+    sceneLabel: $('sceneLabel'), bondPips: $('bondPips'), bondHud: document.querySelector('.bond-hud'),
+    chapterKicker: $('chapterMarkKicker'), chapterTitle: $('chapterMarkTitle'), preludeSkipBtn: $('preludeSkipBtn'),
+    menuBtn: $('topMenuBtn'), dialogBox: $('dialogBox'), namePlate: $('namePlate'), dialogText: $('dialogText'),
+    nextCue: $('nextCue'), choiceLayer: $('choiceLayer'), tools: document.querySelector('.dialog-tools'),
+    autoBtn: $('autoBtn'), skipBtn: $('skipBtn'), logBtn: $('logBtn'), hideBtn: $('hideBtn'), saveBtn: $('saveBtn'), loadBtn: $('loadBtn'),
+    hideHint: $('hideHint'), ending: $('endingOverlay'), endingKicker: $('endingKicker'), endingTitle: $('endingTitle'),
+    endingText: $('endingText'), endingCheatNote: $('endingCheatNote'), endingProgress: $('endingProgress'),
+    endingRestartBtn: $('endingRestartBtn'), endingExitBtn: $('endingExitBtn'),
+    log: $('logOverlay'), logList: $('logList'), save: $('saveOverlay'), saveTitle: $('saveTitle'), saveSub: $('saveSub'), saveSlots: $('saveSlots'), saveFoot: $('saveFoot'),
+    settings: $('settingsOverlay'), textSpeedRange: $('textSpeedRange'), textSpeedValue: $('textSpeedValue'), autoDelayRange: $('autoDelayRange'), autoDelayValue: $('autoDelayValue'),
+    pause: $('pauseOverlay'), gallery: $('galleryOverlay'), galleryBody: $('galleryBody'), galleryCgTab: $('galleryCgTab'), galleryEndingTab: $('galleryEndingTab'), galleryPreludeTab: $('galleryPreludeTab'),
+    cgViewer: $('cgViewer'), cgViewerImg: $('cgViewerImg'), cgViewerTitle: $('cgViewerTitle'), cgViewerText: $('cgViewerText'), cgViewerCloseBtn: $('cgViewerCloseBtn'),
+    toast: $('toast'),
+    startBtn: $('startBtn'), continueBtn: $('continueBtn'), loadFromTitleBtn: $('loadFromTitleBtn'), galleryBtn: $('galleryBtn'), settingsBtn: $('settingsBtn'),
+    titleMeta: $('titleMeta')
+  };
+
+  function safeParse(text, fallback) {
+    try { return text ? JSON.parse(text) : fallback; } catch (e) { return fallback; }
+  }
+  function readLS(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? safeParse(raw, fallback) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function writeLS(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+  function removeLS(key) {
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+
+  function loadSettings() {
+    var s = readLS(LS.settings, null);
+    if (s && Number.isFinite(Number(s.textSpeed))) settings.textSpeed = clamp(Number(s.textSpeed), 12, 90);
+    if (s && Number.isFinite(Number(s.autoDelayMs))) settings.autoDelayMs = clamp(Number(s.autoDelayMs), 500, 4000);
+  }
+  function saveSettings() { writeLS(LS.settings, settings); }
+  function loadGallery() {
+    var g = readLS(LS.gallery, null);
+    if (g) {
+      if (g.cgs && typeof g.cgs === 'object') {
+        Object.keys(g.cgs).forEach(function (k) { if (GALLERY_CG_KEYS.indexOf(k) >= 0 && g.cgs[k]) gallery.cgs[k] = true; });
+      }
+      if (g.endings && typeof g.endings === 'object') {
+        Object.keys(g.endings).forEach(function (k) { if (ENDING_KEYS.indexOf(k) >= 0 && g.endings[k]) gallery.endings[k] = true; });
+      }
+      if (g.preludes && typeof g.preludes === 'object') {
+        Object.keys(g.preludes).forEach(function (k) { if (PRELUDE_KEYS.indexOf(k) >= 0 && g.preludes[k]) gallery.preludes[k] = true; });
+      }
+    }
+  }
+  function saveGallery() { writeLS(LS.gallery, gallery); }
+  function markCg(key) {
+    if (!key || GALLERY_CG_KEYS.indexOf(key) < 0) return;
+    if (!gallery.cgs[key]) { gallery.cgs[key] = true; saveGallery(); updateTitleMeta(); sfx('unlock', { volume: 0.72 }); }
+  }
+  function markEnding(key) {
+    if (!key || ENDING_KEYS.indexOf(key) < 0) return;
+    if (!gallery.endings[key]) { gallery.endings[key] = true; saveGallery(); updateTitleMeta(); sfx('unlock', { volume: 0.8 }); }
+  }
+  function markPrelude(key) {
+    if (!key || PRELUDE_KEYS.indexOf(key) < 0) return;
+    if (!gallery.preludes[key]) { gallery.preludes[key] = true; saveGallery(); updateTitleMeta(); sfx('unlock', { volume: 0.6 }); }
+  }
+  function countKeys(obj) { return Object.keys(obj || {}).filter(function (k) { return obj[k]; }).length; }
+  function updateTitleMeta() {
+    if (el.titleMeta) el.titleMeta.textContent = 'CG ' + countKeys(gallery.cgs) + ' / ' + GALLERY_CG_KEYS.length + ' · ENDING ' + countKeys(gallery.endings) + ' / ' + ENDING_KEYS.length + ' · PRELUDE ' + countKeys(gallery.preludes) + ' / ' + PRELUDE_KEYS.length;
+    var btn = el.continueBtn;
+    if (btn) btn.hidden = !readAutosave();
+  }
+  function loadManualSaves() {
+    var s = readLS(LS.saves, null);
+    manualSaves = [null, null, null];
+    if (Array.isArray(s)) {
+      for (var i = 0; i < 3; i++) {
+        if (s[i] && s[i].v === 3 && s[i].label && STORY[s[i].label]) manualSaves[i] = s[i];
+      }
+    }
+  }
+  function writeManualSaves() { writeLS(LS.saves, manualSaves); }
+  function readAutosave() {
+    var s = readLS(LS.autosave, null);
+    if (!s || s.v !== 3 || !s.label || !STORY[s.label]) return null;
+    return s;
+  }
+  function writeAutosave() {
+    if (runtime.mode !== 'story') return;
+    writeLS(LS.autosave, buildSaveState());
+  }
+  function clearAutosave() { removeLS(LS.autosave); if (el.continueBtn) el.continueBtn.hidden = true; }
+
+  function buildSaveState() {
+    var now = Date.now();
+    var node = runtime.currentNode;
+    var preview = node && node.text ? node.text : '';
+    return {
+      v: 3,
+      label: runtime.label,
+      index: runtime.index,
+      bond: runtime.bond,
+      bg: runtime.bg,
+      cg: runtime.cg,
+      prelude: runtime.prelude,
+      sprite: runtime.sprite,
+      scene: runtime.scene,
+      cheated: runtime.cheated,
+      backlog: runtime.backlog.slice(-60),
+      preview: preview.slice(0, 54),
+      timestamp: now,
+      date: new Date(now).toLocaleString('zh-CN', { hour12: false })
+    };
+  }
+
+  function applyBgLayers() {
+    var idx = 0;
+    el.bgLayers.forEach(function (img, i) { if (img.classList.contains('is-active')) idx = i; });
+    var next = el.bgLayers[idx ^ 1];
+    var src = BG_SRC[runtime.bg] || BG_SRC.city;
+    next.src = src;
+    el.bgLayers.forEach(function (img) { img.classList.remove('is-active'); });
+    next.classList.add('is-active');
+  }
+  function setBg(key, immediate) {
+    if (!BG_SRC[key]) return;
+    var changed = runtime.bg !== key;
+    runtime.bg = key;
+    if (changed || immediate) {
+      applyBgLayers();
+      if (changed && !immediate) sfx('page', { volume: 0.58 });
+    }
+  }
+  function applyCg() {
+    var src = null;
+    if (runtime.prelude && PRELUDE_SRC[runtime.prelude]) src = PRELUDE_SRC[runtime.prelude];
+    else if (runtime.cg && CG_SRC[runtime.cg]) src = CG_SRC[runtime.cg];
+    if (src) {
+      if (el.cg.getAttribute('src') !== src) el.cg.src = src;
+      el.cg.classList.add('is-active');
+      el.stage.classList.add('cg-mode');
+    } else {
+      el.cg.classList.remove('is-active');
+      el.stage.classList.remove('cg-mode');
+    }
+  }
+  function setCg(key, restore) {
+    runtime.cg = key || null;
+    if (key) markCg(key);
+    applyCg();
+    el.sprite.style.opacity = key ? '0' : '';
+  }
+  function applySprite() {
+    if (runtime.sprite && SPRITE_SRC[runtime.sprite]) {
+      el.sprite.src = SPRITE_SRC[runtime.sprite];
+      el.sprite.classList.add('is-active');
+    } else {
+      el.sprite.classList.remove('is-active');
+    }
+  }
+  function setSprite(key) {
+    runtime.sprite = key || null;
+    applySprite();
+  }
+
+  function setPreludeMode(active) {
+    var on = !!active;
+    el.stage.classList.toggle('prelude-mode', on);
+    if (el.chapterKicker) el.chapterKicker.textContent = on ? 'PRELUDE · THREE YEARS EARLIER' : 'CHAPTER IV · AFTERGLOW';
+    if (el.chapterTitle) el.chapterTitle.textContent = on ? '前置剧情 · 焚城之夜' : '第四章 · 灰烬余温';
+    if (el.preludeSkipBtn) el.preludeSkipBtn.hidden = !on;
+  }
+  function setPrelude(key) {
+    runtime.prelude = key || null;
+    if (key) {
+      runtime.cg = null;
+      runtime.sprite = null;
+      markPrelude(key);
+    }
+    applyCg();
+    applySprite();
+    setPreludeMode(!!key);
+  }
+  function skipPrelude() {
+    if (runtime.mode !== 'story' || !runtime.prelude) return false;
+    PRELUDE_KEYS.forEach(markPrelude);
+    runtime.prelude = null;
+    runtime.label = 'start';
+    runtime.index = 0;
+    runtime.cg = null;
+    runtime.sprite = null;
+    runtime.bg = 'city';
+    runtime.auto = false;
+    runtime.skipMode = false;
+    runtime.skipHeld = false;
+    runtime.choices = [];
+    runtime.choicesVisible = false;
+    runtime.autoAt = 0;
+    setPreludeMode(false);
+    showNode();
+    openToast('已跳过前置剧情');
+    return true;
+  }
+
+  function fitStage() {
+    var scale = Math.min(window.innerWidth / 1200, window.innerHeight / 700);
+    el.stage.style.transform = 'scale(' + scale + ')';
+  }
+
+  function addBacklog(who, text) {
+    var item = { who: who || '', text: text || '' };
+    runtime.backlog.push(item);
+    if (runtime.backlog.length > 120) runtime.backlog.splice(0, runtime.backlog.length - 120);
+  }
+  function openToast(msg) {
+    if (!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 1900);
+  }
+
+  function currentBond() { return clamp(runtime.bond, 0, 5); }
+  function updateBond(animate) {
+    var v = currentBond();
+    if (el.bondPips) {
+      var pips = el.bondPips.querySelectorAll('.bond-pip');
+      for (var i = 0; i < pips.length; i++) {
+        var on = i < v;
+        if (on !== pips[i].classList.contains('on') && on && animate) {
+          pips[i].classList.remove('pulse');
+          void pips[i].offsetWidth;
+          pips[i].classList.add('pulse');
+        }
+        pips[i].classList.toggle('on', on);
+      }
+    }
+    if (el.bondHud) el.bondHud.setAttribute('aria-label', '羁绊值 ' + v + ' / 5');
+  }
+
+  function isSkipping() { return runtime.skipMode || runtime.skipHeld; }
+  function autoDelayFor(text) {
+    return settings.autoDelayMs + Math.min(2600, (text || '').length * 34);
+  }
+  function updateCue() {
+    var show = runtime.mode === 'story' && runtime.textComplete && !runtime.choicesVisible && !runtime.uiHidden && !isSkipping() && !runtime.auto;
+    el.nextCue.classList.toggle('show', !!show);
+  }
+  function syncToolButtons() {
+    el.autoBtn.classList.toggle('active', !!runtime.auto);
+    el.skipBtn.classList.toggle('active', !!isSkipping());
+  }
+  function showChoicesDefs(defs) {
+    runtime.choices = defs || [];
+    runtime.choicesVisible = false;
+    el.choiceLayer.innerHTML = '';
+    el.choiceLayer.hidden = true;
+    if (!defs || !defs.length) return;
+    defs.forEach(function (def, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice-button';
+      b.setAttribute('data-index', String(i + 1));
+      b.textContent = def.text;
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); choose(i); });
+      el.choiceLayer.appendChild(b);
+    });
+  }
+  function revealChoices() {
+    if (!runtime.choices || !runtime.choices.length) return;
+    runtime.skipMode = false;
+    runtime.skipHeld = false;
+    runtime.choicesVisible = true;
+    el.choiceLayer.hidden = false;
+    sfx('choice');
+    el.nextCue.classList.remove('show');
+    syncToolButtons();
+    var first = el.choiceLayer.querySelector('button');
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function finishReveal(noAuto) {
+    if (!runtime.currentText && runtime.currentText !== '') return;
+    el.dialogText.textContent = runtime.currentText;
+    runtime.textComplete = true;
+    runtime.autoAt = 0;
+    if (runtime.choices && runtime.choices.length) revealChoices();
+    else runtime.autoAt = 0;
+    syncToolButtons();
+    updateCue();
+  }
+
+  function getNode() {
+    var block = STORY[runtime.label];
+    return block ? block[runtime.index] : null;
+  }
+  function resolveNode() {
+    var guard = 0;
+    while (guard++ < 100) {
+      var block = STORY[runtime.label];
+      if (!block) return null;
+      var node = block[runtime.index];
+      if (!node) return null;
+      if (typeof node.if === 'function') {
+        runtime.label = node.if(runtime) ? node.then : node.else;
+        runtime.index = 0;
+        continue;
+      }
+      if (!node.text && node.goto) {
+        runtime.label = node.goto;
+        runtime.index = 0;
+        continue;
+      }
+      return node;
+    }
+    return null;
+  }
+
+  function triggerFx(fx) {
+    if (!fx) return;
+    try {
+      if (fx === 'flash') {
+        el.stage.classList.remove('flash');
+        void el.stage.offsetWidth;
+        el.stage.classList.add('flash');
+        sfx('flash');
+        clearTimeout(runtime.fxTimer);
+        runtime.fxTimer = setTimeout(function () { el.stage.classList.remove('flash'); }, 700);
+      } else if (fx === 'shake') {
+        el.stage.classList.remove('shake');
+        void el.stage.offsetWidth;
+        el.stage.classList.add('shake');
+        sfx('shake');
+        clearTimeout(runtime.fxTimer);
+        runtime.fxTimer = setTimeout(function () { el.stage.classList.remove('shake'); }, 600);
+      }
+    } catch (e) {}
+  }
+
+  function showNode(opts) {
+    opts = opts || {};
+    var node = resolveNode();
+    if (!node) {
+      openToast('剧情脚本出现断点：' + runtime.label + ' / ' + runtime.index);
+      return false;
+    }
+    runtime.currentNode = node;
+    if (node.ending) {
+      if (!node.text) { showEnding(node.ending, { cheated: runtime.cheated }); return true; }
+    }
+    if (node.bg) setBg(node.bg, !!opts.restore);
+    var preludeKey = (node.prelude && PRELUDE_SRC[node.prelude]) ? node.prelude : null;
+    if (preludeKey) {
+      setPrelude(preludeKey);
+    } else {
+      if (runtime.prelude) { runtime.prelude = null; }
+      if (Object.prototype.hasOwnProperty.call(node, 'cg')) setCg(node.cg, !!opts.restore);
+      else applyCg();
+      if (Object.prototype.hasOwnProperty.call(node, 'sprite')) setSprite(node.sprite);
+      else applySprite();
+      setPreludeMode(false);
+    }
+    if (node.scene) { runtime.scene = node.scene; el.sceneLabel.textContent = node.scene; }
+    runtime.currentText = node.text || '';
+    runtime.text = node.text || '';
+    runtime.textComplete = false;
+    runtime.blipChars = 0;
+    runtime.revealStart = performance.now();
+    runtime.autoAt = 0;
+    runtime.endingId = null;
+    el.dialogText.textContent = '';
+    el.nextCue.classList.remove('show');
+    if (el.namePlate) {
+      if (node.who) {
+        el.namePlate.hidden = false;
+        el.namePlate.textContent = node.who;
+        el.namePlate.setAttribute('data-speaker', node.who);
+      } else {
+        el.namePlate.hidden = true;
+        el.namePlate.textContent = '';
+        el.namePlate.removeAttribute('data-speaker');
+      }
+    }
+    el.dialogText.classList.toggle('narration', !node.who);
+    showChoicesDefs(node.choices);
+    if (!opts.restore) triggerFx(node.fx);
+    if (opts.restore) {
+      runtime.choices = node.choices || [];
+      finishReveal(true);
+    } else {
+      if (!opts.noBacklog) addBacklog(node.who || '', node.text || '');
+      if (!opts.noSave) writeAutosave();
+    }
+    updateBond(false);
+    updateCue();
+    return true;
+  }
+
+  function advance() {
+    if (runtime.mode !== 'story' || anyOverlayOpen() || runtime.uiHidden) return false;
+    if (runtime.choicesVisible) return false;
+    if (!runtime.textComplete) { finishReveal(); return true; }
+    var node = runtime.currentNode;
+    if (!node) return false;
+    runtime.autoAt = 0;
+    if (node.ending) { showEnding(node.ending, { cheated: runtime.cheated }); return true; }
+    if (node.choices && node.choices.length > 0) return false;
+    if (node.goto) {
+      runtime.label = node.goto;
+      runtime.index = 0;
+      showNode();
+      return true;
+    }
+    var block = STORY[runtime.label];
+    if (block && runtime.index + 1 < block.length) {
+      runtime.index++;
+      showNode();
+      return true;
+    }
+    openToast('已经到达这一段的末尾。');
+    return false;
+  }
+
+  function choose(index) {
+    if (runtime.mode !== 'story' || !runtime.choicesVisible || !runtime.choices) return false;
+    var c = runtime.choices[index];
+    if (!c) return false;
+    runtime.choicesVisible = false;
+    el.choiceLayer.hidden = true;
+    el.choiceLayer.innerHTML = '';
+    if (c.bond) {
+      runtime.bond = clamp(runtime.bond + c.bond, 0, 5);
+      updateBond(true);
+    }
+    runtime.choices = [];
+    runtime.skipMode = false;
+    runtime.skipHeld = false;
+    runtime.label = c.goto;
+    runtime.index = 0;
+    runtime.textComplete = false;
+    syncToolButtons();
+    showNode();
+    return true;
+  }
+
+  function startNewGame(opts) {
+    opts = (opts && typeof opts === 'object') ? opts : {};
+    var startLabel = opts.skipPrelude ? 'start' : 'prelude';
+    closeAllOverlays();
+    hideTitle();
+    sfx('start');
+    runtime.mode = 'story';
+    runtime.label = startLabel;
+    runtime.index = 0;
+    runtime.bond = 0;
+    runtime.bg = 'city';
+    runtime.cg = null;
+    runtime.prelude = null;
+    runtime.sprite = null;
+    runtime.scene = '';
+    runtime.currentText = '';
+    runtime.currentNode = null;
+    runtime.choices = [];
+    runtime.choicesVisible = false;
+    runtime.auto = false;
+    runtime.skipMode = false;
+    runtime.skipHeld = false;
+    runtime.uiHidden = false;
+    runtime.autoAt = 0;
+    runtime.cheated = false;
+    runtime.endingId = null;
+    runtime.backlog = [];
+    runtime.backlogKey = '';
+    el.storyUi.hidden = false;
+    el.ending.hidden = true;
+    el.stage.classList.remove('ui-hidden', 'hide-ui', 'flash', 'shake', 'cg-mode', 'prelude-mode');
+    el.hideHint.hidden = true;
+    setPreludeMode(false);
+    applyBgLayers();
+    applyCg();
+    applySprite();
+    updateBond(false);
+    syncToolButtons();
+    el.dialogText.textContent = '';
+    el.sceneLabel.textContent = '';
+    el.namePlate.hidden = true;
+    el.nextCue.classList.remove('show');
+    el.choiceLayer.hidden = true;
+    clearAutosave();
+    showNode();
+    try { el.stage.focus({ preventScroll: true }); } catch (e) {}
+    updateTitleMeta();
+  }
+
+  function loadState(state, opts) {
+    opts = opts || {};
+    if (!state || !STORY[state.label]) { openToast('这个存档已经失效。'); return false; }
+    closeAllOverlays();
+    hideTitle();
+    runtime.mode = 'story';
+    runtime.label = state.label;
+    runtime.index = Number.isFinite(Number(state.index)) ? Number(state.index) : 0;
+    runtime.bond = clamp(Number(state.bond) || 0, 0, 5);
+    runtime.bg = state.bg || 'city';
+    runtime.cg = state.cg || null;
+    runtime.prelude = state.prelude || null;
+    runtime.sprite = state.sprite || null;
+    runtime.scene = state.scene || '';
+    runtime.backlog = Array.isArray(state.backlog) ? state.backlog.slice(-120) : [];
+    runtime.backlogKey = '';
+    runtime.auto = false;
+    runtime.skipMode = false;
+    runtime.skipHeld = false;
+    runtime.uiHidden = false;
+    runtime.autoAt = 0;
+    runtime.cheated = !!state.cheated;
+    runtime.endingId = null;
+    runtime.choices = [];
+    runtime.choicesVisible = false;
+    if (runtime.backlog.length) runtime.backlogKey = state.label + ':' + state.index;
+    el.storyUi.hidden = false;
+    el.ending.hidden = true;
+    el.stage.classList.remove('ui-hidden', 'hide-ui', 'flash', 'shake', 'prelude-mode');
+    el.hideHint.hidden = true;
+    el.choiceLayer.hidden = true;
+    applyBgLayers();
+    applyCg();
+    applySprite();
+    updateBond(false);
+    syncToolButtons();
+    var ok = showNode({ restore: true, noBacklog: true, noSave: true });
+    if (ok) writeAutosave();
+    try { el.stage.focus({ preventScroll: true }); } catch (e) {}
+    return ok;
+  }
+
+  function continueGame() {
+    var s = readAutosave();
+    if (!s) { openToast('没有可继续的自动存档。'); return false; }
+    var ok = loadState(s);
+    if (ok) sfx('ui_confirm');
+    return ok;
+  }
+
+  function titleShow() {
+    closeAllOverlays();
+    el.storyUi.hidden = true;
+    el.ending.hidden = true;
+    el.title.hidden = false;
+    runtime.mode = 'title';
+    runtime.auto = false;
+    runtime.skipMode = false;
+    runtime.skipHeld = false;
+    runtime.uiHidden = false;
+    runtime.autoAt = 0;
+    runtime.choices = [];
+    runtime.choicesVisible = false;
+    runtime.prelude = null;
+    el.stage.classList.remove('ui-hidden', 'hide-ui', 'flash', 'shake', 'prelude-mode');
+    if (el.cg) el.cg.classList.remove('is-active');
+    el.hideHint.hidden = true;
+    setPreludeMode(false);
+    updateBond(false);
+    syncToolButtons();
+    updateTitleMeta();
+    try { el.startBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function hideTitle() { el.title.hidden = true; }
+  function openTitle() {
+    if (runtime.mode === 'story') writeAutosave();
+    titleShow();
+  }
+
+  function overlayById(id) { return $(id); }
+  var OVERLAY_IDS = ['endingOverlay', 'logOverlay', 'saveOverlay', 'settingsOverlay', 'pauseOverlay', 'galleryOverlay', 'cgViewer'];
+  function anyOverlayOpen() {
+    for (var i = 0; i < OVERLAY_IDS.length; i++) {
+      var o = overlayById(OVERLAY_IDS[i]);
+      if (o && !o.hidden) return true;
+    }
+    return false;
+  }
+  function openOverlay(id) {
+    var o = overlayById(id);
+    if (!o) return;
+    if (el.toast) el.toast.classList.remove('show');
+    o.hidden = false;
+    runtime.autoAt = 0;
+  }
+  function closeOverlay(id) {
+    var o = overlayById(id);
+    if (!o) return;
+    o.hidden = true;
+    runtime.autoAt = 0;
+    if (id === 'cgViewer' && !el.gallery.hidden) {
+      try { var tab = runtime.galleryTab === 'endings' ? el.galleryEndingTab : (runtime.galleryTab === 'prelude' ? el.galleryPreludeTab : el.galleryCgTab); tab.focus({ preventScroll: true }); } catch (e) {}
+    } else if (runtime.mode === 'story') {
+      try { el.stage.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  function closeAllOverlays() {
+    OVERLAY_IDS.forEach(function (id) { var o = overlayById(id); if (o) o.hidden = true; });
+    runtime.autoAt = 0;
+  }
+  function closeTopOverlay() {
+    if (!el.cgViewer.hidden) { closeOverlay('cgViewer'); return true; }
+    for (var i = 0; i < OVERLAY_IDS.length; i++) {
+      var o = overlayById(OVERLAY_IDS[i]);
+      if (o && !o.hidden) { closeOverlay(OVERLAY_IDS[i]); return true; }
+    }
+    return false;
+  }
+
+  function showEnding(id, opts) {
+    opts = opts || {};
+    var info = ENDINGS[id];
+    if (!info) return;
+    runtime.mode = 'ending';
+    runtime.endingId = id;
+    runtime.cheated = !!opts.cheated;
+    sfx(id === 'bad' ? 'lose' : 'win');
+    runtime.auto = false;
+    runtime.skipMode = false;
+    runtime.skipHeld = false;
+    runtime.uiHidden = false;
+    runtime.autoAt = 0;
+    runtime.choicesVisible = false;
+    runtime.prelude = null;
+    el.choiceLayer.hidden = true;
+    el.storyUi.hidden = true;
+    el.title.hidden = true;
+    el.hideHint.hidden = true;
+    setPreludeMode(false);
+    closeAllOverlaysExcept('endingOverlay');
+    el.endingKicker.textContent = info.mark;
+    el.endingTitle.textContent = info.title;
+    el.endingText.textContent = info.text;
+    el.endingCheatNote.hidden = !runtime.cheated;
+    el.endingExitBtn.textContent = EMBEDDED ? '返回章节选择' : '回到标题';
+    markEnding(id);
+    el.endingProgress.textContent = '结局 ' + countKeys(gallery.endings) + ' / ' + ENDING_KEYS.length + ' 已解锁';
+    clearAutosave();
+    openOverlay('endingOverlay');
+    updateTitleMeta();
+    try { el.endingRestartBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeAllOverlaysExcept(keep) {
+    OVERLAY_IDS.forEach(function (id) { if (id !== keep) { var o = overlayById(id); if (o) o.hidden = true; } });
+  }
+  function skipToTrueEnding() {
+    if (runtime.mode === 'loading' || runtime.mode === 'ending') return false;
+    closeAllOverlays();
+    el.title.hidden = true;
+    el.storyUi.hidden = true;
+    runtime.mode = 'story';
+    runtime.cheated = true;
+    runtime.bond = 5;
+    runtime.bg = 'city';
+    runtime.cg = 'closeup2';
+    runtime.prelude = null;
+    runtime.sprite = null;
+    runtime.scene = '裂隙 · 灰烬余温';
+    setPreludeMode(false);
+    markCg('closeup2');
+    applyBgLayers();
+    applyCg();
+    applySprite();
+    updateBond(false);
+    showEnding('true', { cheated: true });
+    openToast('L · 已跳过故事，直达真结局');
+    return true;
+  }
+
+  function endingRestart() { startNewGame(); }
+  function endingExit() {
+    if (EMBEDDED) {
+      try { window.parent.postMessage({ type: 'chapter-exit', source: 'chapter_vn' }, '*'); } catch (e) {}
+      return;
+    }
+    titleShow();
+  }
+
+  function toggleAuto() {
+    if (runtime.mode !== 'story') return;
+    runtime.auto = !runtime.auto;
+    runtime.autoAt = 0;
+    if (!runtime.auto) runtime.skipMode = false;
+    syncToolButtons();
+    updateCue();
+    openToast(runtime.auto ? '自动播放：开' : '自动播放：关');
+  }
+  function toggleSkip() {
+    if (runtime.mode !== 'story') return;
+    if (runtime.choicesVisible) { openToast('请先作出选择。'); return; }
+    runtime.skipMode = !runtime.skipMode;
+    runtime.autoAt = 0;
+    if (runtime.skipMode) {
+      if (!runtime.textComplete) finishReveal();
+      else runtime.autoAt = performance.now() + 60;
+    }
+    syncToolButtons();
+    updateCue();
+    openToast(runtime.skipMode ? '快进：开（遇到选项会停下）' : '快进：关');
+  }
+  function toggleUiHidden() {
+    if (runtime.mode !== 'story') return;
+    runtime.uiHidden = !runtime.uiHidden;
+    el.stage.classList.toggle('ui-hidden', runtime.uiHidden);
+    el.stage.classList.toggle('hide-ui', runtime.uiHidden);
+    el.hideHint.hidden = !runtime.uiHidden;
+    runtime.autoAt = 0;
+    if (runtime.uiHidden) {
+      runtime.auto = false;
+      runtime.skipMode = false;
+      syncToolButtons();
+    }
+    updateCue();
+  }
+  function restoreUiHidden() {
+    if (!runtime.uiHidden) return;
+    runtime.uiHidden = false;
+    el.stage.classList.remove('ui-hidden', 'hide-ui');
+    el.hideHint.hidden = true;
+    runtime.autoAt = 0;
+    updateCue();
+  }
+
+  function stateSnapshotForSave() { return buildSaveState(); }
+  function saveManual(slot) {
+    if (runtime.mode !== 'story') { openToast('当前没有可保存的剧情。'); return false; }
+    if (!Number.isFinite(slot) || slot < 0 || slot > 2) return false;
+    manualSaves[slot] = stateSnapshotForSave();
+    writeManualSaves();
+    renderSaveSlots('save');
+    sfx('save');
+    openToast('已保存到存档 ' + (slot + 1));
+    return true;
+  }
+  function loadManual(slot) {
+    var s = manualSaves[slot];
+    if (!s) { openToast('这个存档栏是空的。'); return false; }
+    var ok = loadState(s);
+    if (ok) sfx('ui_confirm');
+    return ok;
+  }
+  function renderSaveSlots(mode) {
+    el.saveTitle.textContent = mode === 'save' ? '存档' : '读档';
+    el.saveSub.textContent = mode === 'save' ? 'SAVE TO SLOT' : 'LOAD FROM SLOT';
+    el.saveSlots.innerHTML = '';
+    for (var i = 0; i < 3; i++) {
+      (function (idx) {
+        var s = manualSaves[idx];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'save-slot' + (s ? '' : ' empty');
+        b.setAttribute('data-slot', String(idx + 1));
+        if (mode === 'load' && !s) b.disabled = true;
+        if (mode === 'save' && runtime.mode !== 'story') b.disabled = true;
+        var head = document.createElement('span'); head.className = 'save-slot-head';
+        var num = document.createElement('span'); num.textContent = 'SLOT 0' + (idx + 1);
+        var date = document.createElement('span'); date.className = 'save-slot-date'; date.textContent = s ? (s.date || '') : '空';
+        head.appendChild(num); head.appendChild(date);
+        var scene = document.createElement('span'); scene.className = 'save-slot-scene'; scene.textContent = s ? (s.scene || '第四章 · 灰烬余温') : '尚未使用';
+        var text = document.createElement('span'); text.className = 'save-slot-text'; text.textContent = s ? (s.preview || '') : '点击保存当前阅读进度';
+        var meta = document.createElement('span'); meta.className = 'save-slot-meta'; meta.textContent = s ? ('羁绊 ' + clamp(Number(s.bond) || 0, 0, 5) + ' / 5') : (mode === 'load' ? '没有可读取的进度' : '空存档栏');
+        b.appendChild(head); b.appendChild(scene); b.appendChild(text); b.appendChild(meta);
+        b.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          if (mode === 'save') saveManual(idx); else loadManual(idx);
+        });
+        el.saveSlots.appendChild(b);
+      })(i);
+    }
+    el.saveFoot.innerHTML = '';
+    var note = document.createElement('span'); note.className = 'save-slot-meta';
+    note.style.marginRight = 'auto'; note.style.alignSelf = 'center';
+    note.textContent = mode === 'save' ? '点击空栏保存当前台词前状态；手动存档不会被自动存档覆盖。' : '点击非空存档栏读取；标题画面的“继续阅读”读取自动存档。';
+    el.saveFoot.appendChild(note);
+    if (mode === 'save' && runtime.mode !== 'story') { openToast('只能保存正在阅读的剧情。'); }
+  }
+  function openSaveOverlay(mode) {
+    runtime.saveOpenedFromTitle = runtime.mode === 'title';
+    if (mode === 'save' && runtime.mode !== 'story') { openToast('正在阅读时才能存档。'); return; }
+    closeOverlay('pauseOverlay');
+    renderSaveSlots(mode);
+    openOverlay('saveOverlay');
+    try { var first = el.saveSlots.querySelector('button:not([disabled])') || el.saveSlots.querySelector('button'); if (first) first.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function openLogOverlay() {
+    el.logList.innerHTML = '';
+    if (!runtime.backlog.length) {
+      var empty = document.createElement('div'); empty.className = 'log-empty'; empty.textContent = '还没有对话记录。'; el.logList.appendChild(empty);
+    } else {
+      runtime.backlog.slice(-120).forEach(function (item) {
+        var row = document.createElement('div'); row.className = 'log-item';
+        if (item.who) { var nm = document.createElement('span'); nm.className = 'log-name'; nm.textContent = item.who; row.appendChild(nm); }
+        var tx = document.createElement('span'); tx.className = 'log-text'; tx.textContent = item.text; row.appendChild(tx);
+        el.logList.appendChild(row);
+      });
+    }
+    closeOverlay('pauseOverlay');
+    openOverlay('logOverlay');
+    var body = el.log.querySelector('.overlay-body'); if (body) body.scrollTop = body.scrollHeight;
+    try { var close = el.log.querySelector('.overlay-close'); if (close) close.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function openSettingsOverlay() {
+    closeOverlay('pauseOverlay');
+    el.textSpeedRange.value = String(settings.textSpeed);
+    el.autoDelayRange.value = String(Math.round(settings.autoDelayMs / 100));
+    el.textSpeedValue.textContent = settings.textSpeed + ' 字/秒';
+    el.autoDelayValue.textContent = (settings.autoDelayMs / 1000).toFixed(1) + ' 秒';
+    openOverlay('settingsOverlay');
+    try { el.textSpeedRange.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function applySettingsInputs() {
+    settings.textSpeed = clamp(Number(el.textSpeedRange.value) || DEFAULT_SETTINGS.textSpeed, 12, 90);
+    var ds = clamp(Number(el.autoDelayRange.value) || 14, 5, 40);
+    settings.autoDelayMs = ds * 100;
+    el.textSpeedValue.textContent = Math.round(settings.textSpeed) + ' 字/秒';
+    el.autoDelayValue.textContent = (settings.autoDelayMs / 1000).toFixed(1) + ' 秒';
+    saveSettings();
+  }
+  function resetSettings() {
+    settings = Object.assign({}, DEFAULT_SETTINGS);
+    saveSettings();
+    el.textSpeedRange.value = String(settings.textSpeed);
+    el.autoDelayRange.value = String(settings.autoDelayMs / 100);
+    el.textSpeedValue.textContent = settings.textSpeed + ' 字/秒';
+    el.autoDelayValue.textContent = (settings.autoDelayMs / 1000).toFixed(1) + ' 秒';
+    openToast('阅读设置已恢复默认。');
+  }
+
+  function openGalleryOverlay(tab) {
+    runtime.galleryTab = tab === 'endings' ? 'endings' : (tab === 'prelude' ? 'prelude' : 'cg');
+    closeOverlay('pauseOverlay');
+    closeOverlay('cgViewer');
+    el.galleryCgTab.classList.toggle('active', runtime.galleryTab === 'cg');
+    el.galleryEndingTab.classList.toggle('active', runtime.galleryTab === 'endings');
+    el.galleryPreludeTab.classList.toggle('active', runtime.galleryTab === 'prelude');
+    renderGallery();
+    openOverlay('galleryOverlay');
+    try {
+      var active = runtime.galleryTab === 'endings' ? el.galleryEndingTab : (runtime.galleryTab === 'prelude' ? el.galleryPreludeTab : el.galleryCgTab);
+      active.focus({ preventScroll: true });
+    } catch (e) {}
+  }
+  function renderGallery() {
+    el.galleryBody.innerHTML = '';
+    if (runtime.galleryTab === 'cg') {
+      var grid = document.createElement('div'); grid.className = 'gallery-grid';
+      CG_INFO.forEach(function (cg, cgIndex) {
+        var seen = !!gallery.cgs[cg.key];
+        var card;
+        if (seen) {
+          card = document.createElement('button'); card.type = 'button'; card.className = 'gallery-card';
+          var img = document.createElement('img'); img.className = 'gallery-thumb'; img.src = CG_SRC[cg.key]; img.alt = cg.title; img.loading = 'lazy';
+          var nm = document.createElement('span'); nm.className = 'gallery-name'; nm.textContent = cg.title;
+          var kd = document.createElement('span'); kd.className = 'gallery-kind'; kd.textContent = 'CG ' + String(cgIndex + 1).padStart(2, '0') + ' · 已解锁';
+          card.appendChild(img); card.appendChild(nm); card.appendChild(kd);
+          card.addEventListener('click', function (ev) { ev.stopPropagation(); openCgViewer(cg.key); });
+        } else {
+          card = document.createElement('div'); card.className = 'gallery-card locked';
+          var ph = document.createElement('div'); ph.className = 'gallery-thumb locked-thumb'; ph.textContent = '?';
+          var nm2 = document.createElement('span'); nm2.className = 'gallery-name'; nm2.textContent = '？？？';
+          var kd2 = document.createElement('span'); kd2.className = 'gallery-kind'; kd2.textContent = '未解锁';
+          card.appendChild(ph); card.appendChild(nm2); card.appendChild(kd2);
+        }
+        grid.appendChild(card);
+      });
+      el.galleryBody.appendChild(grid);
+    } else if (runtime.galleryTab === 'endings') {
+      var egrid = document.createElement('div'); egrid.className = 'endings-grid';
+      ENDING_KEYS.forEach(function (key) {
+        var info = ENDINGS[key];
+        var seen = !!gallery.endings[key];
+        var card = document.createElement('div');
+        card.className = 'ending-card' + (seen ? '' : ' locked');
+        var mark = document.createElement('div'); mark.className = 'end-mark'; mark.textContent = info.mark;
+        var h = document.createElement('h4'); h.textContent = seen ? info.title : '？？？';
+        var p = document.createElement('p'); p.textContent = seen ? info.text : '尚未抵达的结局。';
+        var note = document.createElement('div'); note.className = 'unlocked-note'; note.textContent = seen ? '已解锁' : '在故事中做出选择以抵达';
+        card.appendChild(mark); card.appendChild(h); card.appendChild(p); card.appendChild(note);
+        egrid.appendChild(card);
+      });
+      el.galleryBody.appendChild(egrid);
+    } else {
+      var pgrid = document.createElement('div'); pgrid.className = 'gallery-grid prelude-grid';
+      PRELUDE_INFO.forEach(function (info, idx) {
+        var seen = !!gallery.preludes[info.key];
+        var card;
+        if (seen) {
+          card = document.createElement('button'); card.type = 'button'; card.className = 'gallery-card';
+          var img = document.createElement('img'); img.className = 'gallery-thumb'; img.src = info.src; img.alt = info.title; img.loading = 'lazy';
+          var nm = document.createElement('span'); nm.className = 'gallery-name'; nm.textContent = info.title;
+          var kd = document.createElement('span'); kd.className = 'gallery-kind'; kd.textContent = 'PRE ' + String(idx + 1).padStart(2, '0') + ' · 四帧';
+          card.appendChild(img); card.appendChild(nm); card.appendChild(kd);
+          card.addEventListener('click', function (ev) { ev.stopPropagation(); openPreludeViewer(info.key); });
+        } else {
+          card = document.createElement('div'); card.className = 'gallery-card locked';
+          var ph = document.createElement('div'); ph.className = 'gallery-thumb locked-thumb'; ph.textContent = '?';
+          var nm2 = document.createElement('span'); nm2.className = 'gallery-name'; nm2.textContent = '？？？';
+          var kd2 = document.createElement('span'); kd2.className = 'gallery-kind'; kd2.textContent = '未解锁 · 前置剧情';
+          card.appendChild(ph); card.appendChild(nm2); card.appendChild(kd2);
+        }
+        pgrid.appendChild(card);
+      });
+      el.galleryBody.appendChild(pgrid);
+    }
+  }
+  function openCgViewer(key) {
+    var info = CG_INFO.find(function (x) { return x.key === key; });
+    if (!info || !gallery.cgs[key]) return;
+    el.cgViewerImg.src = CG_SRC[key];
+    el.cgViewerTitle.textContent = info.title;
+    el.cgViewerText.textContent = info.note;
+    openOverlay('cgViewer');
+    try { el.cgViewerCloseBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function openPreludeViewer(key) {
+    var idx = PRELUDE_KEYS.indexOf(key);
+    var info = idx >= 0 ? PRELUDE_INFO[idx] : null;
+    if (!info || !gallery.preludes[key]) return;
+    el.cgViewerImg.src = info.src;
+    el.cgViewerTitle.textContent = '前置剧情 ' + String(idx + 1).padStart(2, '0') + ' · ' + info.title;
+    el.cgViewerText.textContent = info.note;
+    openOverlay('cgViewer');
+    try { el.cgViewerCloseBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function openPauseOverlay() {
+    if (runtime.mode !== 'story') return;
+    closeOverlay('logOverlay'); closeOverlay('saveOverlay'); closeOverlay('settingsOverlay'); closeOverlay('galleryOverlay'); closeOverlay('cgViewer');
+    openOverlay('pauseOverlay');
+    try { $('pauseResumeBtn').focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function buildTitleMenuFocus() { try { el.startBtn.focus({ preventScroll: true }); } catch (e) {} }
+
+  function showTitleIfNeeded() { if (!EMBEDDED) titleShow(); else startNewGame(); }
+
+  function preloadAssets() {
+    return new Promise(function (resolve) {
+      var total = ASSET_PATHS.length;
+      var loaded = 0;
+      var errors = [];
+      if (!total) { runtime.imagesLoaded = 0; runtime.imageErrors = []; resolve(); return; }
+      ASSET_PATHS.forEach(function (src) {
+        var img = new Image();
+        img.onload = function () {
+          loaded++;
+          runtime.imagesLoaded = loaded;
+          if (el.loadingBar) el.loadingBar.style.width = Math.round(loaded / total * 100) + '%';
+          if (loaded >= total) finish();
+        };
+        img.onerror = function () {
+          errors.push(src);
+          loaded++;
+          runtime.imagesLoaded = loaded;
+          if (el.loadingInfo) { el.loadingInfo.textContent = '部分素材加载失败：' + src; el.loadingInfo.className = 'error'; }
+          if (loaded >= total) finish();
+        };
+        img.src = src;
+      });
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        runtime.imageErrors = errors.slice();
+        runtime.imagesTotal = total;
+        if (el.loadingBar) el.loadingBar.style.width = '100%';
+        resolve(errors);
+      }
+    });
+  }
+
+  function bindEvents() {
+    el.startBtn.addEventListener('click', function () { startNewGame(); });
+    el.continueBtn.addEventListener('click', continueGame);
+    el.loadFromTitleBtn.addEventListener('click', function () { openSaveOverlay('load'); });
+    el.galleryBtn.addEventListener('click', function () { openGalleryOverlay('cg'); });
+    el.settingsBtn.addEventListener('click', openSettingsOverlay);
+
+    el.autoBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleAuto(); });
+    el.skipBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleSkip(); });
+    el.logBtn.addEventListener('click', function (e) { e.stopPropagation(); openLogOverlay(); });
+    el.hideBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleUiHidden(); });
+    el.saveBtn.addEventListener('click', function (e) { e.stopPropagation(); openSaveOverlay('save'); });
+    el.loadBtn.addEventListener('click', function (e) { e.stopPropagation(); openSaveOverlay('load'); });
+    el.menuBtn.addEventListener('click', function (e) { e.stopPropagation(); openPauseOverlay(); });
+    el.preludeSkipBtn.addEventListener('click', function (e) { e.stopPropagation(); skipPrelude(); });
+
+    el.endingRestartBtn.addEventListener('click', endingRestart);
+    el.endingExitBtn.addEventListener('click', endingExit);
+
+    el.pauseResumeBtn = $('pauseResumeBtn');
+    el.pauseSaveBtn = $('pauseSaveBtn');
+    el.pauseLoadBtn = $('pauseLoadBtn');
+    el.pauseGalleryBtn = $('pauseGalleryBtn');
+    el.pauseSettingsBtn = $('pauseSettingsBtn');
+    el.pauseTitleBtn = $('pauseTitleBtn');
+    el.pauseResumeBtn.addEventListener('click', function () { closeOverlay('pauseOverlay'); });
+    el.pauseSaveBtn.addEventListener('click', function () { openSaveOverlay('save'); });
+    el.pauseLoadBtn.addEventListener('click', function () { openSaveOverlay('load'); });
+    el.pauseGalleryBtn.addEventListener('click', function () { openGalleryOverlay('cg'); });
+    el.pauseSettingsBtn.addEventListener('click', openSettingsOverlay);
+    el.pauseTitleBtn.addEventListener('click', function () { openTitle(); });
+
+    el.galleryCgTab.addEventListener('click', function () { runtime.galleryTab = 'cg'; el.galleryCgTab.classList.add('active'); el.galleryEndingTab.classList.remove('active'); el.galleryPreludeTab.classList.remove('active'); renderGallery(); });
+    el.galleryEndingTab.addEventListener('click', function () { runtime.galleryTab = 'endings'; el.galleryEndingTab.classList.add('active'); el.galleryCgTab.classList.remove('active'); el.galleryPreludeTab.classList.remove('active'); renderGallery(); });
+    el.galleryPreludeTab.addEventListener('click', function () { runtime.galleryTab = 'prelude'; el.galleryPreludeTab.classList.add('active'); el.galleryCgTab.classList.remove('active'); el.galleryEndingTab.classList.remove('active'); renderGallery(); });
+    el.cgViewerCloseBtn.addEventListener('click', function () { closeOverlay('cgViewer'); });
+
+    el.textSpeedRange.addEventListener('input', applySettingsInputs);
+    el.autoDelayRange.addEventListener('input', applySettingsInputs);
+    $('settingsResetBtn').addEventListener('click', resetSettings);
+
+    document.querySelectorAll('[data-close]').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        closeOverlay(btn.getAttribute('data-close'));
+      });
+    });
+    document.querySelectorAll('.overlay').forEach(function (ov) {
+      ov.addEventListener('click', function (ev) {
+        if (ev.target === ov && ov.id !== 'endingOverlay' && ov.id !== 'cgViewer') closeOverlay(ov.id);
+      });
+    });
+    el.cgViewer.addEventListener('click', function (ev) { if (ev.target === el.cgViewer) closeOverlay('cgViewer'); });
+
+    el.stage.addEventListener('click', function (ev) {
+      if (runtime.mode !== 'story') return;
+      if (anyOverlayOpen()) return;
+      if (ev.target && ev.target.closest && ev.target.closest('button, a, input, select, textarea')) return;
+      if (ev.target && ev.target.closest && ev.target.closest('.overlay, .title-screen')) return;
+      if (runtime.uiHidden) { restoreUiHidden(); return; }
+      sfx('ui_click', { volume: 0.58 });
+      advance();
+    });
+
+    window.addEventListener('keydown', function (ev) {
+      var tag = (ev.target && ev.target.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+        if (ev.key === 'Escape') { closeTopOverlay(); }
+        return;
+      }
+      if (ev.key === 'Escape') {
+        if (closeTopOverlay()) { ev.preventDefault(); return; }
+        if (runtime.mode === 'story') { openPauseOverlay(); ev.preventDefault(); }
+        return;
+      }
+      if (ev.key === 'Control') {
+        if (runtime.mode === 'story' && !anyOverlayOpen() && !runtime.choicesVisible) {
+          runtime.skipHeld = true; runtime.autoAt = 0;
+          if (!runtime.textComplete) finishReveal();
+          syncToolButtons(); updateCue();
+        }
+        return;
+      }
+      if (ev.key === 'l' || ev.key === 'L') {
+        if (ev.repeat) return;
+        if (anyOverlayOpen()) return;
+        if (runtime.mode === 'title' || runtime.mode === 'story') { skipToTrueEnding(); ev.preventDefault(); }
+        return;
+      }
+      if (runtime.mode !== 'story') return;
+      if (anyOverlayOpen()) return;
+      if (ev.key === ' ' || ev.key === 'Enter') {
+        if (ev.repeat) return;
+        if (tag === 'BUTTON' || tag === 'A') return;
+        ev.preventDefault();
+        if (runtime.uiHidden) { restoreUiHidden(); return; }
+        if (!runtime.choicesVisible) { sfx('ui_click', { volume: 0.55 }); advance(); } else { var first = el.choiceLayer.querySelector('button'); if (first) first.focus(); }
+        return;
+      }
+      if (ev.key === 'ArrowRight' || ev.key === 'PageDown') {
+        if (!runtime.choicesVisible) { ev.preventDefault(); sfx('ui_click', { volume: 0.55 }); advance(); }
+        return;
+      }
+      if (ev.key >= '1' && ev.key <= '3' && runtime.choicesVisible) {
+        ev.preventDefault();
+        choose(Number(ev.key) - 1);
+        return;
+      }
+      if (ev.key === 'a' || ev.key === 'A') { if (!ev.repeat) { ev.preventDefault(); toggleAuto(); } return; }
+      if (ev.key === 'h' || ev.key === 'H') { if (!ev.repeat) { ev.preventDefault(); toggleUiHidden(); } return; }
+    });
+    window.addEventListener('keyup', function (ev) {
+      if (ev.key === 'Control') { runtime.skipHeld = false; runtime.autoAt = 0; syncToolButtons(); updateCue(); }
+    });
+    window.addEventListener('resize', fitStage);
+    if (document.addEventListener) {
+      document.addEventListener('visibilitychange', function () { runtime.autoAt = 0; });
+    }
+  }
+
+  function boot() {
+    fitStage();
+    loadSettings();
+    loadGallery();
+    loadManualSaves();
+    bindEvents();
+    updateBond(false);
+    updateTitleMeta();
+    if (el.textSpeedRange) {
+      el.textSpeedRange.value = String(settings.textSpeed);
+      el.autoDelayRange.value = String(Math.round(settings.autoDelayMs / 100));
+      el.textSpeedValue.textContent = settings.textSpeed + ' 字/秒';
+      el.autoDelayValue.textContent = (settings.autoDelayMs / 1000).toFixed(1) + ' 秒';
+    }
+    return preloadAssets().then(function () {
+      runtime.mode = 'title';
+      runtime.booted = true;
+      if (el.loading) el.loading.hidden = true;
+      updateTitleMeta();
+      showTitleIfNeeded();
+      return { imagesLoaded: runtime.imagesLoaded, imagesTotal: runtime.imagesTotal, errors: runtime.imageErrors.slice() };
+    });
+  }
+
+  var ready = boot();
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (runtime.mode !== 'story' || runtime.uiHidden) { runtime.autoAt = 0; return; }
+    if (anyOverlayOpen()) { runtime.autoAt = 0; return; }
+    if (!runtime.currentNode) return;
+    if (!runtime.textComplete) {
+      var full = runtime.currentText || '';
+      if (isSkipping()) {
+        finishReveal();
+      } else {
+        var elapsed = now - runtime.revealStart;
+        var count = Math.floor(elapsed / 1000 * settings.textSpeed);
+        if (count >= full.length) {
+          finishReveal();
+        } else {
+          el.dialogText.textContent = full.slice(0, Math.max(0, count));
+          if (count - runtime.blipChars >= 3) {
+            runtime.blipChars = count;
+            sfx('text', { pitch: 0.9 + (count % 6) * 0.025, volume: 0.65 });
+          }
+          el.nextCue.classList.remove('show');
+        }
+      }
+    }
+    if (runtime.textComplete && !runtime.choicesVisible && (!runtime.choices || runtime.choices.length === 0)) {
+      if (runtime.auto || isSkipping()) {
+        if (!runtime.autoAt) runtime.autoAt = now + (isSkipping() ? 60 : autoDelayFor(runtime.currentText));
+        if (now >= runtime.autoAt) {
+          runtime.autoAt = 0;
+          advance();
+        }
+      }
+    }
+  }
+  requestAnimationFrame(loop);
+
+  function debugReset() {
+    clearAutosave();
+    removeLS(LS.saves);
+    removeLS(LS.gallery);
+    runtime.backlog = [];
+    runtime.bond = 0;
+    runtime.mode = 'title';
+    runtime.label = 'start';
+    runtime.index = 0;
+    runtime.cheated = false;
+    runtime.prelude = null;
+    manualSaves = [null, null, null];
+    gallery = { cgs: {}, endings: {}, preludes: {} };
+    setPreludeMode(false);
+    updateBond(false);
+    titleShow();
+    return true;
+  }
+
+  function debugSnapshot() {
+    return {
+      mode: runtime.mode,
+      label: runtime.label,
+      index: runtime.index,
+      bond: currentBond(),
+      bg: runtime.bg,
+      cg: runtime.cg,
+      prelude: runtime.prelude,
+      preludeTitle: runtime.prelude && PRELUDE_INFO.find(function (p) { return p.key === runtime.prelude; }) ? PRELUDE_INFO.find(function (p) { return p.key === runtime.prelude; }).title : '',
+      preludeMode: el.stage.classList.contains('prelude-mode'),
+      sprite: runtime.sprite,
+      scene: runtime.scene,
+      who: runtime.currentNode && runtime.currentNode.who || '',
+      text: runtime.text,
+      textComplete: runtime.textComplete,
+      choicesVisible: runtime.choicesVisible,
+      choices: runtime.choicesVisible ? runtime.choices.map(function (c) { return c.text; }) : [],
+      auto: runtime.auto,
+      skip: isSkipping(),
+      uiHidden: runtime.uiHidden,
+      embedded: EMBEDDED,
+      imagesLoaded: runtime.imagesLoaded,
+      imagesTotal: runtime.imagesTotal,
+      imageErrors: runtime.imageErrors.slice(),
+      titleVisible: !el.title.hidden,
+      storyVisible: !el.storyUi.hidden,
+      endingVisible: !el.ending.hidden,
+      endingId: runtime.endingId,
+      endingTitle: el.endingTitle.textContent,
+      endingKicker: el.endingKicker.textContent,
+      cheated: runtime.cheated,
+      galleryCgs: Object.keys(gallery.cgs).filter(function (k) { return gallery.cgs[k]; }),
+      galleryEndings: Object.keys(gallery.endings).filter(function (k) { return gallery.endings[k]; }),
+      galleryPreludes: Object.keys(gallery.preludes).filter(function (k) { return gallery.preludes[k]; }),
+      backlogCount: runtime.backlog.length,
+      modalOpen: anyOverlayOpen(),
+      cgViewerOpen: !el.cgViewer.hidden,
+      saveOverlayOpen: !el.save.hidden,
+      pauseOpen: !el.pause.hidden,
+      titleMeta: el.titleMeta.textContent
+    };
+  }
+
+  window.Chapter3Debug = {
+    ready: ready,
+    startNewGame: startNewGame,
+    startStory: function () { startNewGame({ skipPrelude: true }); return debugSnapshot(); },
+    skipPrelude: skipPrelude,
+    continueGame: continueGame,
+    getState: debugSnapshot,
+    next: function () {
+      var before = runtime.textComplete;
+      var ok = advance();
+      return { ok: ok, completedText: !before, state: debugSnapshot() };
+    },
+    choose: function (i) { var ok = choose(i); return { ok: ok, state: debugSnapshot() }; },
+    jump: function (label, index) {
+      if (!STORY[label]) return { ok: false, state: debugSnapshot() };
+      closeAllOverlays();
+      el.title.hidden = true;
+      el.storyUi.hidden = false;
+      runtime.mode = 'story';
+      runtime.label = label;
+      runtime.index = Number.isFinite(Number(index)) ? Number(index) : 0;
+      runtime.choices = []; runtime.choicesVisible = false;
+      runtime.uiHidden = false;
+      el.stage.classList.remove('ui-hidden', 'hide-ui');
+      el.hideHint.hidden = true;
+      var ok = showNode({ noBacklog: true });
+      return { ok: ok, state: debugSnapshot() };
+    },
+    setBond: function (n) { runtime.bond = clamp(Number(n) || 0, 0, 5); updateBond(false); if (runtime.mode === 'story' && !runtime.uiHidden) writeAutosave(); return runtime.bond; },
+    openTitle: openTitle,
+    openPause: openPauseOverlay,
+    openLog: openLogOverlay,
+    openGallery: openGalleryOverlay,
+    openSettings: openSettingsOverlay,
+    openSave: openSaveOverlay,
+    closeOverlay: closeOverlay,
+    finishReveal: function () { finishReveal(); return debugSnapshot(); },
+    saveSlot: saveManual,
+    loadSlot: loadManual,
+    getSaves: function () { return manualSaves.map(function (s) { return s ? { date: s.date, scene: s.scene, preview: s.preview, bond: s.bond, label: s.label, index: s.index } : null; }); },
+    skipToTrueEnding: skipToTrueEnding,
+    skipToEnding: function (id) { if (!ENDINGS[id]) return false; showEnding(id, { cheated: false }); return true; },
+    setUiHidden: function (on) { if (!!on !== runtime.uiHidden) toggleUiHidden(); return runtime.uiHidden; },
+    toggleAuto: function () { toggleAuto(); return runtime.auto; },
+    toggleSkip: function () { toggleSkip(); return runtime.skipMode; },
+    resetPersistent: debugReset,
+    getCGInfo: function () { return CG_INFO.map(function (x) { return { key: x.key, title: x.title, seen: !!gallery.cgs[x.key] }; }); },
+    getEndingInfo: function () { return ENDING_KEYS.map(function (k) { return { key: k, mark: ENDINGS[k].mark, title: ENDINGS[k].title, seen: !!gallery.endings[k] }; }); },
+    getPreludeInfo: function () { return PRELUDE_INFO.map(function (x) { return { key: x.key, title: x.title, src: x.src, seen: !!gallery.preludes[x.key] }; }); },
+    getAssetPaths: function () { return ASSET_PATHS.slice(); },
+    getStoryLabels: function () { return Object.keys(STORY); },
+    getStoryLength: function () { return Object.keys(STORY).reduce(function (n, k) { return n + STORY[k].length; }, 0); },
+    isEmbedded: EMBEDDED
+  };
+})();
+
+</script>
+</body>
+</html>

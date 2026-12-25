@@ -1,0 +1,938 @@
+{
+ "chapter": "第二章 · 古代军团",
+ "source_assets": "user-supplied 2026-12-21 images + user-supplied 2026-12-22 stage 2-5 maps 另含 2026-12-23 本地程序生成的塔基石台贴图（使用既有第 1 关石路纹理，不来自外部）。",
+ "processing": "用户提供素材：白底/灰底移除（边缘连通填充 + 全局背景灰移除）、小字号标签与数字组件过滤、5px alpha 收边、三视图自动分组、兵种底部投影清理、底边居中锚点帧、预乘 alpha 缩放；塔 1–3 级外观由 2026-12-21 用户提供的四行三列图处理；召唤小暴君为自写程序生成的原创像素图。 第二轮后追加四张 2026-12-22 地图：白底边缘连通移除 + 1px alpha 收边，缩到 1200px 宽并居中合成进 1200×700 暗场景底。 2026-12-23 追加塔基石台：从第 1 关石路纹理裁切压暗染色，叠加青苔/泥边、侧壁与接触阴影，输出 576×320 PNG；运行时按塔脚重心缩放铺设。",
+ "towers": {
+  "eye": {
+   "front": {
+    "file": "towers/eye_front.png",
+    "width": 301,
+    "height": 420,
+    "src_group": [
+     98,
+     708
+    ]
+   },
+   "side": {
+    "file": "towers/eye_side.png",
+    "width": 301,
+    "height": 420,
+    "src_group": [
+     855,
+     1315
+    ]
+   },
+   "back": {
+    "file": "towers/eye_back.png",
+    "width": 301,
+    "height": 420,
+    "src_group": [
+     1477,
+     2059
+    ]
+   }
+  },
+  "aux": {
+   "front": {
+    "file": "towers/aux_front.png",
+    "width": 245,
+    "height": 400,
+    "src_group": [
+     44,
+     576
+    ]
+   },
+   "side": {
+    "file": "towers/aux_side.png",
+    "width": 245,
+    "height": 400,
+    "src_group": [
+     714,
+     1237
+    ]
+   },
+   "back": {
+    "file": "towers/aux_back.png",
+    "width": 245,
+    "height": 400,
+    "src_group": [
+     1407,
+     1929
+    ]
+   }
+  },
+  "mage": {
+   "front": {
+    "file": "towers/mage_front.png",
+    "width": 229,
+    "height": 430,
+    "src_group": [
+     34,
+     553
+    ]
+   },
+   "side": {
+    "file": "towers/mage_side.png",
+    "width": 229,
+    "height": 430,
+    "src_group": [
+     702,
+     1227
+    ]
+   },
+   "back": {
+    "file": "towers/mage_back.png",
+    "width": 229,
+    "height": 430,
+    "src_group": [
+     1384,
+     1909
+    ]
+   }
+  },
+  "camp": {
+   "front": {
+    "file": "towers/camp_front.png",
+    "width": 280,
+    "height": 200,
+    "src_group": [
+     24,
+     654
+    ]
+   },
+   "side": {
+    "file": "towers/camp_side.png",
+    "width": 280,
+    "height": 200,
+    "src_group": [
+     778,
+     1380
+    ]
+   },
+   "back": {
+    "file": "towers/camp_back.png",
+    "width": 280,
+    "height": 200,
+    "src_group": [
+     1496,
+     2125
+    ]
+   }
+  }
+ },
+ "units": {
+  "sword": {
+   "front": {
+    "file": "units/sword_front.png",
+    "width": 153,
+    "height": 220
+   },
+   "side": {
+    "file": "units/sword_side.png",
+    "width": 153,
+    "height": 220
+   },
+   "back": {
+    "file": "units/sword_back.png",
+    "width": 153,
+    "height": 220
+   },
+   "breach": {
+    "file": "units/sword_breach.png",
+    "width": 241,
+    "height": 440,
+    "cleanup": "edge+global light removal, bottom shadow cleanup"
+   }
+  },
+  "spear": {
+   "front": {
+    "file": "units/spear_front.png",
+    "width": 152,
+    "height": 240
+   },
+   "side": {
+    "file": "units/spear_side.png",
+    "width": 152,
+    "height": 240
+   },
+   "back": {
+    "file": "units/spear_back.png",
+    "width": 152,
+    "height": 240
+   },
+   "breach": {
+    "file": "units/spear_breach.png",
+    "width": 235,
+    "height": 440,
+    "cleanup": "edge+global light removal, bottom shadow cleanup"
+   }
+  },
+  "archer": {
+   "front": {
+    "file": "units/archer_front.png",
+    "width": 192,
+    "height": 210
+   },
+   "side": {
+    "file": "units/archer_side.png",
+    "width": 192,
+    "height": 210
+   },
+   "back": {
+    "file": "units/archer_back.png",
+    "width": 192,
+    "height": 210
+   },
+   "breach": {
+    "file": "units/archer_breach.png",
+    "width": 465,
+    "height": 440,
+    "cleanup": "edge+global light removal, bottom shadow cleanup"
+   }
+  },
+  "cavalry": {
+   "front": {
+    "file": "units/cavalry_front.png",
+    "width": 304,
+    "height": 300
+   },
+   "side": {
+    "file": "units/cavalry_side.png",
+    "width": 304,
+    "height": 300
+   },
+   "back": {
+    "file": "units/cavalry_back.png",
+    "width": 304,
+    "height": 300
+   },
+   "breach": {
+    "file": "units/cavalry_breach.png",
+    "width": 422,
+    "height": 440,
+    "cleanup": "edge+global light removal, bottom shadow cleanup"
+   }
+  },
+  "ram": {
+   "front": {
+    "file": "units/ram_front.png",
+    "width": 418,
+    "height": 240
+   },
+   "side": {
+    "file": "units/ram_side.png",
+    "width": 418,
+    "height": 240
+   },
+   "back": {
+    "file": "units/ram_back.png",
+    "width": 418,
+    "height": 240
+   },
+   "breach": {
+    "file": "units/ram_breach.png",
+    "width": 605,
+    "height": 440,
+    "cleanup": "edge+global light removal, bottom shadow cleanup"
+   }
+  },
+  "general": {
+   "front": {
+    "file": "units/general_front.png",
+    "width": 307,
+    "height": 380
+   },
+   "side": {
+    "file": "units/general_side.png",
+    "width": 307,
+    "height": 380
+   },
+   "back": {
+    "file": "units/general_back.png",
+    "width": 307,
+    "height": 380
+   },
+   "breach": {
+    "file": "units/general_breach.png",
+    "width": 289,
+    "height": 440,
+    "cleanup": "edge+global light removal, bottom shadow cleanup"
+   }
+  }
+ },
+ "backgrounds": {
+  "bg_courtyard.jpg": {
+   "file": "bg/bg_courtyard.jpg",
+   "width": 1200,
+   "height": 700,
+   "scene_height": 562,
+   "scene_y": 69,
+   "note": "1200x700 dark-void composition; transparent scene crop also stored as bg/bg_courtyard_alpha.png"
+  },
+  "bg_stage2.jpg": {
+   "file": "bg/bg_stage2.jpg",
+   "width": 1200,
+   "height": 700,
+   "scene_height": 556,
+   "scene_y": 72,
+   "source_file": "stage2_地图.jpg",
+   "source_path": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第二章五关_2026-12-22\\原图\\stage2_地图.jpg",
+   "source_size": [
+    2274,
+    1280
+   ],
+   "source_sha256": "99E80DCDA68F9F70CB2173C66F33159069E0AB91DE31190F620994267B92FEE9",
+   "processed_sha256": "071427B0E94B7E3B8692F96349EBC56C2B7C3CC8379579C679623153DCC302A8",
+   "note": "1200x700 dark-void composition; white border flood-fill + 1px alpha erosion; 第二关：单入口北门 → 下方阵眼"
+  },
+  "bg_stage3.jpg": {
+   "file": "bg/bg_stage3.jpg",
+   "width": 1200,
+   "height": 700,
+   "scene_height": 665,
+   "scene_y": 17,
+   "source_file": "stage3_地图.jpg",
+   "source_path": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第二章五关_2026-12-22\\原图\\stage3_地图.jpg",
+   "source_size": [
+    2274,
+    1280
+   ],
+   "source_sha256": "DBF3E8C24AA75393DB5CEDD97F0EF0C28636D0B9ED4F4C5DE425562A75A8DA12",
+   "processed_sha256": "F3C2FCA5D12673CAD4DEDEFBC712D05536EAAE0B4B8819A3B2EB0AD41E4947C9",
+   "note": "1200x700 dark-void composition; white border flood-fill + 1px alpha erosion; 第三关：西北门 → 下方阵眼"
+  },
+  "bg_stage4.jpg": {
+   "file": "bg/bg_stage4.jpg",
+   "width": 1200,
+   "height": 700,
+   "scene_height": 557,
+   "scene_y": 71,
+   "source_file": "stage4_地图.jpg",
+   "source_path": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第二章五关_2026-12-22\\原图\\stage4_地图.jpg",
+   "source_size": [
+    2274,
+    1280
+   ],
+   "source_sha256": "487E333AF3A2CAC0B0D02CFF5933AB63F4C2D73D9058696E2E41681BB9E44290",
+   "processed_sha256": "4926F0309AFCABB19DBF6C980947B36635A030798A41B211B4AEB303C845465E",
+   "note": "1200x700 dark-void composition; white border flood-fill + 1px alpha erosion; 第四关：西侧门 / 东北门 → 中央圆环 → 右下阵眼"
+  },
+  "bg_stage5.jpg": {
+   "file": "bg/bg_stage5.jpg",
+   "width": 1200,
+   "height": 700,
+   "scene_height": 653,
+   "scene_y": 23,
+   "source_file": "stage5_地图.jpg",
+   "source_path": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第二章五关_2026-12-22\\原图\\stage5_地图.jpg",
+   "source_size": [
+    2274,
+    1280
+   ],
+   "source_sha256": "728269BFEFFB1B9E38CACE029AC12328CD8155BC34EA8B5C680AC4FD5FB1ACF8",
+   "processed_sha256": "DCBE63AA7DAABE69F0CB03E801F7D3DDC079D723B84C674013A67AE74E781843",
+   "note": "1200x700 dark-void composition; white border flood-fill + 1px alpha erosion; 第五关：北门 / 西门 / 东门 → 下方阵眼"
+  }
+ },
+ "summons": {
+  "summon_a": {
+   "file": "summons/summon_a.png",
+   "width": 256,
+   "height": 320,
+   "role": "寄生军营小暴君 A（圆盾）",
+   "variant": 0,
+   "generated_by": "gen_chapter2_summons.py（自写像素风程序生成，非用户提供素材）",
+   "sha256": "367AEB0FB29CB0E8180EBFAE6B63C5949F6D5F4E6C5F849429D8456F6C7CEDC1"
+  },
+  "summon_b": {
+   "file": "summons/summon_b.png",
+   "width": 256,
+   "height": 320,
+   "role": "寄生军营小暴君 B（拳刃）",
+   "variant": 1,
+   "generated_by": "gen_chapter2_summons.py（自写像素风程序生成，非用户提供素材）",
+   "sha256": "6C5B4053E988ABEA83FE6B8DF380AAC248B5940311A733C8F4DFCD581666C3C1"
+  },
+  "summon_c": {
+   "file": "summons/summon_c.png",
+   "width": 256,
+   "height": 320,
+   "role": "寄生军营小暴君 C（法球）",
+   "variant": 2,
+   "generated_by": "gen_chapter2_summons.py（自写像素风程序生成，非用户提供素材）",
+   "sha256": "083C4330C0FF811124B8F1E612F028DA9D086C454AFAB66D4EE98DBF98962590"
+  }
+ },
+ "source_map": {
+  "tower_eye_sheet.jpg": {
+   "role": "tower eye three-view",
+   "hash": "503A76DBEAB007D1C6668E00EA78CD3E14D58FB00DC54F6201E64F0FAA7DFCCC"
+  },
+  "tower_aux_sheet.jpg": {
+   "role": "tower aux three-view",
+   "hash": "640F210FE63470E9DE7D23B8D8271B5C1CDFFC8995606712CCEC94C2B227B918"
+  },
+  "tower_mage_sheet.jpg": {
+   "role": "tower mage three-view",
+   "hash": "4DB9FFB3B5B21379DB51D44CD149E9CF15449C783AC94EA8342BECF0E75411CB"
+  },
+  "tower_camp_sheet.jpg": {
+   "role": "tower camp three-view",
+   "hash": "42252E65A25B1E722991CE17160BD253A02FE2D88D828F19BFB175E0FDB65881"
+  },
+  "unit_sword_sheet.jpg": {
+   "role": "unit sword three-view",
+   "hash": "43AB59CA3A0780BBA5F5BFBFA58769331762070EEA583DB48323925365392F83"
+  },
+  "unit_sword_single.jpg": {
+   "role": "unit sword single/breach",
+   "hash": "060AE18FDF397AB883BCA04FB8B44423C93808F1D895B517D26D85213D63AEBA"
+  },
+  "unit_spear_sheet.jpg": {
+   "role": "unit spear three-view",
+   "hash": "BE9ACFB0F760860D9628ECF852B6981E178192B9C0576FC322E9D81186A9CF3F"
+  },
+  "unit_spear_single.jpg": {
+   "role": "unit spear single/breach",
+   "hash": "41C1FA8F6D4B9683C62B0A0EC8BDE02DDEA7A46C888498111DACF8AFDED5B832"
+  },
+  "unit_archer_sheet.jpg": {
+   "role": "unit archer three-view",
+   "hash": "F8793C4CA1E80EAC5B084BE43CE4CB15CBD91E022623A5682EFB3E07590D14E3"
+  },
+  "unit_archer_single.jpg": {
+   "role": "unit archer single/breach",
+   "hash": "EF75B967BB27AC0D76A337B01740E9890CCD106CE3BA57BAE40BEEF57ABA7967"
+  },
+  "unit_cavalry_sheet.jpg": {
+   "role": "unit cavalry three-view",
+   "hash": "484D9EA205DCFC861BF29659A052A75D7BEC187C4F4E41CB93E9D98079699D1F"
+  },
+  "unit_cavalry_single.jpg": {
+   "role": "unit cavalry single/breach",
+   "hash": "6CB931C996B3D0B28849470C54FCB43B97B08BACD8FA103D6C3597CB5FCA9BB1"
+  },
+  "unit_ram_sheet.jpg": {
+   "role": "unit ram three-view",
+   "hash": "160DC47F92390E29C494AC40B73214FD1C78C9E25536924E890D3B374E78C285"
+  },
+  "unit_ram_single.jpg": {
+   "role": "unit ram single/breach",
+   "hash": "25A457DE36F4FCF2C3AC1FE977EC60A7F238020E9E98685D8B41BCBF74A15AE6"
+  },
+  "unit_general_sheet.jpg": {
+   "role": "unit general three-view",
+   "hash": "DF5B694B78D9A17E3321ACDE3D1740FE0A0AF7873ACAC3F6E4A170FD2F556F77"
+  },
+  "unit_general_single.jpg": {
+   "role": "unit general single/breach",
+   "hash": "14484AA349700326A4E05E48C0E330BC3D5C388E8E8671E1A5031A7FF02BD278"
+  },
+  "bg_reference.jpg": {
+   "role": "第二章参考场景原图",
+   "hash": "6AB6D2A7C40ECC16350CD0B0AD9C43AC6A4D95DEFAADAA28BF06DD1D5BEC149C"
+  },
+  "summon_generation": {
+   "role": "召唤小暴君原创生成脚本",
+   "script": "gen_chapter2_summons.py",
+   "note": "全部三个召唤单位为程序生成的原创暗色小暴君像素图，不来自用户提供的角色图。"
+  },
+  "tower_stages_sheet.jpg": {
+   "role": "tower levels 1-3 (aux/eye/mage/camp; user-supplied 2026-12-21)",
+   "hash": "2E93B17FA1A138594ACE583A7918932071100A2E13D95735BBB54802A578F75F",
+   "source": "用户本轮附带的塔 1–3 级图片；四行依次为 rule/aux、eye、red-eye/mage、tentacle/camp，三列为 stage1/2/3",
+   "processed_files": [
+    "towers/aux_stage1.png",
+    "towers/aux_stage2.png",
+    "towers/aux_stage3.png",
+    "towers/eye_stage1.png",
+    "towers/eye_stage2.png",
+    "towers/eye_stage3.png",
+    "towers/mage_stage1.png",
+    "towers/mage_stage2.png",
+    "towers/mage_stage3.png",
+    "towers/camp_stage1.png",
+    "towers/camp_stage2.png",
+    "towers/camp_stage3.png"
+   ]
+  },
+  "stage2_地图.jpg": {
+   "role": "第2关地图原图",
+   "hash": "99E80DCDA68F9F70CB2173C66F33159069E0AB91DE31190F620994267B92FEE9",
+   "source_path": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第二章五关_2026-12-22\\原图\\stage2_地图.jpg",
+   "processed_file": "bg/bg_stage2.jpg",
+   "processed_sha256": "071427B0E94B7E3B8692F96349EBC56C2B7C3CC8379579C679623153DCC302A8",
+   "processing": "白底边缘连通移除、1px alpha 收边、1200px 宽居中合成 1200×700 暗底"
+  },
+  "stage3_地图.jpg": {
+   "role": "第3关地图原图",
+   "hash": "DBF3E8C24AA75393DB5CEDD97F0EF0C28636D0B9ED4F4C5DE425562A75A8DA12",
+   "source_path": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第二章五关_2026-12-22\\原图\\stage3_地图.jpg",
+   "processed_file": "bg/bg_stage3.jpg",
+   "processed_sha256": "F3C2FCA5D12673CAD4DEDEFBC712D05536EAAE0B4B8819A3B2EB0AD41E4947C9",
+   "processing": "白底边缘连通移除、1px alpha 收边、1200px 宽居中合成 1200×700 暗底"
+  },
+  "stage4_地图.jpg": {
+   "role": "第4关地图原图",
+   "hash": "487E333AF3A2CAC0B0D02CFF5933AB63F4C2D73D9058696E2E41681BB9E44290",
+   "source_path": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第二章五关_2026-12-22\\原图\\stage4_地图.jpg",
+   "processed_file": "bg/bg_stage4.jpg",
+   "processed_sha256": "4926F0309AFCABB19DBF6C980947B36635A030798A41B211B4AEB303C845465E",
+   "processing": "白底边缘连通移除、1px alpha 收边、1200px 宽居中合成 1200×700 暗底"
+  },
+  "stage5_地图.jpg": {
+   "role": "第5关地图原图",
+   "hash": "728269BFEFFB1B9E38CACE029AC12328CD8155BC34EA8B5C680AC4FD5FB1ACF8",
+   "source_path": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第二章五关_2026-12-22\\原图\\stage5_地图.jpg",
+   "processed_file": "bg/bg_stage5.jpg",
+   "processed_sha256": "DCBE63AA7DAABE69F0CB03E801F7D3DDC079D723B84C674013A67AE74E781843",
+   "processing": "白底边缘连通移除、1px alpha 收边、1200px 宽居中合成 1200×700 暗底"
+  }
+ },
+ "runtime": {
+  "page": "chapter_army.html",
+  "resolution": [
+   1200,
+   700
+  ],
+  "loaded_images": 45,
+  "loaded_image_files": [
+   "bg/bg_courtyard.jpg",
+   "towers/aux_stage1.png",
+   "towers/aux_stage2.png",
+   "towers/aux_stage3.png",
+   "towers/eye_stage1.png",
+   "towers/eye_stage2.png",
+   "towers/eye_stage3.png",
+   "towers/mage_stage1.png",
+   "towers/mage_stage2.png",
+   "towers/mage_stage3.png",
+   "towers/camp_stage1.png",
+   "towers/camp_stage2.png",
+   "towers/camp_stage3.png",
+   "towers/tower_foundation_pad.png",
+   "units/sword_front.png",
+   "units/sword_side.png",
+   "units/sword_back.png",
+   "units/spear_front.png",
+   "units/spear_side.png",
+   "units/spear_back.png",
+   "units/archer_front.png",
+   "units/archer_side.png",
+   "units/archer_back.png",
+   "units/cavalry_front.png",
+   "units/cavalry_side.png",
+   "units/cavalry_back.png",
+   "units/ram_front.png",
+   "units/ram_side.png",
+   "units/ram_back.png",
+   "units/general_front.png",
+   "units/general_side.png",
+   "units/general_back.png",
+   "units/sword_breach.png",
+   "units/spear_breach.png",
+   "units/archer_breach.png",
+   "units/cavalry_breach.png",
+   "units/ram_breach.png",
+   "units/general_breach.png",
+   "summons/summon_a.png",
+   "summons/summon_b.png",
+   "summons/summon_c.png",
+   "bg/bg_stage2.jpg",
+   "bg/bg_stage3.jpg",
+   "bg/bg_stage4.jpg",
+   "bg/bg_stage5.jpg"
+  ],
+  "waves": 15,
+  "boss_wave": 15,
+  "starting_gold": 320,
+  "clear_cooldown_waves": 5,
+  "clear_boss_max_hp_fraction": 0.3,
+  "summon_count_per_camp": 3,
+  "summon_hp_growth_per_wave": 1.1,
+  "summon_attack_growth_per_wave": 1.075,
+  "enemy_hp_growth_per_wave": 1.12,
+  "enemy_attack_growth_per_wave": 1.095,
+  "audio_files": [],
+  "notes": "塔的 1–3 级使用用户新给的外观（朝左时镜像）；旧四塔三视图文件保留在 towers/ 作为历史素材，但不再由页面加载。兵种三视图仍按行进/目标方向切换。 五关地图按 stage1→stage5 顺序切换；stage2~5 来源见 source_map，四张均保存为 1200×700 JPG。 2026-12-23 每座已建塔会在塔脚重心处铺设一层塔基石台（tower_foundation_pad）；原来的接地阴影/压暗继续保留，取消最低一圈透明羽化。",
+  "tower_level_max": 3,
+  "tower_stage_art": true,
+  "damage_types": {
+   "eye": "physical",
+   "camp": "physical",
+   "mage": "magic",
+   "aux": "support",
+   "clear": "true"
+  },
+  "resist_tiers": [
+   0,
+   0.1,
+   0.2,
+   0.3
+  ],
+  "unit_resist_tiers": {
+   "sword": [
+    1,
+    1
+   ],
+   "spear": [
+    2,
+    1
+   ],
+   "archer": [
+    1,
+    2
+   ],
+   "cavalry": [
+    2,
+    2
+   ],
+   "ram": [
+    3,
+    1
+   ],
+   "general": [
+    3,
+    3
+   ]
+  },
+  "tower_upgrade_cost_factors": [
+   1.7,
+   2.7
+  ],
+  "l_direct_skip": true,
+  "stage_count": 5,
+  "waves_per_stage": 15,
+  "invasion_limit": 10,
+  "invasion_rule": "每关独立计数；漏掉任意 1 个敌军 +1；累计 10 次即本关失败；不按兵种伤害折血",
+  "base_rule": "每关只有一个固定阵眼，所有入口汇入该阵眼",
+  "stage_reset_rule": "进入下一关时清空塔和金币，只保留关卡进度",
+  "progress_storage_key": "lugset_ch2_stage_v1",
+  "l_direct_skip_scope": "只跳过当前关；结算进入下一关",
+  "tower_grounding": "运行时为塔绘制宽软接地阴影、底部压暗和最低一圈 alpha 羽化，并将塔基对齐到地面（不改塔图）"
+ },
+ "tower_stages": {
+  "aux": {
+   "stage1": {
+    "file": "towers/aux_stage1.png",
+    "width": 212,
+    "height": 313,
+    "source_row": 1,
+    "source_col": 1,
+    "source_crop": [
+     0,
+     0,
+     427,
+     425
+    ],
+    "base_x": 96.0,
+    "source_label": "chained_monument_stage1",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   },
+   "stage2": {
+    "file": "towers/aux_stage2.png",
+    "width": 212,
+    "height": 329,
+    "source_row": 1,
+    "source_col": 2,
+    "source_crop": [
+     427,
+     0,
+     853,
+     425
+    ],
+    "base_x": 96.0,
+    "source_label": "chained_monument_stage2",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   },
+   "stage3": {
+    "file": "towers/aux_stage3.png",
+    "width": 197,
+    "height": 338,
+    "source_row": 1,
+    "source_col": 3,
+    "source_crop": [
+     853,
+     0,
+     1280,
+     425
+    ],
+    "base_x": 84.5,
+    "source_label": "chained_monument_stage3",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   }
+  },
+  "eye": {
+   "stage1": {
+    "file": "towers/eye_stage1.png",
+    "width": 260,
+    "height": 333,
+    "source_row": 2,
+    "source_col": 1,
+    "source_crop": [
+     0,
+     425,
+     427,
+     850
+    ],
+    "base_x": 120.0,
+    "source_label": "eye_tower_stage1",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   },
+   "stage2": {
+    "file": "towers/eye_stage2.png",
+    "width": 209,
+    "height": 335,
+    "source_row": 2,
+    "source_col": 2,
+    "source_crop": [
+     427,
+     425,
+     853,
+     850
+    ],
+    "base_x": 94.5,
+    "source_label": "eye_tower_stage2",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   },
+   "stage3": {
+    "file": "towers/eye_stage3.png",
+    "width": 175,
+    "height": 345,
+    "source_row": 2,
+    "source_col": 3,
+    "source_crop": [
+     853,
+     425,
+     1280,
+     850
+    ],
+    "base_x": 77.5,
+    "source_label": "eye_tower_stage3",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   }
+  },
+  "mage": {
+   "stage1": {
+    "file": "towers/mage_stage1.png",
+    "width": 193,
+    "height": 364,
+    "source_row": 3,
+    "source_col": 1,
+    "source_crop": [
+     0,
+     850,
+     427,
+     1275
+    ],
+    "base_x": 81.5,
+    "source_label": "red_eye_tower_stage1",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   },
+   "stage2": {
+    "file": "towers/mage_stage2.png",
+    "width": 169,
+    "height": 363,
+    "source_row": 3,
+    "source_col": 2,
+    "source_crop": [
+     427,
+     850,
+     853,
+     1275
+    ],
+    "base_x": 72.5,
+    "source_label": "red_eye_tower_stage2",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   },
+   "stage3": {
+    "file": "towers/mage_stage3.png",
+    "width": 180,
+    "height": 363,
+    "source_row": 3,
+    "source_col": 3,
+    "source_crop": [
+     853,
+     850,
+     1280,
+     1275
+    ],
+    "base_x": 80.0,
+    "source_label": "red_eye_tower_stage3",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   }
+  },
+  "camp": {
+   "stage1": {
+    "file": "towers/camp_stage1.png",
+    "width": 343,
+    "height": 234,
+    "source_row": 4,
+    "source_col": 1,
+    "source_crop": [
+     0,
+     1275,
+     427,
+     1706
+    ],
+    "base_x": 161.5,
+    "source_label": "tentacle_nest_stage1",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   },
+   "stage2": {
+    "file": "towers/camp_stage2.png",
+    "width": 333,
+    "height": 308,
+    "source_row": 4,
+    "source_col": 2,
+    "source_crop": [
+     427,
+     1275,
+     853,
+     1706
+    ],
+    "base_x": 156.5,
+    "source_label": "tentacle_nest_stage2",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   },
+   "stage3": {
+    "file": "towers/camp_stage3.png",
+    "width": 306,
+    "height": 366,
+    "source_row": 4,
+    "source_col": 3,
+    "source_crop": [
+     853,
+     1275,
+     1280,
+     1706
+    ],
+    "base_x": 143.0,
+    "source_label": "tentacle_nest_stage3",
+    "alpha_erode": 5,
+    "small_component_filter": 450
+   }
+  }
+ },
+ "tower_stage_preview": {
+  "file": "preview/tower_stages_contact.png"
+ },
+ "stages": [
+  {
+   "stage": 1,
+   "name": "第一关",
+   "background": "bg/bg_courtyard.jpg",
+   "lanes": [
+    "北门",
+    "西侧门"
+   ],
+   "lane_count": 2,
+   "base": [
+    650,
+    640
+   ],
+   "slot_count": 16,
+   "waves": 15,
+   "source": "既有地图"
+  },
+  {
+   "stage": 2,
+   "name": "第二关",
+   "background": "bg/bg_stage2.jpg",
+   "lanes": [
+    "北门"
+   ],
+   "lane_count": 1,
+   "base": [
+    752,
+    600
+   ],
+   "slot_count": 16,
+   "waves": 15,
+   "source": "stage2_地图.jpg"
+  },
+  {
+   "stage": 3,
+   "name": "第三关",
+   "background": "bg/bg_stage3.jpg",
+   "lanes": [
+    "西北门"
+   ],
+   "lane_count": 1,
+   "base": [
+    615,
+    600
+   ],
+   "slot_count": 16,
+   "waves": 15,
+   "source": "stage3_地图.jpg"
+  },
+  {
+   "stage": 4,
+   "name": "第四关",
+   "background": "bg/bg_stage4.jpg",
+   "lanes": [
+    "西侧门",
+    "东北门"
+   ],
+   "lane_count": 2,
+   "base": [
+    930,
+    600
+   ],
+   "slot_count": 16,
+   "waves": 15,
+   "source": "stage4_地图.jpg"
+  },
+  {
+   "stage": 5,
+   "name": "第五关",
+   "background": "bg/bg_stage5.jpg",
+   "lanes": [
+    "北门",
+    "西门",
+    "东门"
+   ],
+   "lane_count": 3,
+   "base": [
+    600,
+    505
+   ],
+   "slot_count": 16,
+   "waves": 15,
+   "source": "stage5_地图.jpg"
+  }
+ ],
+ "file_count": 62,
+ "tower_foundation": {
+  "file": "towers/tower_foundation_pad.png",
+  "width": 576,
+  "height": 320,
+  "sha256": "9F55B81C8BBAC0D0887297767B4554F5DA2A436DEBD714368C592A8BE768785F",
+  "role": "已建塔脚下石质承托石台",
+  "runtime_key": "tower_foundation_pad",
+  "anchor": {
+   "top_center": [
+    288,
+    128
+   ],
+   "top_radius": [
+    232,
+    88
+   ]
+  },
+  "processing": "local-generated from chapter2_assets/bg/bg_courtyard.jpg road stones; oval stone dais, side wall, worn rim and contact shadow",
+  "generated_on": "2026-12-23"
+ }
+}

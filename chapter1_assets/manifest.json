@@ -1,0 +1,480 @@
+{
+ "chapter": "第一章 · 送饭",
+ "entry_page": "chapter_girl.html",
+ "asset_root": "chapter1_assets/",
+ "source_share": "https://chat.deepseek.com/share/ytbz3x3cea2ciabyjj",
+ "generated_on": "2026-12-21",
+ "loaded_by_page": [
+  "env/animal_01_chicken.png",
+  "env/animal_03_sheep.png",
+  "env/animal_04_cow.png",
+  "env/animal_05_pig.png",
+  "env/animal_duck.png",
+  "env/animal_rabbit_front.png",
+  "env/animal_rabbit_side.png",
+  "env/house_1_wood_hut.png",
+  "env/house_2_stone.png",
+  "env/house_3_red_roof.png",
+  "env/house_4_two_story.png",
+  "env/house_5_old_barn.png",
+  "env/tree_1_oak.png",
+  "env/tree_2_pine.png",
+  "env/tree_3_round.png",
+  "env/tree_4_fruit.png",
+  "env/tree_5_dead.png",
+  "girl/girl_back.png",
+  "girl/girl_front.png",
+  "girl/girl_portrait.png",
+  "girl/girl_side.png",
+  "villagers/villager_blacksmith_back.png",
+  "villagers/villager_blacksmith_front.png",
+  "villagers/villager_blacksmith_portrait.png",
+  "villagers/villager_blacksmith_side.png",
+  "villagers/villager_chief_back.png",
+  "villagers/villager_chief_front.png",
+  "villagers/villager_chief_portrait.png",
+  "villagers/villager_chief_side.png",
+  "villagers/villager_fork_back.png",
+  "villagers/villager_fork_front.png",
+  "villagers/villager_fork_portrait.png",
+  "villagers/villager_fork_side.png",
+  "villagers/villager_hunter_back.png",
+  "villagers/villager_hunter_front.png",
+  "villagers/villager_hunter_portrait.png",
+  "villagers/villager_hunter_side.png",
+  "villagers/villager_oldwoman_back.png",
+  "villagers/villager_oldwoman_front.png",
+  "villagers/villager_oldwoman_portrait.png",
+  "villagers/villager_oldwoman_side.png",
+  "villagers/villager_shaman_back.png",
+  "villagers/villager_shaman_front.png",
+  "villagers/villager_shaman_portrait.png",
+  "villagers/villager_shaman_side.png",
+  "villagers/villager_stick_back.png",
+  "villagers/villager_stick_front.png",
+  "villagers/villager_stick_portrait.png",
+  "villagers/villager_stick_side.png",
+  "villagers/villager_teen_back.png",
+  "villagers/villager_teen_front.png",
+  "villagers/villager_teen_portrait.png",
+  "villagers/villager_teen_side.png",
+  "villagers/villager_torch_back.png",
+  "villagers/villager_torch_front.png",
+  "villagers/villager_torch_portrait.png",
+  "villagers/villager_torch_side.png",
+  "villagers/villager_woman_back.png",
+  "villagers/villager_woman_front.png",
+  "villagers/villager_woman_portrait.png",
+  "villagers/villager_woman_side.png",
+  "zheye/zheye_oak_bound.png",
+  "zheye/zheye_standing.jpg",
+  "zheye/zheye_tied.jpg"
+ ],
+ "intermediate_not_loaded_by_page": [
+  "zheye/zheye_bound_cutout.png"
+ ],
+ "notes": [
+  "角色 3 视图用于场内方向精灵；单张正面用于对话/被抓立绘。",
+  "女孩立绘：girl_3view.jpg（场内）与 girl_single.jpg（对话）；单张正面图保留白色高光描边。",
+  "哲野：zheye_tied.jpg 经多边形遮罩抠出后与 tree_1_oak 合成为 zheye_oak_bound.png 作为场内老树；zheye_standing.jpg 用于对话；zheye_bound_cutout.png 是中间抠图。",
+  "村民十种：hunter=持矛猎人；teen=灰衣持石少年；已按单张立绘与三视图的对应关系互换过两人的三视图。",
+  "环境图原为透明 PNG；树木去除了与透明区连通的白色外沿并进一步去掉残留近白块，房屋保留原图的沙土地基。",
+  "未使用狗素材（用户回复“不要了”）；鸭与两只兔子来自附件中未单独命名的额外动物，作为普通动物使用。"
+ ],
+ "counts": {
+  "files": 65,
+  "images": 65
+ },
+ "files": {
+  "env/animal_01_chicken.png": {
+   "bytes": 53064,
+   "sha256": "10990DD52B1BDDF67422604BFFAE5E49EAEA26C6FA5D6F49EB8A9F3FF4BF6725",
+   "width": 200,
+   "height": 234
+  },
+  "env/animal_03_sheep.png": {
+   "bytes": 46734,
+   "sha256": "219E0BD7991FF099DDA314B7DA874DDE623CFDEB7BC49B70F1E08A4F83AE0598",
+   "width": 243,
+   "height": 217
+  },
+  "env/animal_04_cow.png": {
+   "bytes": 75681,
+   "sha256": "5EA7D1BAF7E379075C508540E08F75F7AD13D2E75A12775801E68ADAF3E10036",
+   "width": 324,
+   "height": 250
+  },
+  "env/animal_05_pig.png": {
+   "bytes": 57066,
+   "sha256": "368526956BA3D4B89C34C8A901B6FC0AB1905B59FECDB5F53EEA4A001BA1630F",
+   "width": 311,
+   "height": 197
+  },
+  "env/animal_duck.png": {
+   "bytes": 40879,
+   "sha256": "9376DDF7F8415046C3046D694EF86B535E4831D30ABB195CE749E97DE1C97095",
+   "width": 198,
+   "height": 208
+  },
+  "env/animal_rabbit_front.png": {
+   "bytes": 24916,
+   "sha256": "BA8914E09B2E033D55F9A1DF5C8AD13E057002BD2084C5AD0A26A3C2A69B018A",
+   "width": 123,
+   "height": 201
+  },
+  "env/animal_rabbit_side.png": {
+   "bytes": 16075,
+   "sha256": "CB38DCF2D7056B9223E48B79EEC03201C20BA05EB10B433EB808484E3A47EFC9",
+   "width": 127,
+   "height": 148
+  },
+  "env/house_1_wood_hut.png": {
+   "bytes": 389089,
+   "sha256": "4543D219ECF84857A54AAA1C6C155337C6859DBD9341EF0B3CEB03167096336B",
+   "width": 708,
+   "height": 480
+  },
+  "env/house_2_stone.png": {
+   "bytes": 395167,
+   "sha256": "A00E6146841684BB378A23E31E9B780D40908C067D989D092DB8B1C738DA8FEC",
+   "width": 724,
+   "height": 475
+  },
+  "env/house_3_red_roof.png": {
+   "bytes": 667174,
+   "sha256": "4177D0C16CF08C4A5D76609C04416833C7EED98CED5E1C43EB969424C4D57F06",
+   "width": 803,
+   "height": 667
+  },
+  "env/house_4_two_story.png": {
+   "bytes": 785319,
+   "sha256": "60404F2E7D5FAF3C1ED8FD6167F95E3A3FE4343E138ECBA413DA9CCD9CCB72D3",
+   "width": 1020,
+   "height": 688
+  },
+  "env/house_5_old_barn.png": {
+   "bytes": 459380,
+   "sha256": "B6B70EDAC74F477CD3AF579ACEF287FF1CA5228EFA0618794EB04EEAA7BB147F",
+   "width": 790,
+   "height": 488
+  },
+  "env/tree_1_oak.png": {
+   "bytes": 550274,
+   "sha256": "0EAF648E7582FC0BE10412E066349864AA3BB36F4BFC58251B2BDB864FDE0B92",
+   "width": 615,
+   "height": 809
+  },
+  "env/tree_2_pine.png": {
+   "bytes": 376729,
+   "sha256": "D93B8BC3C5BF5054FC8D120CB293FD9D9F3204F78D87237DBBE4B15F08216D75",
+   "width": 525,
+   "height": 812
+  },
+  "env/tree_3_round.png": {
+   "bytes": 401314,
+   "sha256": "A16DB09D25AAA5A5E62E9A1A2C2AD6C17476DE28A31E40A0029C45FC396F2C8D",
+   "width": 535,
+   "height": 625
+  },
+  "env/tree_4_fruit.png": {
+   "bytes": 460133,
+   "sha256": "AF5EA182DB34A7BC69C4C7166740BF14C543EDB0C08E35D8C7D6F0D1D3208BF9",
+   "width": 580,
+   "height": 660
+  },
+  "env/tree_5_dead.png": {
+   "bytes": 214018,
+   "sha256": "5810EBC375B396B00F895BE8B52D9488D89C567DD5479B585A95269B8FC6C3E0",
+   "width": 515,
+   "height": 760
+  },
+  "girl/girl_back.png": {
+   "bytes": 43351,
+   "sha256": "3AC35A33B4EA8D8BDE17816AAB154DD94B7A0A2C25157A00307952375A36E38A",
+   "width": 129,
+   "height": 300
+  },
+  "girl/girl_front.png": {
+   "bytes": 50620,
+   "sha256": "0373E1531374A800CD3CBFCCE6FCE46E8BB0F6C87AAC3B176FB6BCE6E8986E4F",
+   "width": 132,
+   "height": 300
+  },
+  "girl/girl_portrait.png": {
+   "bytes": 278566,
+   "sha256": "1E6B7301BA70BAE962E34A58169E7A267ABFC68AFCC8DE72F9B2157B29609F31",
+   "width": 320,
+   "height": 900
+  },
+  "girl/girl_side.png": {
+   "bytes": 34831,
+   "sha256": "829FD5811CD6225FAE7C44E9C518737FA4C758A507EC6B43960DDD953D4A6DDB",
+   "width": 100,
+   "height": 300
+  },
+  "villagers/villager_blacksmith_back.png": {
+   "bytes": 110176,
+   "sha256": "93812B57C12EDA5E85A3696E62C7F26C813BDF99E22997DCA27EA67EB5D40595",
+   "width": 274,
+   "height": 360
+  },
+  "villagers/villager_blacksmith_front.png": {
+   "bytes": 128732,
+   "sha256": "4AC06A6A785367F6F0AD5F87737E5507405CBA1B4F0229E412171D7F6FF36108",
+   "width": 287,
+   "height": 360
+  },
+  "villagers/villager_blacksmith_portrait.png": {
+   "bytes": 564418,
+   "sha256": "63C0E73A8388007FE3C575546D02387D8D18784D6E08AD2E64B732AC0B82905D",
+   "width": 774,
+   "height": 900
+  },
+  "villagers/villager_blacksmith_side.png": {
+   "bytes": 65972,
+   "sha256": "9A0ACFE9591361B402953B2CC802F6FA6732878824908A727BDBFC4393393A1C",
+   "width": 141,
+   "height": 360
+  },
+  "villagers/villager_chief_back.png": {
+   "bytes": 62019,
+   "sha256": "CA28DDAC99B809B1D851B3A4609E9A1F4D5EA2858A4A978E1726072F2B830E4E",
+   "width": 173,
+   "height": 360
+  },
+  "villagers/villager_chief_front.png": {
+   "bytes": 80058,
+   "sha256": "4D2D1F4EEE1C7F400FC7893AFE051435C43F4BEAD7D27224AD6D94D67380A730",
+   "width": 181,
+   "height": 360
+  },
+  "villagers/villager_chief_portrait.png": {
+   "bytes": 302275,
+   "sha256": "4D7F8DAB3FF6C54C6C0478DB298929E6F1254D57983AF30F79796E8A1E21B8A8",
+   "width": 494,
+   "height": 900
+  },
+  "villagers/villager_chief_side.png": {
+   "bytes": 57977,
+   "sha256": "877E4CE1A33CDE2C8C609018CD5AA6E5506691603AA5B96D294569B1CB7D34AF",
+   "width": 127,
+   "height": 360
+  },
+  "villagers/villager_fork_back.png": {
+   "bytes": 88442,
+   "sha256": "AEEF43559AEA20003245CB9E0766CB059FE3BFC2B5147985A0B5270AD1B2E22D",
+   "width": 212,
+   "height": 360
+  },
+  "villagers/villager_fork_front.png": {
+   "bytes": 99315,
+   "sha256": "046BA8F9426FFA915E8CE4897125453F17BDED2C835B696964784B6F8E2B30EB",
+   "width": 219,
+   "height": 360
+  },
+  "villagers/villager_fork_portrait.png": {
+   "bytes": 422743,
+   "sha256": "CD3711D5BC08656F74692628512E905CE82751D3459F97AE8D956F1DA8059A94",
+   "width": 549,
+   "height": 900
+  },
+  "villagers/villager_fork_side.png": {
+   "bytes": 56060,
+   "sha256": "86F67E452E1D9F9473DAABF006D2EC888F9CC123A2F77BC8A6B321199975CDC0",
+   "width": 118,
+   "height": 360
+  },
+  "villagers/villager_hunter_back.png": {
+   "bytes": 76248,
+   "sha256": "DD278F8D9AB2F2B56A3D765BC0A803BE4783363A5810FE4288E661064F1937B1",
+   "width": 164,
+   "height": 360
+  },
+  "villagers/villager_hunter_front.png": {
+   "bytes": 96859,
+   "sha256": "674616CC4C4CBEC964E4C8C267E92C4EFD4080C5E0998D78DBC55CA3BF67131E",
+   "width": 210,
+   "height": 360
+  },
+  "villagers/villager_hunter_portrait.png": {
+   "bytes": 410450,
+   "sha256": "3902D950A035476FC8869C4A007C6827A31FC3BD2EC69130B982EE0DACA9FB98",
+   "width": 562,
+   "height": 900
+  },
+  "villagers/villager_hunter_side.png": {
+   "bytes": 58570,
+   "sha256": "9CD8F57F8F14B05A9B0ABF90B25DD97A7FD5F8A7519FD52FBB6CBAA6AD1129B9",
+   "width": 124,
+   "height": 360
+  },
+  "villagers/villager_oldwoman_back.png": {
+   "bytes": 67325,
+   "sha256": "6CA2922B12AB0735411039703C4C22C98577B2FC90585E2BF510649CB852A98C",
+   "width": 175,
+   "height": 360
+  },
+  "villagers/villager_oldwoman_front.png": {
+   "bytes": 92812,
+   "sha256": "071AA2A9401F5BD58C7C631459713A7184AD5909F25AD00893F42788255D4977",
+   "width": 196,
+   "height": 360
+  },
+  "villagers/villager_oldwoman_portrait.png": {
+   "bytes": 382887,
+   "sha256": "9245ED21FA4A354A63F7E130DFEDD47020F3DF1FC8F69AC5E0A1740A0F548698",
+   "width": 559,
+   "height": 900
+  },
+  "villagers/villager_oldwoman_side.png": {
+   "bytes": 65650,
+   "sha256": "5A937F1286B026AB853B417AACDE65BB7AC34306BD044F33F2A957A5514B5B5E",
+   "width": 144,
+   "height": 360
+  },
+  "villagers/villager_shaman_back.png": {
+   "bytes": 78170,
+   "sha256": "B5E422DC85F480F8AE78BCA4B2233019DA26D63E9B32F98FA0DF1661881CAB45",
+   "width": 214,
+   "height": 360
+  },
+  "villagers/villager_shaman_front.png": {
+   "bytes": 96161,
+   "sha256": "FB5786309107821EACE899E0B037DD111845D0E7F87E0A728ADF690F8628A4DC",
+   "width": 219,
+   "height": 360
+  },
+  "villagers/villager_shaman_portrait.png": {
+   "bytes": 390343,
+   "sha256": "281BE8C8D069A72135433DFEF03A9D71FD17CB88EE52ECAB3407DB727AECFFAE",
+   "width": 573,
+   "height": 900
+  },
+  "villagers/villager_shaman_side.png": {
+   "bytes": 52596,
+   "sha256": "3D50F309EB646EDF869A74B27B44EA03926F4CCEB0249DBB64308F69E807BEC6",
+   "width": 123,
+   "height": 360
+  },
+  "villagers/villager_stick_back.png": {
+   "bytes": 74759,
+   "sha256": "8833AB18B37DA8C3C153439DD0F22FB932DC91E9D0B697C7F9CEBEC87F91ECE7",
+   "width": 228,
+   "height": 360
+  },
+  "villagers/villager_stick_front.png": {
+   "bytes": 85148,
+   "sha256": "C0156FA792AD0829CCBB81459B8DDE5A518C0E80BD3597D9A97E911AAB17A9B3",
+   "width": 230,
+   "height": 360
+  },
+  "villagers/villager_stick_portrait.png": {
+   "bytes": 358274,
+   "sha256": "0DA39FC14072A47E2D87D2A9B536BA20B4266D374CAE4FC402DC4252C25AA243",
+   "width": 610,
+   "height": 900
+  },
+  "villagers/villager_stick_side.png": {
+   "bytes": 50757,
+   "sha256": "757B22F4E20720A210A1006871370BE44259C81E693B80266C499683A0AF8512",
+   "width": 149,
+   "height": 360
+  },
+  "villagers/villager_teen_back.png": {
+   "bytes": 44546,
+   "sha256": "31D9AA8B1B6238ADBA74A0B188EC678CDC145D834F669497B356F612563E6F56",
+   "width": 132,
+   "height": 360
+  },
+  "villagers/villager_teen_front.png": {
+   "bytes": 52613,
+   "sha256": "B7FA05C4BFF8FEAE8E98A84A6858F7D392E784EEBB99D8992F9FBE56172E67FB",
+   "width": 136,
+   "height": 360
+  },
+  "villagers/villager_teen_portrait.png": {
+   "bytes": 177594,
+   "sha256": "A476B6501989749578FF2BA9A37164326740F8EDAD68580677EF641FF7CF05E0",
+   "width": 361,
+   "height": 900
+  },
+  "villagers/villager_teen_side.png": {
+   "bytes": 38294,
+   "sha256": "49AA2D5450903DB29729F3DB712D91ED8EA0A3A95E89D796A92D4273EE1D6836",
+   "width": 135,
+   "height": 360
+  },
+  "villagers/villager_torch_back.png": {
+   "bytes": 67845,
+   "sha256": "605226393C8749E0B8787561C3730C59E402AF5FCF19F4A574F220B245ECA172",
+   "width": 225,
+   "height": 360
+  },
+  "villagers/villager_torch_front.png": {
+   "bytes": 84145,
+   "sha256": "C6F20A1EC33C91D9BF1A267C0AC5858D2DF8E1C99157B7DF3218EE7F83FEE4F6",
+   "width": 236,
+   "height": 360
+  },
+  "villagers/villager_torch_portrait.png": {
+   "bytes": 372959,
+   "sha256": "D36C9D993FC6A1C3D571B5EA387B7B5139E189393FD82E26298F73448BF12287",
+   "width": 647,
+   "height": 900
+  },
+  "villagers/villager_torch_side.png": {
+   "bytes": 40434,
+   "sha256": "DFD0F849EECEEE5DA32A990A4355748335258209A497E5C43041E9EF88A37C1B",
+   "width": 102,
+   "height": 360
+  },
+  "villagers/villager_woman_back.png": {
+   "bytes": 54082,
+   "sha256": "2530791FBB4AC9B2E7ECB110850BAFC1939692646AB566E47A04673F3EF776FB",
+   "width": 144,
+   "height": 360
+  },
+  "villagers/villager_woman_front.png": {
+   "bytes": 63872,
+   "sha256": "EABF9E7A750B79D4351441FFB383C4F1AE99190459E7A7FD66C5CFF0B0E33763",
+   "width": 146,
+   "height": 360
+  },
+  "villagers/villager_woman_portrait.png": {
+   "bytes": 249701,
+   "sha256": "A3876B498C4629379B539AE3D41B5946D878CB433739CDA00D412CD02C22B2DA",
+   "width": 354,
+   "height": 900
+  },
+  "villagers/villager_woman_side.png": {
+   "bytes": 50846,
+   "sha256": "8C157814476CC96A9DC618723CB2050BF0C62DF4E07F22AF1D9B6D78D006DB79",
+   "width": 111,
+   "height": 360
+  },
+  "zheye/zheye_bound_cutout.png": {
+   "bytes": 684654,
+   "sha256": "CEF5C125F6008A13BC8C0FCD25447A8219472D1B257767A86E34605E702070B9",
+   "width": 471,
+   "height": 1283
+  },
+  "zheye/zheye_oak_bound.png": {
+   "bytes": 576084,
+   "sha256": "91F41BFA8A61497B4E0BB998B2E3D84C3A23726D342C6609FB2E0D40D19068DC",
+   "width": 615,
+   "height": 809
+  },
+  "zheye/zheye_standing.jpg": {
+   "bytes": 89832,
+   "sha256": "AFE536973FE8F9894EE81D752F715F47F791A29DB80CA31C46D3CCC6DF4F56D7",
+   "width": 845,
+   "height": 900
+  },
+  "zheye/zheye_tied.jpg": {
+   "bytes": 133647,
+   "sha256": "39B95B9C550667CD4F3B62EDA2DC252B31B4E661AAE288EDD3128D8DC79282C4",
+   "width": 845,
+   "height": 900
+  }
+ }
+}
