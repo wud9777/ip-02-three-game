@@ -1036,7 +1036,7 @@ body.cover-open > #storyOverlay{visibility:hidden;}
   <iframe id="chapterFrame" class="chapter-mode-frame" title="第一章 · 送饭" src="about:blank"></iframe>
 </div>
 <script>
-window.onload = function () {
+document.addEventListener('DOMContentLoaded', function () {
   function sfx(name, opts){ try { if (window.SFX) window.SFX.play(name, opts); } catch (err) {} }
   const W = 1200, H = 700, GROUND = 620, GRAVITY = 0.85;
   const PLAYER_DRAW_SIZE = 150; // 玩家建模绘制高度；第1/5阶段哲野建模强制同高
@@ -7355,7 +7355,7 @@ window.onload = function () {
   }
   initCoverScreen();
   loop();
-};
+});
 </script>
 </body>
 </html>
