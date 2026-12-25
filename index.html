@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081326">
+  <meta name="description" content="《拾光者 / LUMEN DRIFT》——董杰的互动编程作业二：一个用鼠标、键盘或触屏都能玩的 Three.js 3D 游戏。">
+  <title>拾光者 · LUMEN DRIFT — 互动编程 02</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-state="ready">
+  <div id="stage" aria-label="三维游戏舞台"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+
+  <div class="hud" aria-label="游戏状态">
+    <div class="hud__top">
+      <div class="hud__brand">
+        <span class="hud__mark" aria-hidden="true"></span>
+        <div>
+          <span class="hud__brand-en">LUMEN DRIFT</span>
+          <span class="hud__brand-cn">拾光者</span>
+        </div>
+      </div>
+
+      <div class="hud__stats">
+        <div class="stat">
+          <span class="stat__label">光屑 / SHARDS</span>
+          <strong id="shardValue">0 / 12</strong>
+        </div>
+        <div class="stat">
+          <span class="stat__label">心音 / HEARTS</span>
+          <div class="hearts" id="hearts" aria-label="剩余心音 3">
+            <span>♥</span><span>♥</span><span>♥</span>
+          </div>
+        </div>
+        <div class="stat">
+          <span class="stat__label">潮汐 / TIDE</span>
+          <strong id="timerValue">01:15</strong>
+        </div>
+        <div class="stat">
+          <span class="stat__label">得分 / SCORE</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud__bottom">
+      <div class="hud__controls">
+        <span><kbd>WASD</kbd> / <kbd>方向键</kbd> 或点击地面移动</span>
+        <span><kbd>拖拽</kbd> 旋转视角 · <kbd>滚轮</kbd> 缩放</span>
+        <span><kbd>SPACE</kbd> 脉冲 · <kbd>R</kbd> 重开</span>
+      </div>
+
+      <button id="pulseBtn" class="pulse" type="button" aria-label="释放脉冲，冷却结束后可用">
+        <span class="pulse__label" id="pulseLabel">脉冲</span>
+        <span class="pulse__key">SPACE</span>
+        <span class="pulse__bar" aria-hidden="true"><i id="pulseFill"></i></span>
+      </button>
+    </div>
+  </div>
+
+  <section id="startScreen" class="screen screen--start" aria-label="游戏开始">
+    <div class="screen__panel">
+      <p class="eyebrow">互动编程 / 作业二 · THREE.JS</p>
+      <h1 class="hero-title">拾光者<span>LUMEN DRIFT</span></h1>
+      <p class="hero-lead">在潮水退去之前，拾回散落的光。</p>
+
+      <div class="brief" aria-label="游戏目标">
+        <span class="brief__item"><b>12</b> 枚光屑</span>
+        <span class="brief__item"><b>75</b> 秒</span>
+        <span class="brief__item"><b>03</b> 颗心</span>
+      </div>
+
+      <p class="rules">
+        圆盘之外是暗潮。拾回全部光屑即可完成；潮汐归零或心音耗尽则失败。
+        按空格 / 点击按钮可释放一次「脉冲」，震退附近潮影。
+      </p>
+
+      <div class="controls-grid">
+        <div>
+          <span class="controls-label">键盘</span>
+          <p>WASD / 方向键移动 · 空格脉冲 · Enter 开始 · R 重开</p>
+        </div>
+        <div>
+          <span class="controls-label">鼠标 / 触屏</span>
+          <p>点按地面移动 · 拖拽旋转视角 · 滚轮缩放 · 按钮脉冲</p>
+        </div>
+      </div>
+
+      <div class="start-row">
+        <button id="startBtn" class="cta" type="button">开始拾光 <span>ENTER</span></button>
+        <span class="student">董杰 · 25610706130021</span>
+      </div>
+
+      <p class="fineprint">两种操作方式均可独立完成一局。嵌入网页时，先点一下画面再使用键盘。</p>
+    </div>
+  </section>
+
+  <section id="endScreen" class="screen screen--end is-hidden" aria-hidden="true">
+    <div class="screen__panel screen__panel--end">
+      <p class="eyebrow" id="endEyebrow">THE TIDE IS GONE / 潮水退去</p>
+      <h2 class="end-title" id="endTitle">拾光完成</h2>
+      <p class="end-text" id="endText"></p>
+
+      <div class="end-score">
+        <span>FINAL SCORE</span>
+        <strong id="endScore">0</strong>
+      </div>
+      <p class="end-detail" id="endDetail"></p>
+
+      <div class="end-row">
+        <button id="againBtn" class="cta" type="button">再拾一次 <span>R</span></button>
+      </div>
+    </div>
+  </section>
+
+  <noscript>
+    <p style="position:fixed; inset:auto 24px 24px 24px; z-index:99; color:#f2e4c7;">
+      这个游戏需要启用 JavaScript 和 WebGL。
+    </p>
+  </noscript>
+
+  <script src="./vendor/three.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/world.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>
