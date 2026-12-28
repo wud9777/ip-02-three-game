@@ -1232,6 +1232,43 @@ document.addEventListener('DOMContentLoaded', function () {
   let storyIndex = 0;
   let storyMode = "intro"; // intro | z | zDone
 
+  // 主线的大量战斗素材先不加载：等玩家真正选择主线后再开始下载，
+  // 这样从封面进入四个章节时不会和主线几十兆素材抢带宽。
+  const __RealImage = window.Image;
+  const __nativeImageSrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  let __mainlineImagesUnlocked = false;
+  const __pendingMainlineImages = [];
+  window.Image = function Image(width, height) {
+    const img = width === undefined ? new __RealImage() : new __RealImage(width, height);
+    let pendingSrc = '';
+    Object.defineProperty(img, 'src', {
+      configurable: true,
+      enumerable: true,
+      get() {
+        return __mainlineImagesUnlocked ? __nativeImageSrc.get.call(img) : pendingSrc;
+      },
+      set(value) {
+        pendingSrc = String(value);
+        if (__mainlineImagesUnlocked) {
+          __nativeImageSrc.set.call(img, pendingSrc);
+        } else {
+          __pendingMainlineImages.push({ img, src: pendingSrc });
+        }
+      }
+    });
+    return img;
+  };
+  window.Image.prototype = __RealImage.prototype;
+  function unlockMainlineImages() {
+    if (__mainlineImagesUnlocked) return;
+    __mainlineImagesUnlocked = true;
+    for (const item of __pendingMainlineImages) {
+      if (!item.src) continue;
+      try { __nativeImageSrc.set.call(item.img, item.src); } catch (e) {}
+    }
+    __pendingMainlineImages.length = 0;
+  }
+
   // 开场四帧雷暴背景 + 静态战场背景
   const introBgImg = new Image();
   introBgImg.onerror = () => {
@@ -5095,6 +5132,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // ===== 隐藏角色：姐弟（开局 P 键，慕枫参战） =====
   function enterHiddenMode(){
     if(hm.active) return;
+    unlockMainlineImages();
     if(humanDialogOpen) closeHumanDialog();
     sfx('start');
     storyActive = false;
@@ -7216,6 +7254,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function startOriginalMainline(){
     if(!coverActive) return;
+    unlockMainlineImages();
     closeCoverDialog(coverChapterSelectDialog, false);
     beginCoverGame();
   }

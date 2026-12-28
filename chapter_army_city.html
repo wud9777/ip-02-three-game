@@ -991,10 +991,19 @@
     knowledgeIcon: 'chapter3_city_assets/ui/ch3_knowledge_icon.webp'
   };
 
+  // 首屏只需要背景、角色和主要敌人；过场立绘、大招特效与后续背景加载得慢，
+  // 先用小的核心集合进入游戏，再在后台补齐（缺图时游戏本身有程序化兜底）。
+  const DEFERRED_IMAGE_KEYS = [
+    'bgRuins', 'bgHall',
+    'turnZheye', 'turnSoldier', 'turnTank', 'turnHeli',
+    'mayorExec', 'slash', 'explosion', 'rubbleTank', 'rubbleBuilding', 'bloodThread'
+  ];
+
   const IMG = {};
   let imagesLoadedCount = 0;
   let imageLoadTotal = Object.keys(ASSET_PATHS).length;
   const missingImages = [];
+  let deferredImagesStarted = false;
 
   const SPRITES = {
     idle: { asset:'idle', frames:4, ax:0.49, ay:1, scale:PLAYER_SCALE },
@@ -1119,8 +1128,8 @@
     return !!(im && im.complete && im.naturalWidth > 0);
   }
 
-  function preloadImages(){
-    const keysList = Object.keys(ASSET_PATHS);
+  function preloadImages(keysListArg){
+    const keysList = keysListArg || Object.keys(ASSET_PATHS);
     imageLoadTotal = keysList.length;
     imagesLoadedCount = 0;
     return Promise.all(keysList.map(key => new Promise(resolve => {
@@ -1141,6 +1150,19 @@
       };
       im.src = ASSET_PATHS[key];
     })));
+  }
+
+  function loadDeferredImages(){
+    if (deferredImagesStarted) return;
+    deferredImagesStarted = true;
+    DEFERRED_IMAGE_KEYS.forEach(key => {
+      if (IMG[key]) return;
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { IMG[key] = im; };
+      im.onerror = () => { IMG[key] = im; missingImages.push(key); };
+      im.src = ASSET_PATHS[key];
+    });
   }
 
   function getSheetFrames(spec){
@@ -3863,23 +3885,25 @@
   function boot(){
     document.documentElement.classList.toggle('embedded', EMBEDDED);
     ensureRain();
-    preloadImages().then(() => {
+    let booted = false;
+    const reveal = () => {
+      if (booted) return;
+      booted = true;
+      if (loadingScreen) loadingScreen.hidden = true;
+      if (AUTOSTART) startGame(); else showTitle();
+      ensureLoop();
+      loadDeferredImages();
+    };
+    const coreKeys = Object.keys(ASSET_PATHS).filter(key => DEFERRED_IMAGE_KEYS.indexOf(key) < 0);
+    preloadImages(coreKeys).then(() => {
       if (missingImages.length) {
         if (loadingSub) {
           loadingSub.textContent = '缺图 ' + missingImages.length + ' 张，已程序化兜底：' + missingImages.join('、');
           loadingSub.classList.add('error');
         }
-        setTimeout(() => {
-          if (loadingScreen) loadingScreen.hidden = true;
-          if (AUTOSTART) startGame(); else showTitle();
-          ensureLoop();
-        }, 700);
+        setTimeout(reveal, 700);
       } else {
-        setTimeout(() => {
-          if (loadingScreen) loadingScreen.hidden = true;
-          if (AUTOSTART) startGame(); else showTitle();
-          ensureLoop();
-        }, 140);
+        setTimeout(reveal, 140);
       }
     });
   }

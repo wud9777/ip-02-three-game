@@ -887,11 +887,12 @@ button:focus-visible{outline:2px solid rgba(255,183,194,.92);outline-offset:3px}
   var PRELUDE_SRC = {};
   PRELUDE_INFO.forEach(function (p) { PRELUDE_SRC[p.key] = p.src; });
   var PRELUDE_KEYS = PRELUDE_INFO.map(function (p) { return p.key; });
+  // 只预加载进入剧情立刻会用到背景/立绘和第一张前置剧情图。
+  // CG 与后续前置剧情图按需加载，避免进入章节前等待全部 CG（约 4MB）。
   var ASSET_PATHS = [].concat(
     Object.keys(BG_SRC).map(function (k) { return BG_SRC[k]; }),
-    Object.keys(CG_SRC).map(function (k) { return CG_SRC[k]; }),
     Object.keys(SPRITE_SRC).map(function (k) { return SPRITE_SRC[k]; }),
-    PRELUDE_INFO.map(function (p) { return p.src; })
+    PRELUDE_INFO.length ? [PRELUDE_INFO[0].src] : []
   );
 
   var CG_INFO = [
