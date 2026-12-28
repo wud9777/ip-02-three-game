@@ -3,13 +3,12 @@
 **《互动编程》作业二 · 公开仓库与 GitHub Pages**
 
 - 作者：董杰
-- 学号：25610706130021
 - 课程：《互动编程》2026 秋季学期
 - 仓库：`ip-02-three-game`（公开）
 - 网站：<https://wud9777.github.io/ip-02-three-game/>
 - 源文件夹：`boss游戏2`（桌面版，原主线 + 四个章节）
 
-![封面](screenshots/cover.png)
+![封面](screenshots/cover.webp)
 
 ## 是什么
 
@@ -21,7 +20,7 @@
 - **第三章《进城》**：2D 横版动作与吞噬进化，从古墓出城，在红警城市中突破士兵、盾阵、坦克、直升机与导弹封锁；
 - **第四章《灰烬余温》**：废土 GALGAME，三条结局，包含前情回看与存读档。
 
-![选择章节](screenshots/chapter-select.png)
+![选择章节](screenshots/chapter-select.webp)
 
 ## 玩法与规则
 

@@ -70,7 +70,7 @@
     z-index:1100;display:flex;align-items:center;justify-content:center;text-align:center;
     background:
       linear-gradient(180deg,rgba(4,2,7,.94),rgba(8,4,12,.97)),
-      url("chapter3_city_assets/bg/bg_tomb_exit.jpg") center/cover no-repeat;
+      url("chapter3_city_assets/bg/bg_tomb_exit.webp") center/cover no-repeat;
     overflow:hidden;
   }
   .loading-screen::before{
@@ -97,7 +97,7 @@
     background-image:
       linear-gradient(90deg,rgba(4,2,6,.985) 0%,rgba(4,2,6,.94) 30%,rgba(5,2,8,.62) 52%,rgba(5,2,8,.20) 76%,rgba(4,2,6,.55) 100%),
       linear-gradient(180deg,rgba(4,2,6,.55),transparent 25%,rgba(4,2,6,.60) 100%),
-      url("chapter3_city_assets/bg/bg_tomb_exit.jpg");
+      url("chapter3_city_assets/bg/bg_tomb_exit.webp");
     background-size:cover,cover,cover;
     background-position:center,center,center;
   }
@@ -265,7 +265,7 @@
     z-index:1000;
     background:
       linear-gradient(180deg,rgba(4,2,7,.84),rgba(4,2,7,.92)),
-      url("chapter3_city_assets/bg/bg_city_hall.jpg") center 38%/cover no-repeat;
+      url("chapter3_city_assets/bg/bg_city_hall.webp") center 38%/cover no-repeat;
   }
   .ending-card{width:min(820px,94vw);padding:42px 46px;text-align:center;border:1px solid rgba(213,174,115,.32);background:linear-gradient(160deg,rgba(24,12,22,.93),rgba(6,4,10,.96));box-shadow:0 0 100px rgba(0,0,0,.6);}
   .ending-title{font-family:var(--serif);font-size:clamp(42px,6vw,74px);line-height:1.1;font-weight:400;letter-spacing:.1em;margin:0;color:#f0dfcf;text-shadow:0 0 38px rgba(213,100,139,.16);}
@@ -800,7 +800,7 @@
       </div>
       <div class="title-count">独立章节 · 2D 横版动作 · 本地离线可玩 · 本地音效</div>
     </div>
-    <img class="title-hero" src="chapter3_city_assets/sprites/ch3_player_evolved.png" alt="进化后的哲野" draggable="false">
+    <img class="title-hero" src="chapter3_city_assets/sprites/ch3_player_evolved.webp" alt="进化后的哲野" draggable="false">
     <div class="title-seal">第三章</div>
   </main>
 
@@ -814,7 +814,7 @@
         <div class="hud-center">
           <div class="hud-stats">
             <div class="stat knowledge-chip" id="knowledgeChip">
-              <img class="knowledge-icon" src="chapter3_city_assets/ui/ch3_knowledge_icon.png" alt="" draggable="false">
+              <img class="knowledge-icon" src="chapter3_city_assets/ui/ch3_knowledge_icon.webp" alt="" draggable="false">
               <span class="stat-label">知识</span>
               <b id="knowledgeValue">0</b><span class="stat-cap">/ 12</span>
             </div>
@@ -878,19 +878,19 @@
       <h2 class="overlay-title" id="intelTitle">敌军情报</h2>
       <div class="intel-grid">
         <figure class="intel-item">
-          <img src="chapter3_city_assets/sprites/ch3_zheye_turnaround.png" alt="哲野三视图" draggable="false">
+          <img src="chapter3_city_assets/sprites/ch3_zheye_turnaround.webp" alt="哲野三视图" draggable="false">
           <figcaption><b>哲野</b><span>不是军队。是移动的天灾。吞噬现代军械知识后，会为触手解锁坦克破甲、对空与导弹反甩。</span></figcaption>
         </figure>
         <figure class="intel-item">
-          <img src="chapter3_city_assets/sprites/ch3_soldier_turnaround.png" alt="现代步兵三视图" draggable="false">
+          <img src="chapter3_city_assets/sprites/ch3_soldier_turnaround.webp" alt="现代步兵三视图" draggable="false">
           <figcaption><b>现代步兵</b><span>会保持距离射击。残血或被绕开时，可以按 E 吞噬，换取知识层数。</span></figcaption>
         </figure>
         <figure class="intel-item">
-          <img src="chapter3_city_assets/sprites/ch3_tank_turnaround.png" alt="主战坦克三视图" draggable="false">
+          <img src="chapter3_city_assets/sprites/ch3_tank_turnaround.webp" alt="主战坦克三视图" draggable="false">
           <figcaption><b>主战坦克</b><span>炮塔正面装甲厚重，未获得坦克弱点前会大幅减伤。按右键雾化穿过，再从侧后方拆掉它。</span></figcaption>
         </figure>
         <figure class="intel-item">
-          <img src="chapter3_city_assets/sprites/ch3_heli_turnaround.png" alt="武装直升机三视图" draggable="false">
+          <img src="chapter3_city_assets/sprites/ch3_heli_turnaround.webp" alt="武装直升机三视图" draggable="false">
           <figcaption><b>武装直升机</b><span>盘旋在射击距离外。吞噬足够层数获得航空识别后，骨镰才能卷到空中目标。</span></figcaption>
         </figure>
       </div>
@@ -960,35 +960,35 @@
   ];
 
   const ASSET_PATHS = {
-    bgTomb: 'chapter3_city_assets/bg/bg_tomb_exit.jpg',
-    bgRuins: 'chapter3_city_assets/bg/bg_city_ruins.jpg',
-    bgHall: 'chapter3_city_assets/bg/bg_city_hall.jpg',
-    turnZheye: 'chapter3_city_assets/sprites/ch3_zheye_turnaround.png',
-    turnSoldier: 'chapter3_city_assets/sprites/ch3_soldier_turnaround.png',
-    turnTank: 'chapter3_city_assets/sprites/ch3_tank_turnaround.png',
-    turnHeli: 'chapter3_city_assets/sprites/ch3_heli_turnaround.png',
-    mayor: 'chapter3_city_assets/sprites/ch3_mayor.png',
-    idle: 'chapter3_city_assets/sprites/ch3_player_idle_4f.png',
-    run: 'chapter3_city_assets/sprites/ch3_player_run_4f.png',
-    attack: 'chapter3_city_assets/sprites/ch3_player_attack_4f.png',
-    devour: 'chapter3_city_assets/sprites/ch3_player_devour_2f.png',
-    dodge: 'chapter3_city_assets/sprites/ch3_player_dodge_2f.png',
-    evolved: 'chapter3_city_assets/sprites/ch3_player_evolved.png',
-    soldier: 'chapter3_city_assets/sprites/ch3_soldier_walk_2f.png',
-    shield: 'chapter3_city_assets/sprites/ch3_shield_walk_2f.png',
-    tankIdle: 'chapter3_city_assets/sprites/ch3_tank_idle.png',
-    tankFire: 'chapter3_city_assets/sprites/ch3_tank_fire_2f.png',
-    heli: 'chapter3_city_assets/sprites/ch3_heli_fly_2f.png',
-    missile: 'chapter3_city_assets/sprites/ch3_missile_2f.png',
-    civilian: 'chapter3_city_assets/sprites/ch3_civilian_2f.png',
-    mayorExec: 'chapter3_city_assets/fx/ch3_mayor_exec_2f.jpg',
-    slash: 'chapter3_city_assets/fx/ch3_slash_2f.png',
-    explosion: 'chapter3_city_assets/fx/ch3_explosion_4f.png',
-    warning: 'chapter3_city_assets/fx/ch3_warning_circle.png',
-    rubbleTank: 'chapter3_city_assets/fx/ch3_rubble_tank.png',
-    rubbleBuilding: 'chapter3_city_assets/fx/ch3_rubble_building.png',
-    bloodThread: 'chapter3_city_assets/fx/ch3_blood_thread_2f.png',
-    knowledgeIcon: 'chapter3_city_assets/ui/ch3_knowledge_icon.png'
+    bgTomb: 'chapter3_city_assets/bg/bg_tomb_exit.webp',
+    bgRuins: 'chapter3_city_assets/bg/bg_city_ruins.webp',
+    bgHall: 'chapter3_city_assets/bg/bg_city_hall.webp',
+    turnZheye: 'chapter3_city_assets/sprites/ch3_zheye_turnaround.webp',
+    turnSoldier: 'chapter3_city_assets/sprites/ch3_soldier_turnaround.webp',
+    turnTank: 'chapter3_city_assets/sprites/ch3_tank_turnaround.webp',
+    turnHeli: 'chapter3_city_assets/sprites/ch3_heli_turnaround.webp',
+    mayor: 'chapter3_city_assets/sprites/ch3_mayor.webp',
+    idle: 'chapter3_city_assets/sprites/ch3_player_idle_4f.webp',
+    run: 'chapter3_city_assets/sprites/ch3_player_run_4f.webp',
+    attack: 'chapter3_city_assets/sprites/ch3_player_attack_4f.webp',
+    devour: 'chapter3_city_assets/sprites/ch3_player_devour_2f.webp',
+    dodge: 'chapter3_city_assets/sprites/ch3_player_dodge_2f.webp',
+    evolved: 'chapter3_city_assets/sprites/ch3_player_evolved.webp',
+    soldier: 'chapter3_city_assets/sprites/ch3_soldier_walk_2f.webp',
+    shield: 'chapter3_city_assets/sprites/ch3_shield_walk_2f.webp',
+    tankIdle: 'chapter3_city_assets/sprites/ch3_tank_idle.webp',
+    tankFire: 'chapter3_city_assets/sprites/ch3_tank_fire_2f.webp',
+    heli: 'chapter3_city_assets/sprites/ch3_heli_fly_2f.webp',
+    missile: 'chapter3_city_assets/sprites/ch3_missile_2f.webp',
+    civilian: 'chapter3_city_assets/sprites/ch3_civilian_2f.webp',
+    mayorExec: 'chapter3_city_assets/fx/ch3_mayor_exec_2f.webp',
+    slash: 'chapter3_city_assets/fx/ch3_slash_2f.webp',
+    explosion: 'chapter3_city_assets/fx/ch3_explosion_4f.webp',
+    warning: 'chapter3_city_assets/fx/ch3_warning_circle.webp',
+    rubbleTank: 'chapter3_city_assets/fx/ch3_rubble_tank.webp',
+    rubbleBuilding: 'chapter3_city_assets/fx/ch3_rubble_building.webp',
+    bloodThread: 'chapter3_city_assets/fx/ch3_blood_thread_2f.webp',
+    knowledgeIcon: 'chapter3_city_assets/ui/ch3_knowledge_icon.webp'
   };
 
   const IMG = {};

@@ -64,7 +64,7 @@
     z-index:1100;display:flex;align-items:center;justify-content:center;text-align:center;
     background:
       linear-gradient(180deg,rgba(4,2,7,.95),rgba(8,4,12,.97)),
-      url("chapter2_assets/bg/bg_courtyard.jpg") center/cover no-repeat;
+      url("chapter2_assets/bg/bg_courtyard.webp") center/cover no-repeat;
     overflow:hidden;
   }
   .loading-screen::before{
@@ -92,7 +92,7 @@
     background-image:
       linear-gradient(90deg,rgba(4,2,6,.985) 0%,rgba(4,2,6,.96) 25%,rgba(5,2,8,.67) 49%,rgba(5,2,8,.2) 72%,rgba(4,2,6,.53) 100%),
       linear-gradient(180deg,rgba(4,2,6,.55),transparent 25%,rgba(4,2,6,.5) 100%),
-      url("chapter2_assets/bg/bg_courtyard.jpg");
+      url("chapter2_assets/bg/bg_courtyard.webp");
     background-size:cover,cover,cover;
     background-position:center,center,center;
   }
@@ -315,13 +315,13 @@
     background:
       linear-gradient(180deg,rgba(4,2,6,.84),rgba(7,3,10,.94)),
       radial-gradient(ellipse at 50% 40%,rgba(152,48,72,.24),transparent 55%),
-      url("chapter2_assets/bg/bg_courtyard.jpg") center/cover no-repeat;
+      url("chapter2_assets/bg/bg_courtyard.webp") center/cover no-repeat;
   }
   .ending-overlay.win{
     background:
       linear-gradient(180deg,rgba(4,2,6,.84),rgba(7,3,10,.94)),
       radial-gradient(ellipse at 50% 40%,rgba(157,119,61,.22),transparent 55%),
-      url("chapter2_assets/bg/bg_courtyard.jpg") center/cover no-repeat;
+      url("chapter2_assets/bg/bg_courtyard.webp") center/cover no-repeat;
   }
   .ending-card{
     width:min(720px,90vw);margin:24px;padding:clamp(32px,5vw,64px) clamp(26px,5vw,68px);
@@ -910,22 +910,22 @@
       <div class="tower-cards" role="group" aria-label="防御塔选择">
         <button class="tower-card active" type="button" data-type="eye" aria-pressed="true">
           <span class="tower-hot">1</span>
-          <img src="chapter2_assets/towers/eye_stage1.png" alt="">
+          <img src="chapter2_assets/towers/eye_stage1.webp" alt="">
           <span class="tower-copy"><b>眼射塔</b><span class="tower-cost">80 金 · 物</span></span>
         </button>
         <button class="tower-card" type="button" data-type="camp" aria-pressed="false">
           <span class="tower-hot">2</span>
-          <img src="chapter2_assets/towers/camp_stage1.png" alt="">
+          <img src="chapter2_assets/towers/camp_stage1.webp" alt="">
           <span class="tower-copy"><b>寄生军营</b><span class="tower-cost">110 金 · 物</span></span>
         </button>
         <button class="tower-card" type="button" data-type="mage" aria-pressed="false">
           <span class="tower-hot">3</span>
-          <img src="chapter2_assets/towers/mage_stage1.png" alt="">
+          <img src="chapter2_assets/towers/mage_stage1.webp" alt="">
           <span class="tower-copy"><b>诅咒法师塔</b><span class="tower-cost">130 金 · 法</span></span>
         </button>
         <button class="tower-card" type="button" data-type="aux" aria-pressed="false">
           <span class="tower-hot">4</span>
-          <img src="chapter2_assets/towers/aux_stage1.png" alt="">
+          <img src="chapter2_assets/towers/aux_stage1.webp" alt="">
           <span class="tower-copy"><b>规则辅助塔</b><span class="tower-cost">90 金 · 辅</span></span>
         </button>
       </div>
@@ -1228,25 +1228,25 @@
   // 资源清单与运行态
   // ---------------------------------------------------------------------------
   const ASSET_BASE = 'chapter2_assets/';
-  const ASSET_FILES = [['bg', 'bg/bg_courtyard.jpg']];
-  ASSET_FILES.push(['bg_stage2', 'bg/bg_stage2.jpg']);
-  ASSET_FILES.push(['bg_stage3', 'bg/bg_stage3.jpg']);
-  ASSET_FILES.push(['bg_stage4', 'bg/bg_stage4.jpg']);
-  ASSET_FILES.push(['bg_stage5', 'bg/bg_stage5.jpg']);
+  const ASSET_FILES = [['bg', 'bg/bg_courtyard.webp']];
+  ASSET_FILES.push(['bg_stage2', 'bg/bg_stage2.webp']);
+  ASSET_FILES.push(['bg_stage3', 'bg/bg_stage3.webp']);
+  ASSET_FILES.push(['bg_stage4', 'bg/bg_stage4.webp']);
+  ASSET_FILES.push(['bg_stage5', 'bg/bg_stage5.webp']);
   TOWER_TYPES.forEach(function(type){
     for (let stage = 1; stage <= TOWER_LEVEL_MAX; stage++){
-      ASSET_FILES.push(['tower_' + type + '_stage' + stage, 'towers/' + type + '_stage' + stage + '.png']);
+      ASSET_FILES.push(['tower_' + type + '_stage' + stage, 'towers/' + type + '_stage' + stage + '.webp']);
     }
   });
-  ASSET_FILES.push(['tower_foundation_pad', 'towers/tower_foundation_pad.png']);
+  ASSET_FILES.push(['tower_foundation_pad', 'towers/tower_foundation_pad.webp']);
   UNIT_TYPES.forEach(function(type){
     ['front','side','back'].forEach(function(view){
-      ASSET_FILES.push(['unit_' + type + '_' + view, 'units/' + type + '_' + view + '.png']);
+      ASSET_FILES.push(['unit_' + type + '_' + view, 'units/' + type + '_' + view + '.webp']);
     });
-    ASSET_FILES.push(['unit_' + type + '_breach', 'units/' + type + '_breach.png']);
+    ASSET_FILES.push(['unit_' + type + '_breach', 'units/' + type + '_breach.webp']);
   });
   ['a','b','c'].forEach(function(suffix){
-    ASSET_FILES.push(['summon_' + suffix, 'summons/summon_' + suffix + '.png']);
+    ASSET_FILES.push(['summon_' + suffix, 'summons/summon_' + suffix + '.webp']);
   });
 
   const images = {};
@@ -2781,7 +2781,7 @@
       const img = document.createElement('img');
       img.alt = '';
       img.draggable = false;
-      img.src = ASSET_BASE + 'towers/' + type + '_stage' + level + '.png';
+      img.src = ASSET_BASE + 'towers/' + type + '_stage' + level + '.webp';
       const marker = document.createElement('b');
       marker.textContent = String(level);
       step.appendChild(img);

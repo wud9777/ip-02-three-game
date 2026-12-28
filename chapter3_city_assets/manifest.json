@@ -14,7 +14,7 @@
   "assets": [
     {
       "id": "A01",
-      "out": "bg/bg_tomb_exit.jpg",
+      "out": "bg/bg_tomb_exit.webp",
       "category": "bg",
       "size": [
         1920,
@@ -22,8 +22,8 @@
       ],
       "mode": "rgb",
       "label": "古墓裂缝出口",
-      "raw_file": "A01_bg_tomb_exit.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A01_bg_tomb_exit.jpg",
+      "raw_file": "A01_bg_tomb_exit.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A01_bg_tomb_exit.webp",
       "source_sha256": "33A01EE2E410F71BFC90DD911367763158D0D895D80381D7EBB17A4358535669",
       "width": 1920,
       "height": 1080,
@@ -32,7 +32,7 @@
     },
     {
       "id": "A02",
-      "out": "bg/bg_city_ruins.jpg",
+      "out": "bg/bg_city_ruins.webp",
       "category": "bg",
       "size": [
         1920,
@@ -40,8 +40,8 @@
       ],
       "mode": "rgb",
       "label": "城市废墟街道",
-      "raw_file": "A02_bg_city_ruins.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A02_bg_city_ruins.jpg",
+      "raw_file": "A02_bg_city_ruins.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A02_bg_city_ruins.webp",
       "source_sha256": "39FCA3366914A64E677E49528D7D6D55A689E1E27F34C759C3BD8CFCD1C6737C",
       "width": 1920,
       "height": 1080,
@@ -50,7 +50,7 @@
     },
     {
       "id": "A03",
-      "out": "bg/bg_city_hall.jpg",
+      "out": "bg/bg_city_hall.webp",
       "category": "bg",
       "size": [
         1920,
@@ -58,8 +58,8 @@
       ],
       "mode": "rgb",
       "label": "市政厅广场",
-      "raw_file": "A03_bg_city_hall.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A03_bg_city_hall.jpg",
+      "raw_file": "A03_bg_city_hall.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A03_bg_city_hall.webp",
       "source_sha256": "E1E42144CC945E32AF6B90A29146879D718A9DDDAD310E5A974AA3145263005C",
       "width": 1920,
       "height": 1080,
@@ -68,7 +68,7 @@
     },
     {
       "id": "A04",
-      "out": "sprites/ch3_zheye_turnaround.png",
+      "out": "sprites/ch3_zheye_turnaround.webp",
       "category": "sprites",
       "size": [
         1800,
@@ -84,8 +84,8 @@
         1
       ],
       "label": "哲野三视图",
-      "raw_file": "A04_ch3_zheye_turnaround.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A04_ch3_zheye_turnaround.jpg",
+      "raw_file": "A04_ch3_zheye_turnaround.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A04_ch3_zheye_turnaround.webp",
       "source_sha256": "1C9A489F9E17D9303BCC74AA5DE6C8CA38055AC0EA12EF8857F6963ED52C9329",
       "width": 1196,
       "height": 961,
@@ -95,7 +95,7 @@
     },
     {
       "id": "A05",
-      "out": "sprites/ch3_soldier_turnaround.png",
+      "out": "sprites/ch3_soldier_turnaround.webp",
       "category": "sprites",
       "size": [
         1800,
@@ -111,8 +111,8 @@
         1
       ],
       "label": "现代士兵三视图",
-      "raw_file": "A05_ch3_soldier_turnaround.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A05_ch3_soldier_turnaround.jpg",
+      "raw_file": "A05_ch3_soldier_turnaround.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A05_ch3_soldier_turnaround.webp",
       "source_sha256": "4F31DA4EFC4ECDB14B23FE261C49B93B1B84914DCD687C6A70320FF0298B7F03",
       "width": 1458,
       "height": 908,
@@ -121,7 +121,7 @@
     },
     {
       "id": "A06",
-      "out": "sprites/ch3_tank_turnaround.png",
+      "out": "sprites/ch3_tank_turnaround.webp",
       "category": "sprites",
       "size": [
         2000,
@@ -137,8 +137,8 @@
         1
       ],
       "label": "主战坦克三视图",
-      "raw_file": "A06_ch3_tank_turnaround.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A06_ch3_tank_turnaround.jpg",
+      "raw_file": "A06_ch3_tank_turnaround.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A06_ch3_tank_turnaround.webp",
       "source_sha256": "53B0CE4A05BA7E798254DEF3AF200954DCBC7E37D59B688A5954D9BCE421C480",
       "width": 1898,
       "height": 577,
@@ -147,7 +147,7 @@
     },
     {
       "id": "A07",
-      "out": "sprites/ch3_heli_turnaround.png",
+      "out": "sprites/ch3_heli_turnaround.webp",
       "category": "sprites",
       "size": [
         1800,
@@ -164,8 +164,8 @@
         1
       ],
       "label": "武装直升机三视图",
-      "raw_file": "A07_ch3_heli_turnaround.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A07_ch3_heli_turnaround.jpg",
+      "raw_file": "A07_ch3_heli_turnaround.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A07_ch3_heli_turnaround.webp",
       "source_sha256": "F7916A486DC066D655D68BCF23CAE32A8D04316F3C5510BB8F0462DDBB06BF8B",
       "width": 1800,
       "height": 549,
@@ -174,7 +174,7 @@
     },
     {
       "id": "A08",
-      "out": "sprites/ch3_mayor.png",
+      "out": "sprites/ch3_mayor.webp",
       "category": "sprites",
       "size": [
         512,
@@ -190,8 +190,8 @@
         1
       ],
       "label": "市长",
-      "raw_file": "A08_ch3_mayor.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A08_ch3_mayor.jpg",
+      "raw_file": "A08_ch3_mayor.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A08_ch3_mayor.webp",
       "source_sha256": "BDA47F886AE778CC18289D53B230FDC1801FE5C239F10EE9F3A0A757A083B048",
       "width": 200,
       "height": 608,
@@ -200,7 +200,7 @@
     },
     {
       "id": "A09",
-      "out": "sprites/ch3_player_idle_4f.png",
+      "out": "sprites/ch3_player_idle_4f.webp",
       "category": "sprites",
       "size": [
         2048,
@@ -218,8 +218,8 @@
         1
       ],
       "label": "哲野待机 4帧",
-      "raw_file": "A09_ch3_player_idle_4f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A09_ch3_player_idle_4f.jpg",
+      "raw_file": "A09_ch3_player_idle_4f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A09_ch3_player_idle_4f.webp",
       "source_sha256": "879B35D9098A5E5719C7BADD7B1C94FAD787887317411151597B310C35984FC3",
       "width": 2048,
       "height": 499,
@@ -229,7 +229,7 @@
     },
     {
       "id": "A10",
-      "out": "sprites/ch3_player_run_4f.png",
+      "out": "sprites/ch3_player_run_4f.webp",
       "category": "sprites",
       "size": [
         2048,
@@ -247,8 +247,8 @@
         1
       ],
       "label": "哲野奔跑 4帧",
-      "raw_file": "A10_ch3_player_run_4f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A10_ch3_player_run_4f.jpg",
+      "raw_file": "A10_ch3_player_run_4f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A10_ch3_player_run_4f.webp",
       "source_sha256": "D3758045414A857E52D59D729E2D60E834ACD1C7406683131A6483D058CE525E",
       "width": 2048,
       "height": 483,
@@ -258,7 +258,7 @@
     },
     {
       "id": "A11",
-      "out": "sprites/ch3_player_attack_4f.png",
+      "out": "sprites/ch3_player_attack_4f.webp",
       "category": "sprites",
       "size": [
         2048,
@@ -276,8 +276,8 @@
         1
       ],
       "label": "哲野触手攻击 4帧",
-      "raw_file": "A11_ch3_player_attack_4f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A11_ch3_player_attack_4f.jpg",
+      "raw_file": "A11_ch3_player_attack_4f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A11_ch3_player_attack_4f.webp",
       "source_sha256": "73B6889AB5FA2191517B9541D4E8D6260F258E79534512487A40A87B2B539A0B",
       "width": 2048,
       "height": 484,
@@ -287,7 +287,7 @@
     },
     {
       "id": "A12",
-      "out": "sprites/ch3_player_devour_2f.png",
+      "out": "sprites/ch3_player_devour_2f.webp",
       "category": "sprites",
       "size": [
         2048,
@@ -304,8 +304,8 @@
         1
       ],
       "label": "哲野吞噬 2帧",
-      "raw_file": "A12_ch3_player_devour_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A12_ch3_player_devour_2f.jpg",
+      "raw_file": "A12_ch3_player_devour_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A12_ch3_player_devour_2f.webp",
       "source_sha256": "6D32CDD3080307DAB9F9D1A0CEDD315BECC8D32D2EEA15456295369EEF707C75",
       "width": 2048,
       "height": 512,
@@ -315,7 +315,7 @@
     },
     {
       "id": "A13",
-      "out": "sprites/ch3_player_dodge_2f.png",
+      "out": "sprites/ch3_player_dodge_2f.webp",
       "category": "sprites",
       "size": [
         2048,
@@ -332,8 +332,8 @@
         1
       ],
       "label": "哲野雾化闪避 2帧",
-      "raw_file": "A13_ch3_player_dodge_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A13_ch3_player_dodge_2f.jpg",
+      "raw_file": "A13_ch3_player_dodge_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A13_ch3_player_dodge_2f.webp",
       "source_sha256": "440826ADC56CF6803C8306E4C8FDB2DF6397E10AD3FB558AE225F8C2335D7E90",
       "width": 2048,
       "height": 473,
@@ -343,7 +343,7 @@
     },
     {
       "id": "A14",
-      "out": "sprites/ch3_player_evolved.png",
+      "out": "sprites/ch3_player_evolved.webp",
       "category": "sprites",
       "size": [
         768,
@@ -360,8 +360,8 @@
         1
       ],
       "label": "哲野进化态",
-      "raw_file": "A14_ch3_player_evolved.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A14_ch3_player_evolved.jpg",
+      "raw_file": "A14_ch3_player_evolved.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A14_ch3_player_evolved.webp",
       "source_sha256": "E25022C04E686C4664C9DA9F1A44A57E3955B3F6836E0621E1A29A3BBC85093A",
       "width": 686,
       "height": 925,
@@ -371,7 +371,7 @@
     },
     {
       "id": "A15",
-      "out": "sprites/ch3_soldier_walk_2f.png",
+      "out": "sprites/ch3_soldier_walk_2f.webp",
       "category": "sprites",
       "size": [
         1280,
@@ -387,8 +387,8 @@
         1
       ],
       "label": "步兵行走 2帧",
-      "raw_file": "A15_ch3_soldier_walk_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A15_ch3_soldier_walk_2f.jpg",
+      "raw_file": "A15_ch3_soldier_walk_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A15_ch3_soldier_walk_2f.webp",
       "source_sha256": "EBF67D19A4A0B26BB8FDB2A1B3E7391F9225E17B2649133B3BD83B3E374E6F74",
       "width": 1280,
       "height": 615,
@@ -397,7 +397,7 @@
     },
     {
       "id": "A16",
-      "out": "sprites/ch3_shield_walk_2f.png",
+      "out": "sprites/ch3_shield_walk_2f.webp",
       "category": "sprites",
       "size": [
         1280,
@@ -413,8 +413,8 @@
         1
       ],
       "label": "防暴盾兵 2帧",
-      "raw_file": "A16_ch3_shield_walk_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A16_ch3_shield_walk_2f.jpg",
+      "raw_file": "A16_ch3_shield_walk_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A16_ch3_shield_walk_2f.webp",
       "source_sha256": "17E2B184348C58B10E4D51082EED106D5F1E772AE2DD2046405508110C0ED977",
       "width": 1280,
       "height": 601,
@@ -423,7 +423,7 @@
     },
     {
       "id": "A17",
-      "out": "sprites/ch3_tank_idle.png",
+      "out": "sprites/ch3_tank_idle.webp",
       "category": "sprites",
       "size": [
         1138,
@@ -441,8 +441,8 @@
         1
       ],
       "label": "主战坦克本体",
-      "raw_file": "A17_ch3_tank_idle.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A17_ch3_tank_idle.jpg",
+      "raw_file": "A17_ch3_tank_idle.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A17_ch3_tank_idle.webp",
       "source_sha256": "1C37E6A430825AF34285DF0AAF6909DC3A836ED9D12B4C2D149C91A78549AD62",
       "width": 638,
       "height": 338,
@@ -453,7 +453,7 @@
     },
     {
       "id": "A18",
-      "out": "sprites/ch3_tank_fire_2f.png",
+      "out": "sprites/ch3_tank_fire_2f.webp",
       "category": "sprites",
       "size": [
         1280,
@@ -471,8 +471,8 @@
         1
       ],
       "label": "主战坦克开火 2帧",
-      "raw_file": "A18_ch3_tank_fire_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A18_ch3_tank_fire_2f.jpg",
+      "raw_file": "A18_ch3_tank_fire_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A18_ch3_tank_fire_2f.webp",
       "source_sha256": "04916480635F4A706D4ABED65990F672FF57DEC8C3215261DF933652D7D93863",
       "width": 1280,
       "height": 338,
@@ -481,7 +481,7 @@
     },
     {
       "id": "A19",
-      "out": "sprites/ch3_heli_fly_2f.png",
+      "out": "sprites/ch3_heli_fly_2f.webp",
       "category": "sprites",
       "size": [
         1280,
@@ -497,8 +497,8 @@
         1
       ],
       "label": "武装直升机 2帧",
-      "raw_file": "A19_ch3_heli_fly_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A19_ch3_heli_fly_2f.jpg",
+      "raw_file": "A19_ch3_heli_fly_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A19_ch3_heli_fly_2f.webp",
       "source_sha256": "F7668AAC098A79F210639D73EC9F252852B210187A313BD47FC04A94E5F648B9",
       "width": 1280,
       "height": 486,
@@ -507,7 +507,7 @@
     },
     {
       "id": "A20",
-      "out": "sprites/ch3_missile_2f.png",
+      "out": "sprites/ch3_missile_2f.webp",
       "category": "sprites",
       "size": [
         1280,
@@ -523,8 +523,8 @@
         1
       ],
       "label": "导弹 2帧",
-      "raw_file": "A20_ch3_missile_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A20_ch3_missile_2f.jpg",
+      "raw_file": "A20_ch3_missile_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A20_ch3_missile_2f.webp",
       "source_sha256": "A23B69DF0DDFDF914E45381D21C4D45918C556D8DE679ADF50CFF937D5755A01",
       "width": 1280,
       "height": 363,
@@ -533,7 +533,7 @@
     },
     {
       "id": "A21",
-      "out": "sprites/ch3_civilian_2f.png",
+      "out": "sprites/ch3_civilian_2f.webp",
       "category": "sprites",
       "size": [
         1280,
@@ -549,8 +549,8 @@
         1
       ],
       "label": "路人 2帧",
-      "raw_file": "A21_ch3_civilian_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A21_ch3_civilian_2f.jpg",
+      "raw_file": "A21_ch3_civilian_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A21_ch3_civilian_2f.webp",
       "source_sha256": "CD2270E9CE0EFBD0B1054213FA5F89E3D4F6E31C0AC9199E76F6F4DD8A3A4D7F",
       "width": 1280,
       "height": 600,
@@ -559,7 +559,7 @@
     },
     {
       "id": "A22",
-      "out": "fx/ch3_mayor_exec_2f.jpg",
+      "out": "fx/ch3_mayor_exec_2f.webp",
       "category": "fx",
       "size": [
         1920,
@@ -568,8 +568,8 @@
       "mode": "rgb",
       "frames": 2,
       "label": "处决市长 CG 2帧",
-      "raw_file": "A22_ch3_mayor_exec_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A22_ch3_mayor_exec_2f.jpg",
+      "raw_file": "A22_ch3_mayor_exec_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A22_ch3_mayor_exec_2f.webp",
       "source_sha256": "DF46F39689296017B5C9EAA2697DA9FFC51E03F2B8FBC75575D64C8F6CF62043",
       "width": 1920,
       "height": 960,
@@ -578,7 +578,7 @@
     },
     {
       "id": "A23",
-      "out": "fx/ch3_slash_2f.png",
+      "out": "fx/ch3_slash_2f.webp",
       "category": "fx",
       "size": [
         1280,
@@ -592,8 +592,8 @@
         1
       ],
       "label": "触手/骨镰斩击 2帧",
-      "raw_file": "A23_ch3_slash_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A23_ch3_slash_2f.jpg",
+      "raw_file": "A23_ch3_slash_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A23_ch3_slash_2f.webp",
       "source_sha256": "F8F33E40DB07E18788FD8582D8172876CEBEE2DB0D9662B6D000EDABCA9EFDED",
       "width": 1280,
       "height": 524,
@@ -602,7 +602,7 @@
     },
     {
       "id": "A24",
-      "out": "fx/ch3_explosion_4f.png",
+      "out": "fx/ch3_explosion_4f.webp",
       "category": "fx",
       "size": [
         2048,
@@ -616,8 +616,8 @@
         1
       ],
       "label": "爆炸/残骸冲击 4帧",
-      "raw_file": "A24_ch3_explosion_4f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A24_ch3_explosion_4f.jpg",
+      "raw_file": "A24_ch3_explosion_4f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A24_ch3_explosion_4f.webp",
       "source_sha256": "C77F6485440AAA5BCC9F5884813745C9016F88BF5BBB7029FF684FAB62006B0A",
       "width": 2048,
       "height": 483,
@@ -626,7 +626,7 @@
     },
     {
       "id": "A25",
-      "out": "fx/ch3_warning_circle.png",
+      "out": "fx/ch3_warning_circle.webp",
       "category": "fx",
       "size": [
         640,
@@ -640,8 +640,8 @@
         0.5
       ],
       "label": "导弹预警红圈",
-      "raw_file": "A25_ch3_warning_circle.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A25_ch3_warning_circle.jpg",
+      "raw_file": "A25_ch3_warning_circle.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A25_ch3_warning_circle.webp",
       "source_sha256": "F343A1B4EA2C0C42A42156F95BE5F386F74676143E7AA3A537FA1A40AE197434",
       "width": 539,
       "height": 539,
@@ -650,7 +650,7 @@
     },
     {
       "id": "A26",
-      "out": "fx/ch3_rubble_tank.png",
+      "out": "fx/ch3_rubble_tank.webp",
       "category": "fx",
       "size": [
         1024,
@@ -668,8 +668,8 @@
         1
       ],
       "label": "坦克残骸",
-      "raw_file": "A26_ch3_rubble_tank.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A26_ch3_rubble_tank.jpg",
+      "raw_file": "A26_ch3_rubble_tank.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A26_ch3_rubble_tank.webp",
       "source_sha256": "CAC667B7A52E0FA8DD0FCC3EFFF3C0D3486F3266C8F07D48B579D6179158D7CB",
       "width": 945,
       "height": 510,
@@ -678,7 +678,7 @@
     },
     {
       "id": "A27",
-      "out": "fx/ch3_rubble_building.png",
+      "out": "fx/ch3_rubble_building.webp",
       "category": "fx",
       "size": [
         1024,
@@ -696,8 +696,8 @@
         1
       ],
       "label": "建筑残骸",
-      "raw_file": "A27_ch3_rubble_building.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A27_ch3_rubble_building.jpg",
+      "raw_file": "A27_ch3_rubble_building.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A27_ch3_rubble_building.webp",
       "source_sha256": "2A675A5A4D9EDBF46DB7D6B3812A9C0051956EE71DCAB11410C69AAA30E41713",
       "width": 977,
       "height": 642,
@@ -706,7 +706,7 @@
     },
     {
       "id": "A28",
-      "out": "fx/ch3_blood_thread_2f.png",
+      "out": "fx/ch3_blood_thread_2f.webp",
       "category": "fx",
       "size": [
         2048,
@@ -720,8 +720,8 @@
         1
       ],
       "label": "血丝寄生线 2帧",
-      "raw_file": "A28_ch3_blood_thread_2f.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A28_ch3_blood_thread_2f.jpg",
+      "raw_file": "A28_ch3_blood_thread_2f.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A28_ch3_blood_thread_2f.webp",
       "source_sha256": "FF4B699FBBD2C68CD77F9B2FA30FCC84AE8852C52A44CE6EBDC99547CFCFD13A",
       "width": 2048,
       "height": 500,
@@ -730,7 +730,7 @@
     },
     {
       "id": "A29",
-      "out": "ui/ch3_knowledge_icon.png",
+      "out": "ui/ch3_knowledge_icon.webp",
       "category": "ui",
       "size": [
         512,
@@ -746,8 +746,8 @@
         0.5
       ],
       "label": "现代知识图标",
-      "raw_file": "A29_ch3_knowledge_icon.jpg",
-      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A29_ch3_knowledge_icon.jpg",
+      "raw_file": "A29_ch3_knowledge_icon.webp",
+      "source": "D:\\DeepSeek分享_ekq146cbuodkwjt4mz\\第三章_暴君进城_素材_2026-12-23\\原图\\A29_ch3_knowledge_icon.webp",
       "source_sha256": "22310545DD7067E235D568C0CB894A6ADE4B28058DFCEE51686D4F0B7F94EB2B",
       "width": 264,
       "height": 178,
