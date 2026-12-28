@@ -1262,8 +1262,14 @@ document.addEventListener('DOMContentLoaded', function () {
   function unlockMainlineImages() {
     if (__mainlineImagesUnlocked) return;
     __mainlineImagesUnlocked = true;
+    const criticalModelSrc = /(?:^|\/)(?:p1_human_idle_sheet|p1_idle(?:_[123])?|p2_sheet|rule_boss_model|p4_idle_01_2f|p4_eye_boss|final_god_model)\.webp$/;
     for (const item of __pendingMainlineImages) {
       if (!item.src) continue;
+      // 首屏进入试炼前真正会用到的角色底模优先加载，否则玩家模型会被
+      // 后面的一百多张战斗/背景图挤到很晚，Boss 只剩程序化兜底。
+      if (criticalModelSrc.test(item.src)) {
+        try { item.img.fetchPriority = 'high'; } catch (e) {}
+      }
       try { __nativeImageSrc.set.call(item.img, item.src); } catch (e) {}
     }
     __pendingMainlineImages.length = 0;
@@ -1659,26 +1665,39 @@ document.addEventListener('DOMContentLoaded', function () {
   function dist(ax,ay,bx,by){ return Math.hypot(ax-bx, ay-by); }
   function addShake(v){ screenShake = Math.max(screenShake, v); }
   let playerSpriteWaitTimer = null;
+  function mainlineBossBaseRefs(){
+    return [
+      humanImgs.idle,
+      imgs.p1_idle, imgs.p1_idle_1, imgs.p1_idle_2, imgs.p1_idle_3,
+      imgs.p2_sheet,
+      ruleBossModelImg,
+      p4IdleImgs[0],
+      p4EyeImg,
+      finalGodModelImg
+    ];
+  }
   function markStart(){
     if(storyActive || gameStarted || gameOver) return;
-    if(!playerSpritesReady()){
+    if(!playerSpritesReady() || !mainlineBossBaseRefs().every(playerImageReady)){
       if(!playerSpriteWaitTimer){
         const waitStartedAt = Date.now();
-        startEl.textContent = "正在加载慕枫模型…";
+        startEl.textContent = "正在加载主线角色模型…";
         playerSpriteWaitTimer = setInterval(() => {
           // If one animation sheet is still unavailable after a pause, temporarily reuse
           // the idle pair (it will be replaced by the real sheet if it finishes loading).
           if(!playerSpritesReady() && Date.now() - waitStartedAt > 12000 && playerImageReady(pImgs.idle1) && playerImageReady(pImgs.idle2)){
             playerImgKeys.forEach(k => { if(!playerImageReady(pImgs[k])) pImgs[k] = k.endsWith('2') ? pImgs.idle2 : pImgs.idle1; });
           }
-          const ready = playerImgKeys.filter(k => playerImageReady(pImgs[k])).length;
-          if(ready >= playerImgKeys.length){
+          const bossRefs = mainlineBossBaseRefs();
+          const ready = playerImgKeys.filter(k => playerImageReady(pImgs[k])).length + bossRefs.filter(playerImageReady).length;
+          const total = playerImgKeys.length + bossRefs.length;
+          if(playerSpritesReady() && bossRefs.every(playerImageReady)){
             clearInterval(playerSpriteWaitTimer);
             playerSpriteWaitTimer = null;
             startEl.textContent = "按 A/D 或 空格 进入试炼";
             markStart();
           } else {
-            startEl.textContent = "正在加载慕枫模型… " + ready + " / " + playerImgKeys.length;
+            startEl.textContent = "正在加载主线角色模型… " + ready + " / " + total;
           }
         }, 200);
       }
@@ -5873,7 +5892,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if(!sprite && !s4.invisible){
       const idleFrame=Math.floor(frame/P4_IDLE_TICKS)%20;
-      const sheet=p4IdleImgs[Math.floor(idleFrame/2)];
+      let sheet=p4IdleImgs[Math.floor(idleFrame/2)];
+      if(!(sheet && sheet.complete && sheet.naturalWidth>0)){
+        // 第4阶段待机图有10张；只要任意一张已经到达，就先显示它，
+        // 避免在慢网络下某一帧未加载时 Boss 整段消失。
+        sheet = p4IdleImgs.find(im => im && im.complete && im.naturalWidth>0);
+      }
       if(sheet && sheet.complete && sheet.naturalWidth>0){
         sprite=sheet;
         spriteFrame=idleFrame%2;
